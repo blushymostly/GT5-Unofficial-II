@@ -10,8 +10,10 @@ import gtPlusPlus.xmod.thermalfoundation.recipe.TFGregtechRecipes;
 public class HandlerTF {
 
     public static void preInit() {
+        // Always bind pyrotheum/cryotheum/ender from FluidRegistry (GT++ registers them in GTPPFluids).
+        // Items/blocks still need CoFHCore; recipes that use TFFluids.* do not.
+        TFFluids.preInit();
         if (COFHCore.isModLoaded()) {
-            TFFluids.preInit();
             TFItems.preInit();
             TFBlocks.preInit();
         }

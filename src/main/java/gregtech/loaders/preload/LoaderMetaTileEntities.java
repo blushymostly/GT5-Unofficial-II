@@ -6154,7 +6154,7 @@ public class LoaderMetaTileEntities implements Runnable { // TODO CHECK CIRCUIT 
                 .setSlotsCount(1, 3)
                 .setSound(SoundResource.GTCEU_LOOP_BATH)
                 .setOverlays("ORE_WASHER")
-                .setFluidSlots(true, false)
+                .setFluidSlots(true, true)
                 .build()
                 .getStackForm(1L));
 
@@ -6167,7 +6167,7 @@ public class LoaderMetaTileEntities implements Runnable { // TODO CHECK CIRCUIT 
                 .setSlotsCount(1, 3)
                 .setSound(SoundResource.GTCEU_LOOP_BATH)
                 .setOverlays("ORE_WASHER")
-                .setFluidSlots(true, false)
+                .setFluidSlots(true, true)
                 .build()
                 .getStackForm(1L));
 
@@ -6180,7 +6180,7 @@ public class LoaderMetaTileEntities implements Runnable { // TODO CHECK CIRCUIT 
                 .setSlotsCount(1, 3)
                 .setSound(SoundResource.GTCEU_LOOP_BATH)
                 .setOverlays("ORE_WASHER")
-                .setFluidSlots(true, false)
+                .setFluidSlots(true, true)
                 .build()
                 .getStackForm(1L));
 
@@ -6193,7 +6193,7 @@ public class LoaderMetaTileEntities implements Runnable { // TODO CHECK CIRCUIT 
                 .setSlotsCount(1, 3)
                 .setSound(SoundResource.GTCEU_LOOP_BATH)
                 .setOverlays("ORE_WASHER")
-                .setFluidSlots(true, false)
+                .setFluidSlots(true, true)
                 .build()
                 .getStackForm(1L));
 
@@ -6206,7 +6206,7 @@ public class LoaderMetaTileEntities implements Runnable { // TODO CHECK CIRCUIT 
                 .setSlotsCount(1, 3)
                 .setSound(SoundResource.GTCEU_LOOP_BATH)
                 .setOverlays("ORE_WASHER")
-                .setFluidSlots(true, false)
+                .setFluidSlots(true, true)
                 .build()
                 .getStackForm(1L));
 
@@ -6219,7 +6219,7 @@ public class LoaderMetaTileEntities implements Runnable { // TODO CHECK CIRCUIT 
                 .setSlotsCount(1, 3)
                 .setSound(SoundResource.GTCEU_LOOP_BATH)
                 .setOverlays("ORE_WASHER")
-                .setFluidSlots(true, false)
+                .setFluidSlots(true, true)
                 .build()
                 .getStackForm(1L));
 
@@ -6232,7 +6232,7 @@ public class LoaderMetaTileEntities implements Runnable { // TODO CHECK CIRCUIT 
                 .setSlotsCount(1, 3)
                 .setSound(SoundResource.GTCEU_LOOP_BATH)
                 .setOverlays("ORE_WASHER")
-                .setFluidSlots(true, false)
+                .setFluidSlots(true, true)
                 .build()
                 .getStackForm(1L));
 
@@ -6245,7 +6245,7 @@ public class LoaderMetaTileEntities implements Runnable { // TODO CHECK CIRCUIT 
                 .setSlotsCount(1, 3)
                 .setSound(SoundResource.GTCEU_LOOP_BATH)
                 .setOverlays("ORE_WASHER")
-                .setFluidSlots(true, false)
+                .setFluidSlots(true, true)
                 .build()
                 .getStackForm(1L));
 
@@ -6258,7 +6258,7 @@ public class LoaderMetaTileEntities implements Runnable { // TODO CHECK CIRCUIT 
                 .setSlotsCount(1, 3)
                 .setSound(SoundResource.GTCEU_LOOP_BATH)
                 .setOverlays("ORE_WASHER")
-                .setFluidSlots(true, false)
+                .setFluidSlots(true, true)
                 .build()
                 .getStackForm(1L));
 
@@ -6271,7 +6271,7 @@ public class LoaderMetaTileEntities implements Runnable { // TODO CHECK CIRCUIT 
                 .setSlotsCount(1, 3)
                 .setSound(SoundResource.GTCEU_LOOP_BATH)
                 .setOverlays("ORE_WASHER")
-                .setFluidSlots(true, false)
+                .setFluidSlots(true, true)
                 .build()
                 .getStackForm(1L));
 
@@ -6284,7 +6284,7 @@ public class LoaderMetaTileEntities implements Runnable { // TODO CHECK CIRCUIT 
                 .setSlotsCount(1, 3)
                 .setSound(SoundResource.GTCEU_LOOP_BATH)
                 .setOverlays("ORE_WASHER")
-                .setFluidSlots(true, false)
+                .setFluidSlots(true, true)
                 .build()
                 .getStackForm(1L));
 
@@ -6297,7 +6297,7 @@ public class LoaderMetaTileEntities implements Runnable { // TODO CHECK CIRCUIT 
                 .setSlotsCount(1, 3)
                 .setSound(SoundResource.GTCEU_LOOP_BATH)
                 .setOverlays("ORE_WASHER")
-                .setFluidSlots(true, false)
+                .setFluidSlots(true, true)
                 .build()
                 .getStackForm(1L));
 

@@ -396,10 +396,12 @@ public class GTModHandler {
                 + aModID
                 + "\" has returned null because "
                 + reason;
+            // Do not pass a Throwable into Log4j here: RFB + ThrowableProxy can NCDFE while resolving
+            // Launch-classloader frames (e.g. forestry IBeeDefinition) and mark the mod UCHE.
             if (PANIC_MODE_NULL) {
-                GT_FML_LOGGER.fatal(log_message, new Exception());
+                GT_FML_LOGGER.fatal(log_message);
             } else {
-                GT_FML_LOGGER.info(log_message, new Exception());
+                GT_FML_LOGGER.info(log_message);
             }
         }
         return result;
@@ -1211,6 +1213,17 @@ public class GTModHandler {
         GTUtility.updateItemStack(aResult);
 
         if (tThereWasARecipe || !aOnlyAddIfThereIsAnyRecipeOutputtingThis) {
+            if (aReversible) {
+                java.util.List<ItemStack> components = new java.util.ArrayList<>();
+                for (char key : shape.toString().toCharArray()) {
+                    ItemStack component = tItemStackMap.get(key);
+                    if (component != null && key != 'h' && key != 'w' && key != 'f' && key != 's'
+                        && key != 'd' && key != 'c' && key != 'x' && key != 'k' && key != 'm') {
+                        components.add(GTUtility.copyAmount(1, component));
+                    }
+                }
+                gregtech.common.iis.IISDisassembly.recordCrafting(aResult, components.toArray(new ItemStack[0]));
+            }
             if (sBufferCraftingRecipes && aBuffered) sBufferRecipeList.add(
                 new GTShapedRecipe(
                     GTUtility.copyOrNull(aResult),

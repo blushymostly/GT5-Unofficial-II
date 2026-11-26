@@ -515,6 +515,10 @@ public class MTEBasicMachineWithRecipe extends MTEBasicMachine {
         return this;
     }
 
+    public int getMachineEUtMultiplier() {
+        return mMachineEUtMultiplier;
+    }
+
     public MTEBasicMachineWithRecipe setMachineEUtMultiplier(int multiplier) {
         if (multiplier < 1) throw new IllegalArgumentException("Machine EU/t multiplier must be at least 1");
         this.mMachineEUtMultiplier = multiplier;

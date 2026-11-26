@@ -178,24 +178,26 @@ public class BeamCrafterRecipes implements Runnable {
             .eut(TierEU.RECIPE_EV)
             .addTo(beamcrafterRecipes);
 
-        GTValues.RA.stdBuilder()
-            .itemInputs(
-                Particle.getBaseParticle(Particle.UNKNOWN, 8),
-                MaterialsElements.getInstance().PLUTONIUM238.getDust(1))
-            .fluidInputs(new FluidStack(TFFluids.fluidEnder, 1000))
-            .itemOutputs(MaterialsOres.DEEP_EARTH_REACTOR_FUEL_DEPOSIT.getDust(1))
-            .metadata(
-                BEAMCRAFTER_METADATA,
-                BeamCrafterMetadata.builder()
-                    .particleID_A(NEUTRON.getId())
-                    .particleID_B(NEUTRON.getId())
-                    .amount_A(25 * 10)
-                    .amount_B(25 * 10)
-                    .build())
-            .outputChances(2500)
-            .duration(2 * SECONDS)
-            .eut(TierEU.RECIPE_ZPM)
-            .addTo(beamcrafterRecipes);
+        if (TFFluids.fluidEnder != null) {
+            GTValues.RA.stdBuilder()
+                .itemInputs(
+                    Particle.getBaseParticle(Particle.UNKNOWN, 8),
+                    MaterialsElements.getInstance().PLUTONIUM238.getDust(1))
+                .fluidInputs(new FluidStack(TFFluids.fluidEnder, 1000))
+                .itemOutputs(MaterialsOres.DEEP_EARTH_REACTOR_FUEL_DEPOSIT.getDust(1))
+                .metadata(
+                    BEAMCRAFTER_METADATA,
+                    BeamCrafterMetadata.builder()
+                        .particleID_A(NEUTRON.getId())
+                        .particleID_B(NEUTRON.getId())
+                        .amount_A(25 * 10)
+                        .amount_B(25 * 10)
+                        .build())
+                .outputChances(2500)
+                .duration(2 * SECONDS)
+                .eut(TierEU.RECIPE_ZPM)
+                .addTo(beamcrafterRecipes);
+        }
 
         GTValues.RA.stdBuilder()
             .itemInputs(ItemList.Quark_Catalyst_Housing.get(1))

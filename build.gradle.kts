@@ -60,6 +60,7 @@ configurations {
 }
 
 tasks.register<Jar>(functionalTest.jarTaskName) {
+    from(functionalTest.output)
     archiveClassifier.set("functionalTests")
     // we don't care about the version number here, keep it stable to avoid polluting the tmp directory
     archiveVersion.set("1.0")
@@ -89,6 +90,8 @@ val runServer25RecipeLookupValidation = tasks.register("runServer25RecipeLookupV
 }
 
 tasks.named<RunMinecraftTask>("runServer25").configure {
+    dependsOn(functionalTest.jarTaskName)
+    classpath(configurations.named(functionalTest.runtimeClasspathConfigurationName), tasks.named(functionalTest.jarTaskName))
     if (gradle.startParameter.taskNames.any {
         it == runServer25RecipeLookupValidation.name || it.endsWith(":${runServer25RecipeLookupValidation.name}")
     }) {

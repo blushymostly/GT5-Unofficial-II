@@ -10,14 +10,26 @@ public class TFFluids {
     public static Fluid fluidEnder;
 
     public static void preInit() {
-        final Fluid pyrotheum = FluidRegistry.getFluid("pyrotheum");
-        final Fluid cryotheum = FluidRegistry.getFluid("cryotheum");
-        final Fluid ender = FluidRegistry.getFluid("ender");
+        fluidPyrotheum = ensureFluid("pyrotheum", "Blazing Pyrotheum", 4000, 3000);
+        fluidCryotheum = ensureFluid("cryotheum", "Gelid Cryotheum", 5, 3000);
+        // Resonant Ender is normally from Thermal Foundation / dreamcraft; provide a fallback for IIS.
+        fluidEnder = ensureFluid("ender", "Resonant Ender", 200, 3000);
+    }
 
-        fluidPyrotheum = pyrotheum;
-        fluidCryotheum = cryotheum;
-        fluidEnder = ender;
-
+    private static Fluid ensureFluid(String name, String localized, int temperature, int luminosity) {
+        Fluid existing = FluidRegistry.getFluid(name);
+        if (existing != null) {
+            return existing;
+        }
+        Fluid created = new Fluid(name).setUnlocalizedName(name)
+            .setTemperature(temperature)
+            .setLuminosity(luminosity)
+            .setDensity(1000)
+            .setViscosity(1000);
+        if (!FluidRegistry.registerFluid(created)) {
+            return FluidRegistry.getFluid(name);
+        }
+        return created;
     }
 
     public static void init() {}

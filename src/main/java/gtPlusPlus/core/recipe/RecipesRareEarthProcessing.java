@@ -131,7 +131,7 @@ public class RecipesRareEarthProcessing {
             .eut(TierEU.RECIPE_IV)
             .addTo(chemicalBathRecipes);
 
-        if (Forestry.isModLoaded()) {
+        if (Forestry.isModLoaded() && GTBees.combs != null) {
             // Refined Rare Earth Comb Processing
             GTValues.RA.stdBuilder()
                 .itemInputs(GTBees.combs.getStackForType(CombType.REFINEDRAREEARTH, 1))

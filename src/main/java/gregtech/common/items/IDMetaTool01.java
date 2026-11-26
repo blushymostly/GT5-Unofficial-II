@@ -57,7 +57,8 @@ public enum IDMetaTool01 {
     WIRECUTTER_HV(200),
     FILE_LV(202),
     FILE_MV(204),
-    FILE_HV(206);
+    FILE_HV(206),
+    IIS_PRIMITIVE_DRILL(208);
 
     public final int ID;
 

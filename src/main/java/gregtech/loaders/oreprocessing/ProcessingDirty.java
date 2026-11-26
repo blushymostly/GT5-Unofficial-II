@@ -83,6 +83,7 @@ public class ProcessingDirty implements gregtech.api.interfaces.IOreRecipeRegist
                     GTOreDictUnificator.get(OrePrefixes.dust, Materials.Stone, 1L)))
             .outputChances(100_00, 11_11, 100_00)
             .fluidInputs(Materials.Water.getFluid(1_000))
+            .fluidOutputs(gregtech.common.iis.IISContent.dirtyWater(1_000))
             .duration(25 * SECONDS)
             .eut(TierEU.RECIPE_LV / 2)
             .addTo(oreWasherRecipes);
@@ -106,6 +107,8 @@ public class ProcessingDirty implements gregtech.api.interfaces.IOreRecipeRegist
             .duration(15 * SECONDS)
             .eut(TierEU.RECIPE_LV / 2)
             .addTo(oreWasherRecipes);
+
+        if (aPrefix == OrePrefixes.crushed) gregtech.common.iis.IISContent.addQuickWash(aPrefix, aMaterial, aStack);
 
         OrePrefixes prefix = aPrefix == OrePrefixes.crushed ? OrePrefixes.crushedCentrifuged : OrePrefixes.dust;
 

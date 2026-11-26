@@ -399,6 +399,8 @@ public class ProcessingDust implements gregtech.api.interfaces.IOreRecipeRegistr
                 if (aMaterial.contains(SubTag.NO_ORE_PROCESSING)) {
                     return;
                 }
+                if (aPrefix != OrePrefixes.dustRefined)
+                    gregtech.common.iis.IISContent.addQuickWash(aPrefix, aMaterial, aStack);
 
                 Materials tByProduct = GTUtility.selectItemInList(
                     aPrefix == OrePrefixes.dustRefined ? 2 : aPrefix == OrePrefixes.dustPure ? 1 : 0,

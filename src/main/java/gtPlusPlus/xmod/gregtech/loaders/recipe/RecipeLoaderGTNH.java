@@ -22,13 +22,15 @@ import gtPlusPlus.core.material.MaterialsElements;
 public class RecipeLoaderGTNH {
 
     public static void generate() {
-        GTValues.RA.stdBuilder()
-            .itemInputs(ItemList.Shape_Mold_Ball.get(0L))
-            .itemOutputs(new ItemStack(Items.ender_pearl, 1, 0))
-            .fluidInputs(new FluidStack(FluidRegistry.getFluid("ender"), 250))
-            .duration(5 * SECONDS)
-            .eut(TierEU.RECIPE_LV)
-            .addTo(fluidSolidifierRecipes);
+        if (FluidRegistry.getFluid("ender") != null) {
+            GTValues.RA.stdBuilder()
+                .itemInputs(ItemList.Shape_Mold_Ball.get(0L))
+                .itemOutputs(new ItemStack(Items.ender_pearl, 1, 0))
+                .fluidInputs(new FluidStack(FluidRegistry.getFluid("ender"), 250))
+                .duration(5 * SECONDS)
+                .eut(TierEU.RECIPE_LV)
+                .addTo(fluidSolidifierRecipes);
+        }
 
         // MK3
         GTValues.RA.stdBuilder()

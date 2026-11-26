@@ -31,6 +31,20 @@ import gregtech.api.util.TurbineStatCalculator;
 @IMetaTileEntity.SkipGenerateDescription
 public class MTELargeTurbineGas extends MTELargeTurbineBase {
 
+    private int oxygenBoost;
+
+    @Override
+    public void saveNBTData(net.minecraft.nbt.NBTTagCompound nbt) {
+        super.saveNBTData(nbt);
+        nbt.setInteger("iisOxygenBoost", oxygenBoost);
+    }
+
+    @Override
+    public void loadNBTData(net.minecraft.nbt.NBTTagCompound nbt) {
+        super.loadNBTData(nbt);
+        oxygenBoost = Math.max(0, Math.min(5000, nbt.getInteger("iisOxygenBoost")));
+    }
+
     public MTELargeTurbineGas(int aID, String aName, String aNameRegional) {
         super(aID, aName, aNameRegional);
     }
@@ -120,7 +134,7 @@ public class MTELargeTurbineGas extends MTELargeTurbineBase {
 
     @Override
     public int getPollutionPerSecond(ItemStack aStack) {
-        return GTMod.proxy.mPollutionLargeGasTurbinePerSecond;
+        return GTMod.proxy.mPollutionLargeGasTurbinePerSecond * (5000 + oxygenBoost) / 5000;
     }
 
     public int getFuelValue(FluidStack aLiquid) {
@@ -133,11 +147,28 @@ public class MTELargeTurbineGas extends MTELargeTurbineBase {
 
     @Override
     public int fluidIntoPower(ArrayList<FluidStack> aFluids, TurbineStatCalculator turbine) {
-        if (aFluids.isEmpty()) return 0;
-
-        FluidStack firstFuelType = new FluidStack(aFluids.get(0), 0);
+        FluidStack firstFuelType = null;
+        for (FluidStack fluid : aFluids) {
+            if (getFuelValue(fluid) > 0) {
+                firstFuelType = new FluidStack(fluid, 0);
+                break;
+            }
+        }
+        if (firstFuelType == null) {
+            oxygenBoost = 0;
+            return 0;
+        }
         int fuelValue = getFuelValue(firstFuelType);
-        if (fuelValue <= 0) return 0;
+        // IIS oxygen assist: at full boost twice the fuel produces three times the unboosted power.
+        // Keep this multiplier separate from the modern turbine's maintenance efficiency.
+        int oxygenNeeded = Math.max(1, GTUtility.safeInt((long) turbine.getOptimalGasEUt() / 56));
+        if (mEfficiency < 10000 || turbine.getOptimalGasEUt() < fuelValue) {
+            oxygenBoost = 0;
+        } else if (depleteInput(Materials.Oxygen.getGas(oxygenNeeded))) {
+            oxygenBoost = Math.min(5000, oxygenBoost + 5);
+        } else {
+            oxygenBoost = Math.max(0, oxygenBoost - 6 - Math.max(0, oxygenBoost - 2550) / 10);
+        }
 
         // If the turbine is too weak for the fuel, consume exactly 1L and output
         // the turbine's optimal EU/t directly rather than trying to scale flow
@@ -145,11 +176,12 @@ public class MTELargeTurbineGas extends MTELargeTurbineBase {
             this.realOptFlow = 1;
             depleteInput(new FluidStack(firstFuelType, 1));
             this.storedFluid += 1;
-            return GTUtility.safeInt((long) turbine.getOptimalGasEUt());
+            return GTUtility.safeInt(Math.min(getMaximumOutput(), (long) turbine.getOptimalGasEUt()));
         }
 
         int actualOptimalFlow = GTUtility
             .safeInt((long) ((looseFit ? turbine.getOptimalLooseGasFlow() : turbine.getOptimalGasFlow()) / fuelValue));
+        actualOptimalFlow = Math.max(1, GTUtility.safeInt((long) actualOptimalFlow * (5000 + oxygenBoost) / 5000));
         this.realOptFlow = actualOptimalFlow;
 
         // Allowed up to 450% optimal flow depending on overflowMultiplier:
@@ -183,6 +215,7 @@ public class MTELargeTurbineGas extends MTELargeTurbineBase {
         tEU = GTUtility
             .safeInt((long) (tEU * (looseFit ? turbine.getLooseGasEfficiency() : turbine.getGasEfficiency())));
 
+        tEU = GTUtility.safeInt((long) tEU * (10000 + oxygenBoost) / 10000);
         if (tEU > getMaximumOutput()) {
             tEU = GTUtility.safeInt(getMaximumOutput());
         }

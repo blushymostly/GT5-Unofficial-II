@@ -361,7 +361,9 @@ public class GTMod {
         new LoaderGTOreDictionary().run();
         new LoaderGTItemData().run();
         new LoaderGTBlockFluid().run();
+        gregtech.common.iis.IISContent.registerFluids();
         new LoaderMetaTileEntities().run();
+        gregtech.common.iis.IISContent.registerMachines();
         new LoaderMetaPipeEntities().run();
 
         new LoaderCircuitBehaviors().run();
@@ -474,6 +476,7 @@ public class GTMod {
         new BlockResistanceLoader().run();
         new RecyclerBlacklistLoader().run();
         new MachineRecipeLoader().run();
+        gregtech.common.iis.IISContent.registerRecipes();
         new ScrapboxDropLoader().run();
         new GTWorldgenloader().run();
         new CoverLoader().run();
@@ -647,6 +650,7 @@ public class GTMod {
             GT_FML_LOGGER
                 .info("Executed 2nd pass of delayed Crafting Recipes ({}). Have another Cake.", stopwatch.stop());
         }
+        gregtech.common.iis.IISDisassembly.registerRecipes();
         GregTechAPI.sGTCompleteLoad = null;
         GregTechAPI.sFullLoadFinished = true;
     }

@@ -84,29 +84,34 @@ public class ItemPropolis extends Item {
     public void initPropolisRecipes() {
         ItemStack tPropolis;
 
-        tPropolis = getStackForType(PropolisType.End);
-        addProcessHV(tPropolis, GTModHandler.getModItem(HardcoreEnderExpansion.ID, "end_powder", 1, 0));
-        tPropolis = getStackForType(PropolisType.Stardust);
-        addProcessHV(tPropolis, GTModHandler.getModItem(HardcoreEnderExpansion.ID, "stardust", 1, 0));
-        tPropolis = getStackForType(PropolisType.Ectoplasma);
-        addProcessEV(tPropolis, GTModHandler.getModItem(NewHorizonsCoreMod.ID, "EctoplasmaChip", 1, 0));
-        tPropolis = getStackForType(PropolisType.Arcaneshard);
-        addProcessEV(tPropolis, GTModHandler.getModItem(NewHorizonsCoreMod.ID, "ArcaneShardChip", 1, 0));
-        tPropolis = getStackForType(PropolisType.Dragonessence);
-        addProcessIV(tPropolis, GTModHandler.getModItem(HardcoreEnderExpansion.ID, "essence", 16, 0));
-        tPropolis = getStackForType(PropolisType.Enderman);
-        addProcessIV(tPropolis, GTModHandler.getModItem(HardcoreEnderExpansion.ID, "enderman_head", 1, 0));
-        tPropolis = getStackForType(PropolisType.Silverfish);
-        addProcessEV(tPropolis, GTModHandler.getModItem(HardcoreEnderExpansion.ID, "silverfish_blood", 1, 0));
+        if (HardcoreEnderExpansion.isModLoaded()) {
+            tPropolis = getStackForType(PropolisType.End);
+            addProcessHV(tPropolis, GTModHandler.getModItem(HardcoreEnderExpansion.ID, "end_powder", 1, 0));
+            tPropolis = getStackForType(PropolisType.Stardust);
+            addProcessHV(tPropolis, GTModHandler.getModItem(HardcoreEnderExpansion.ID, "stardust", 1, 0));
+            tPropolis = getStackForType(PropolisType.Dragonessence);
+            addProcessIV(tPropolis, GTModHandler.getModItem(HardcoreEnderExpansion.ID, "essence", 16, 0));
+            tPropolis = getStackForType(PropolisType.Enderman);
+            addProcessIV(tPropolis, GTModHandler.getModItem(HardcoreEnderExpansion.ID, "enderman_head", 1, 0));
+            tPropolis = getStackForType(PropolisType.Silverfish);
+            addProcessEV(tPropolis, GTModHandler.getModItem(HardcoreEnderExpansion.ID, "silverfish_blood", 1, 0));
+            tPropolis = getStackForType(PropolisType.Fireessence);
+            addProcessIV(tPropolis, GTModHandler.getModItem(HardcoreEnderExpansion.ID, "essence", 16, 1));
+        }
+        if (NewHorizonsCoreMod.isModLoaded()) {
+            tPropolis = getStackForType(PropolisType.Ectoplasma);
+            addProcessEV(tPropolis, GTModHandler.getModItem(NewHorizonsCoreMod.ID, "EctoplasmaChip", 1, 0));
+            tPropolis = getStackForType(PropolisType.Arcaneshard);
+            addProcessEV(tPropolis, GTModHandler.getModItem(NewHorizonsCoreMod.ID, "ArcaneShardChip", 1, 0));
+        }
         tPropolis = getStackForType(PropolisType.Endium);
         addProcessHV(tPropolis, GTOreDictUnificator.get(OrePrefixes.dustSmall, Materials.Endium, 1));
-        tPropolis = getStackForType(PropolisType.Fireessence);
-        addProcessIV(tPropolis, GTModHandler.getModItem(HardcoreEnderExpansion.ID, "essence", 16, 1));
 
         // addRecipe(tDrop, aOutput, aOutput2, aChance, aDuration, aEUt);
     }
 
     public void addProcessHV(ItemStack tPropolis, ItemStack aOutput2) {
+        if (aOutput2 == null) return;
         GTValues.RA.stdBuilder()
             .itemInputs(tPropolis)
             .itemOutputs(aOutput2)
@@ -118,6 +123,7 @@ public class ItemPropolis extends Item {
     }
 
     public void addProcessEV(ItemStack tPropolis, ItemStack aOutput2) {
+        if (aOutput2 == null) return;
         GTValues.RA.stdBuilder()
             .itemInputs(tPropolis)
             .itemOutputs(aOutput2)
@@ -129,6 +135,7 @@ public class ItemPropolis extends Item {
     }
 
     public void addProcessIV(ItemStack tPropolis, ItemStack aOutput2) {
+        if (aOutput2 == null) return;
         GTValues.RA.stdBuilder()
             .itemInputs(tPropolis)
             .itemOutputs(aOutput2)

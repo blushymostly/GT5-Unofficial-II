@@ -61,18 +61,23 @@ public class GTBees {
     public static ItemComb combs;
 
     public GTBees() {
-        if (!Forestry.isModLoaded() || !GTMod.proxy.mGTBees) {
+        if (!Forestry.isModLoaded()) {
+            return;
+        }
+        // Always register bee items when Forestry is present so postload recipes that touch
+        // GTBees.combs/drop/propolis do not NPE when GTBees recipes are disabled.
+        propolis = new ItemPropolis();
+        pollen = new ItemPollen();
+        drop = new ItemDrop();
+        combs = new ItemComb();
+        if (!GTMod.proxy.mGTBees) {
             return;
         }
         GTFlowers.doInit();
         GTAlleleHelper.initialisation();
         setupGTAlleles();
-        propolis = new ItemPropolis();
         propolis.initPropolisRecipes();
-        pollen = new ItemPollen();
-        drop = new ItemDrop();
         drop.initDropsRecipes();
-        combs = new ItemComb();
         combs.initCombsRecipes();
         combs.registerOreDict();
         GTBeeDefinition.initBees();

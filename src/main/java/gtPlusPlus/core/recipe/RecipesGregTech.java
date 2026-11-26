@@ -1597,20 +1597,24 @@ public class RecipesGregTech {
 
     private static void fluidExtractorRecipes() {
         // Gelid Cryotheum
-        GTValues.RA.stdBuilder()
-            .itemInputs(GTOreDictUnificator.get(OrePrefixes.dust, Materials.Cryotheum, 1))
-            .fluidOutputs(new FluidStack(TFFluids.fluidCryotheum, 250))
-            .duration(10 * SECONDS)
-            .eut(TierEU.RECIPE_HV / 2)
-            .addTo(fluidExtractionRecipes);
+        if (TFFluids.fluidCryotheum != null) {
+            GTValues.RA.stdBuilder()
+                .itemInputs(GTOreDictUnificator.get(OrePrefixes.dust, Materials.Cryotheum, 1))
+                .fluidOutputs(new FluidStack(TFFluids.fluidCryotheum, 250))
+                .duration(10 * SECONDS)
+                .eut(TierEU.RECIPE_HV / 2)
+                .addTo(fluidExtractionRecipes);
+        }
 
         // Blazing Pyrotheum
-        GTValues.RA.stdBuilder()
-            .itemInputs(GTOreDictUnificator.get(OrePrefixes.dust, Materials.Pyrotheum, 1))
-            .fluidOutputs(new FluidStack(TFFluids.fluidPyrotheum, 250))
-            .duration(10 * SECONDS)
-            .eut(TierEU.RECIPE_HV / 2)
-            .addTo(fluidExtractionRecipes);
+        if (TFFluids.fluidPyrotheum != null) {
+            GTValues.RA.stdBuilder()
+                .itemInputs(GTOreDictUnificator.get(OrePrefixes.dust, Materials.Pyrotheum, 1))
+                .fluidOutputs(new FluidStack(TFFluids.fluidPyrotheum, 250))
+                .duration(10 * SECONDS)
+                .eut(TierEU.RECIPE_HV / 2)
+                .addTo(fluidExtractionRecipes);
+        }
     }
 
     private static void centrifugeRecipes() {

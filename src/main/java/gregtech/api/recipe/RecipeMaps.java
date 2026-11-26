@@ -138,7 +138,7 @@ import mods.railcraft.common.items.RailcraftToolItems;
 public final class RecipeMaps {
 
     public static final RecipeMap<RecipeMapBackend> oreWasherRecipes = RecipeMapBuilder.of("gt.recipe.orewasher")
-        .maxIO(1, 3, 1, 0)
+        .maxIO(2, 3, 1, 1)
         .minInputs(1, 1)
         .slotOverlays((index, isFluid, isOutput, isSpecial) -> {
             if (isFluid) {

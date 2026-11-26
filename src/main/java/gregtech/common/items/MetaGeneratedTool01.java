@@ -281,6 +281,12 @@ public class MetaGeneratedTool01 extends MetaGeneratedTool {
             new TCAspects.TC_AspectStack(TCAspects.VACUOS, 2L),
             new TCAspects.TC_AspectStack(TCAspects.ITER, 2L));
         addTool(
+            IDMetaTool01.IIS_PRIMITIVE_DRILL.ID,
+            "Primitive Drill",
+            "For manual IIS mining machines",
+            new gregtech.common.tools.ToolPrimitiveDrill());
+
+        addTool(
             ROLLING_PIN.ID,
             "Rolling Pin",
             "",

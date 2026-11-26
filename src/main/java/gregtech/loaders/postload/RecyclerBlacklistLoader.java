@@ -6,9 +6,8 @@ import static gregtech.api.util.GTModHandler.addToRecyclerBlackList;
 
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-
-import com.glodblock.github.loader.ItemAndBlockHolder;
 
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Mods;
@@ -99,9 +98,23 @@ public class RecyclerBlacklistLoader implements Runnable {
                 addToRecyclerBlackList(GTModHandler.getModItem(Chisel.ID, "stonebricksmooth", 1, i));
             }
         }
+        // Soft AE2FC dependency: avoid hard class refs so missing ae2fc cannot NCDFE this loader.
         if (Mods.AE2FluidCraft.isModLoaded()) {
-            addToRecyclerBlackList(new ItemStack(ItemAndBlockHolder.DROP));
-            addToRecyclerBlackList(new ItemStack(ItemAndBlockHolder.PACKET));
+            addAe2FcBlacklist("com.glodblock.github.loader.ItemAndBlockHolder", "DROP");
+            addAe2FcBlacklist("com.glodblock.github.loader.ItemAndBlockHolder", "PACKET");
+        }
+    }
+
+    private static void addAe2FcBlacklist(String holderClass, String fieldName) {
+        try {
+            Class<?> holder = Class.forName(holderClass);
+            Object item = holder.getField(fieldName)
+                .get(null);
+            if (item instanceof Item) {
+                addToRecyclerBlackList(new ItemStack((Item) item));
+            }
+        } catch (Throwable t) {
+            GT_FML_LOGGER.info("Skipping AE2FC recycler blacklist entry {}.{} ({})", holderClass, fieldName, t.toString());
         }
     }
 }

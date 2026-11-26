@@ -2087,7 +2087,37 @@ public enum MetaTileEntityIDs {
     Hatch_Air_Intake_Atmospheric(32765),
     GT_Framer_LV(32050),
     GT_Framer_MV(32051),
-    GT_Framer_HV(32052);
+    GT_Framer_HV(32052),
+
+    // IIS fork machines: reserved contiguous ranges, independent of historical IIS IDs.
+    IIS_PrimitiveMineDigger(32100),
+    IIS_PrimitiveMiner(32101),
+    IIS_Well(32102),
+    IIS_AdvancedProcessingArray(32103),
+    IIS_FluidFilter_LV(32110),
+    IIS_FluidFilter_MV(32111),
+    IIS_FluidFilter_HV(32112),
+    IIS_FluidFilter_EV(32113),
+    IIS_FluidFilter_IV(32114),
+    IIS_FluidFilter_LuV(32115),
+    IIS_FluidFilter_ZPM(32116),
+    IIS_FluidFilter_UV(32117),
+    IIS_OrganicReplicator_LV(32120),
+    IIS_OrganicReplicator_MV(32121),
+    IIS_OrganicReplicator_HV(32122),
+    IIS_OrganicReplicator_EV(32123),
+    IIS_OrganicReplicator_IV(32124),
+    IIS_OrganicReplicator_LuV(32125),
+    IIS_OrganicReplicator_ZPM(32126),
+    IIS_OrganicReplicator_UV(32127),
+    IIS_Disassembler_LV(32130),
+    IIS_Disassembler_MV(32131),
+    IIS_Disassembler_HV(32132),
+    IIS_Disassembler_EV(32133),
+    IIS_Disassembler_IV(32134),
+    IIS_Disassembler_LuV(32135),
+    IIS_Disassembler_ZPM(32136),
+    IIS_Disassembler_UV(32137);
 
     public final int ID;
 
