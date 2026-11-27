@@ -174,7 +174,8 @@ public abstract class MetaGeneratedItemX32 extends MetaGeneratedItem {
             OrePrefixes aPrefix = getOrePrefix(i);
             Materials aMaterial = getMaterial(i);
             if (aPrefix != null && aMaterial != null) {
-                if (doesMaterialAllowGeneration(aPrefix, aMaterial)
+                if (!gregtech.common.iis.IISProgression.isDisabled(new ItemStack(this, 1, i))
+                    && doesMaterialAllowGeneration(aPrefix, aMaterial)
                     && doesShowInCreative(aPrefix, aMaterial, GregTechAPI.sDoShowAllItemsInCreative)) {
                     ItemStack tStack = new ItemStack(this, 1, i);
                     isItemStackUsable(tStack);

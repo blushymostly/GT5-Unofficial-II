@@ -89,7 +89,7 @@ public class MTEWetTransformer extends MTETransformer {
 
     @Override
     public long maxEUStore() {
-        return 512L + V[mTier + 1] * 128L;
+        return 512L + V[gregtech.common.iis.IISProgression.transformerHighTier(mTier)] * 128L;
     }
 
     @Override

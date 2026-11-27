@@ -13945,7 +13945,7 @@ public class MaterialsInit {
 
     private static Materials loadSuperconductorUHV() {
         return new MaterialBuilder().setName("Superconductor")
-            .setDefaultLocalName("Superconductor UHV")
+            .setDefaultLocalName("Superconductor MAX")
             .setIconSet(TextureSet.SET_SHINY)
             .setColor(Dyes.dyeWhite)
             .setARGB(0x002681bd)

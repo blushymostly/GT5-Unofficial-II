@@ -67,29 +67,41 @@ public class MTETransformer extends MTETieredMachineBlock {
         ITexture[][][] rTextures = new ITexture[12][17][];
         for (byte i = -1; i < 16; i++) {
             rTextures[0][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_OUT_MULTI_4A[mTier + 1] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_OUT_MULTI_4A[gregtech.common.iis.IISProgression
+                    .transformerHighTier(mTier)] };
             rTextures[1][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_OUT_MULTI_4A[mTier + 1] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_OUT_MULTI_4A[gregtech.common.iis.IISProgression
+                    .transformerHighTier(mTier)] };
             rTextures[2][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_OUT_MULTI_4A[mTier + 1] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_OUT_MULTI_4A[gregtech.common.iis.IISProgression
+                    .transformerHighTier(mTier)] };
             rTextures[3][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_IN[mTier + 2] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_IN[gregtech.common.iis.IISProgression.transformerHighTier(mTier)
+                    + 1] };
             rTextures[4][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_IN[mTier + 2] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_IN[gregtech.common.iis.IISProgression.transformerHighTier(mTier)
+                    + 1] };
             rTextures[5][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_IN[mTier + 2] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_IN[gregtech.common.iis.IISProgression.transformerHighTier(mTier)
+                    + 1] };
             rTextures[6][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_IN_MULTI_4A[mTier + 1] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_IN_MULTI_4A[gregtech.common.iis.IISProgression
+                    .transformerHighTier(mTier)] };
             rTextures[7][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_IN_MULTI_4A[mTier + 1] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_IN_MULTI_4A[gregtech.common.iis.IISProgression
+                    .transformerHighTier(mTier)] };
             rTextures[8][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_IN_MULTI_4A[mTier + 1] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_IN_MULTI_4A[gregtech.common.iis.IISProgression
+                    .transformerHighTier(mTier)] };
             rTextures[9][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_OUT[mTier + 2] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_OUT[gregtech.common.iis.IISProgression.transformerHighTier(mTier)
+                    + 1] };
             rTextures[10][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_OUT[mTier + 2] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_OUT[gregtech.common.iis.IISProgression.transformerHighTier(mTier)
+                    + 1] };
             rTextures[11][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_OUT[mTier + 2] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_OUT[gregtech.common.iis.IISProgression.transformerHighTier(mTier)
+                    + 1] };
         }
         return rTextures;
     }
@@ -144,22 +156,26 @@ public class MTETransformer extends MTETieredMachineBlock {
 
     @Override
     public long getMinimumStoredEU() {
-        return V[mTier + 1];
+        return V[gregtech.common.iis.IISProgression.transformerHighTier(mTier)];
     }
 
     @Override
     public long maxEUStore() {
-        return Math.max(512L, 1L << (mTier + 2)) + V[mTier + 1] * 4L;
+        return Math.max(512L, 1L << (mTier + 2))
+            + V[gregtech.common.iis.IISProgression.transformerHighTier(mTier)] * 4L;
     }
 
     @Override
     public long maxEUInput() {
-        return V[getBaseMetaTileEntity().isAllowedToWork() ? mTier + 1 : mTier];
+        return V[getBaseMetaTileEntity().isAllowedToWork()
+            ? gregtech.common.iis.IISProgression.transformerHighTier(mTier)
+            : mTier];
     }
 
     @Override
     public long maxEUOutput() {
-        return V[getBaseMetaTileEntity().isAllowedToWork() ? mTier : mTier + 1];
+        return V[getBaseMetaTileEntity().isAllowedToWork() ? mTier
+            : gregtech.common.iis.IISProgression.transformerHighTier(mTier)];
     }
 
     @Override

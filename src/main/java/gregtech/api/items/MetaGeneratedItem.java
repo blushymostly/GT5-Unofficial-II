@@ -434,6 +434,7 @@ public abstract class MetaGeneratedItem extends MetaBaseItem implements IGT_Item
     public void getSubItems(Item aItem, CreativeTabs aCreativeTab, List<ItemStack> aList) {
         int j = mEnabledItems.length();
         for (int i = 0; i < j; i++) if (mVisibleItems.get(i) || (D1 && mEnabledItems.get(i))) {
+            if (gregtech.common.iis.IISProgression.isDisabled(new ItemStack(this, 1, mOffset + i))) continue;
             Long[] tStats = mElectricStats.get((short) (mOffset + i));
             if (tStats != null && tStats[3] < 0) {
                 ItemStack tStack = new ItemStack(this, 1, mOffset + i);

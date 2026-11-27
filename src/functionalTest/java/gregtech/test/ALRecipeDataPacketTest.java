@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -25,11 +26,30 @@ class ALRecipeDataPacketTest {
     static Map<ItemId, List<RecipeAssemblyLine>> recipesByOutput;
     static List<RecipeAssemblyLine> duplicateOutputGroup;
     static RecipeAssemblyLine uniqueOutputRecipe;
+    static final List<RecipeAssemblyLine> fixtures = new ArrayList<>();
 
     @BeforeAll
     static void findRecipeGroups() {
+        duplicateOutputGroup = null;
+        uniqueOutputRecipe = null;
+        // Packet identity/deduplication must not depend on which optional progression recipes the pack enables.
+        for (int variant = 0; variant < 3; variant++) {
+            var recipe = new RecipeAssemblyLine(
+                new net.minecraft.item.ItemStack(net.minecraft.init.Items.feather),
+                20,
+                30,
+                new net.minecraft.item.ItemStack[] {
+                    new net.minecraft.item.ItemStack(net.minecraft.init.Items.paper, variant + 1) },
+                new net.minecraftforge.fluids.FluidStack[0],
+                new net.minecraft.item.ItemStack(net.minecraft.init.Items.book, 1, variant < 2 ? 32000 : 32001),
+                20,
+                30);
+            fixtures.add(recipe);
+        }
+        RecipeAssemblyLine.sAssemblylineRecipes.addAll(fixtures);
+        gregtech.api.util.AssemblyLineUtils.invalidateRecipeCache();
         recipesByOutput = new HashMap<>();
-        for (RecipeAssemblyLine recipe : RecipeAssemblyLine.sAssemblylineRecipes) {
+        for (RecipeAssemblyLine recipe : fixtures) {
             recipesByOutput.computeIfAbsent(ItemId.create(recipe.mOutput), id -> new ArrayList<>())
                 .add(recipe);
         }
@@ -37,6 +57,13 @@ class ALRecipeDataPacketTest {
             if (duplicateOutputGroup == null && group.size() >= 2) duplicateOutputGroup = group;
             if (uniqueOutputRecipe == null && group.size() == 1) uniqueOutputRecipe = group.get(0);
         }
+    }
+
+    @AfterAll
+    static void removeFixtureRecipes() {
+        RecipeAssemblyLine.sAssemblylineRecipes.removeAll(fixtures);
+        fixtures.clear();
+        gregtech.api.util.AssemblyLineUtils.invalidateRecipeCache();
     }
 
     private static ALRecipeDataPacket roundTrip(ALRecipeDataPacket packet) {

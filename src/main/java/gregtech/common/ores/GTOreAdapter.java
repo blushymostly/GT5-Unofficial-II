@@ -161,6 +161,7 @@ public final class GTOreAdapter implements IOreAdapter<Materials> {
     @Override
     public boolean supports(OreInfo<?> info) {
         if (!(info.material instanceof Materials gtMat)) return false;
+        if (gregtech.common.iis.IISContentPolicy.isDisabledMaterial(gtMat)) return false;
         if (!OrePrefixes.ore.doGenerateItem(gtMat)) return false;
 
         IStoneType stoneType = info.stoneType == null ? gtMat.getValidStones()

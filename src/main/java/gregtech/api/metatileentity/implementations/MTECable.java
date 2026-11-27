@@ -96,7 +96,7 @@ public class MTECable extends MetaPipeEntity implements IMetaTileEntityCable, IL
         mThickNess = aThickNess;
         mMaterial = aMaterial;
         mAmperage = aAmperage;
-        mVoltage = aVoltage;
+        mVoltage = gregtech.common.iis.IISProgression.cableVoltage(aMaterial, aVoltage);
         mInsulated = aInsulated;
         mCanShock = aCanShock;
         mCableLossPerMeter = aCableLossPerMeter;
@@ -108,7 +108,7 @@ public class MTECable extends MetaPipeEntity implements IMetaTileEntityCable, IL
         mThickNess = aThickNess;
         mMaterial = aMaterial;
         mAmperage = aAmperage;
-        mVoltage = aVoltage;
+        mVoltage = gregtech.common.iis.IISProgression.cableVoltage(aMaterial, aVoltage);
         mInsulated = aInsulated;
         mCanShock = aCanShock;
         mCableLossPerMeter = aCableLossPerMeter;

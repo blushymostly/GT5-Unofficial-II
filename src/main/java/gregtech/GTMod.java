@@ -650,7 +650,10 @@ public class GTMod {
             GT_FML_LOGGER
                 .info("Executed 2nd pass of delayed Crafting Recipes ({}). Have another Cake.", stopwatch.stop());
         }
+        gregtech.common.iis.IISProgression.registerTerminalRecipes();
         gregtech.common.iis.IISDisassembly.registerRecipes();
+        gregtech.common.iis.IISContentPolicy.initialize();
+        gregtech.common.iis.IISProgression.removeDisabledRecipes();
         GregTechAPI.sGTCompleteLoad = null;
         GregTechAPI.sFullLoadFinished = true;
     }
@@ -809,6 +812,7 @@ public class GTMod {
     @Mod.EventHandler
     public void onServerStarted(FMLServerStartedEvent event) {
         proxy.onServerStarted(event);
+        gregtech.common.iis.IISProgression.removeDisabledRecipes();
         if (RecipeMapBackend.shouldValidateLookup()) {
             GT_FML_LOGGER.info("GTRecipeLookupValidator: enabled; waiting for first server tick after server start.");
             FMLCommonHandler.instance()

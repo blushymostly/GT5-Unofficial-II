@@ -114,7 +114,8 @@ public class RecyclerBlacklistLoader implements Runnable {
                 addToRecyclerBlackList(new ItemStack((Item) item));
             }
         } catch (Throwable t) {
-            GT_FML_LOGGER.info("Skipping AE2FC recycler blacklist entry {}.{} ({})", holderClass, fieldName, t.toString());
+            GT_FML_LOGGER
+                .info("Skipping AE2FC recycler blacklist entry {}.{} ({})", holderClass, fieldName, t.toString());
         }
     }
 }

@@ -41,7 +41,7 @@ public class MTETransformerHiAmp extends MTETransformer {
 
     @Override
     public long maxEUStore() {
-        return ((512L + GTValues.V[(this.mTier + 1)] * 2L) * 8);
+        return ((512L + GTValues.V[gregtech.common.iis.IISProgression.transformerHighTier(mTier)] * 2L) * 8);
     }
 
     @Override
@@ -73,29 +73,41 @@ public class MTETransformerHiAmp extends MTETransformer {
         ITexture[][][] rTextures = new ITexture[12][17][];
         for (byte i = -1; i < 16; i++) {
             rTextures[0][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_OUT_MULTI_16A[mTier + 1] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_OUT_MULTI_16A[gregtech.common.iis.IISProgression
+                    .transformerHighTier(mTier)] };
             rTextures[1][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_OUT_MULTI_16A[mTier + 1] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_OUT_MULTI_16A[gregtech.common.iis.IISProgression
+                    .transformerHighTier(mTier)] };
             rTextures[2][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_OUT_MULTI_16A[mTier + 1] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_OUT_MULTI_16A[gregtech.common.iis.IISProgression
+                    .transformerHighTier(mTier)] };
             rTextures[3][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_IN_MULTI_4A[mTier + 2] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_IN_MULTI_4A[gregtech.common.iis.IISProgression
+                    .transformerHighTier(mTier) + 1] };
             rTextures[4][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_IN_MULTI_4A[mTier + 2] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_IN_MULTI_4A[gregtech.common.iis.IISProgression
+                    .transformerHighTier(mTier) + 1] };
             rTextures[5][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_IN_MULTI_4A[mTier + 2] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_IN_MULTI_4A[gregtech.common.iis.IISProgression
+                    .transformerHighTier(mTier) + 1] };
             rTextures[6][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_IN_MULTI_16A[mTier + 1] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_IN_MULTI_16A[gregtech.common.iis.IISProgression
+                    .transformerHighTier(mTier)] };
             rTextures[7][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_IN_MULTI_16A[mTier + 1] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_IN_MULTI_16A[gregtech.common.iis.IISProgression
+                    .transformerHighTier(mTier)] };
             rTextures[8][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_IN_MULTI_16A[mTier + 1] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_IN_MULTI_16A[gregtech.common.iis.IISProgression
+                    .transformerHighTier(mTier)] };
             rTextures[9][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_OUT_MULTI_4A[mTier + 2] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_OUT_MULTI_4A[gregtech.common.iis.IISProgression
+                    .transformerHighTier(mTier) + 1] };
             rTextures[10][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_OUT_MULTI_4A[mTier + 2] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_OUT_MULTI_4A[gregtech.common.iis.IISProgression
+                    .transformerHighTier(mTier) + 1] };
             rTextures[11][i + 1] = new ITexture[] { Textures.BlockIcons.MACHINE_CASINGS[mTier][i + 1],
-                Textures.BlockIcons.OVERLAYS_ENERGY_OUT_MULTI_4A[mTier + 2] };
+                Textures.BlockIcons.OVERLAYS_ENERGY_OUT_MULTI_4A[gregtech.common.iis.IISProgression
+                    .transformerHighTier(mTier) + 1] };
         }
         return rTextures;
     }

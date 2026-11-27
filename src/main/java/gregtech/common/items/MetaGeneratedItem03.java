@@ -2152,7 +2152,7 @@ public class MetaGeneratedItem03 extends MetaGeneratedItemX32 implements IItemFi
         registerTieredTooltip(ItemList.Circuit_Neuroprocessor.get(1), LuV);
         registerTieredTooltip(ItemList.Circuit_Wetwarecomputer.get(1), ZPM);
         registerTieredTooltip(ItemList.Circuit_Wetwaresupercomputer.get(1), UV);
-        registerTieredTooltip(ItemList.Circuit_Wetwaremainframe.get(1), UHV);
+        registerTieredTooltip(ItemList.Circuit_Wetwaremainframe.get(1), MAX);
         registerTieredTooltip(ItemList.Circuit_Bioprocessor.get(1), ZPM);
         registerTieredTooltip(ItemList.Circuit_Biowarecomputer.get(1), UV);
         registerTieredTooltip(ItemList.Circuit_Biowaresupercomputer.get(1), UHV);

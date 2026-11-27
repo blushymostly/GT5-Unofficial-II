@@ -39,7 +39,8 @@ public abstract class MTETieredMachineBlock extends MetaTileEntity {
     public MTETieredMachineBlock(int aID, String aName, String aNameRegional, int aTier, int aInvSlotCount,
         String aDescription, ITexture... aTextures) {
         super(aID, aName, aNameRegional, aInvSlotCount);
-        mTier = (byte) Math.max(0, Math.min(aTier, 14));
+        mTier = (byte) Math
+            .max(0, Math.min(gregtech.common.iis.IISProgression.machineTier(aID, getClass(), aTier), 14));
         mDescriptionArray = aDescription == null ? GTValues.emptyStringArray : new String[] { aDescription };
         // must always be the last call!
         if (GTMod.GT.isClientSide()) mTextures = getTextureSet(aTextures);
@@ -49,7 +50,8 @@ public abstract class MTETieredMachineBlock extends MetaTileEntity {
     public MTETieredMachineBlock(int aID, String aName, String aNameRegional, int aTier, int aInvSlotCount,
         String[] aDescription, ITexture... aTextures) {
         super(aID, aName, aNameRegional, aInvSlotCount);
-        mTier = (byte) Math.max(0, Math.min(aTier, 15));
+        mTier = (byte) Math
+            .max(0, Math.min(gregtech.common.iis.IISProgression.machineTier(aID, getClass(), aTier), 15));
         mDescriptionArray = aDescription == null ? GTValues.emptyStringArray : aDescription;
 
         // must always be the last call!

@@ -44,11 +44,9 @@ public class GregtechHiAmpTransformer {
             .set(new MTETransformerHiAmp(Transformer_HA_MAX_UV.ID, "transformer.ha.tier.08", "", 8).getStackForm(1L));
         ItemStack mItem_1;
         ItemStack mItem_2;
-        ItemStack mItem_3;
 
         mItem_1 = new ItemStack(GregTechAPI.sBlockCasings5, 1, 3);
         mItem_2 = new ItemStack(GregTechAPI.sBlockCasings5, 1, 4);
-        mItem_3 = new ItemStack(GregTechAPI.sBlockCasings5, 1, 9);
 
         GTModHandler.addCraftingRecipe(
             GregtechItemList.Transformer_HA_LV_ULV.get(1L),
@@ -99,7 +97,7 @@ public class GregtechHiAmpTransformer {
             GregtechItemList.Transformer_HA_MAX_UV.get(1L),
             GTModHandler.RecipeBits.BITS,
             new Object[] { "KBB", "CM ", "KBB", 'M', ItemList.Transformer_MAX_UV, 'C',
-                OrePrefixes.wireGt04.get(Materials.Bedrockium), 'B', OrePrefixes.wireGt04.get(Materials.NaquadahAlloy),
-                'K', mItem_3 });
+                OrePrefixes.wireGt04.get(Materials.SuperconductorUHV), 'B',
+                OrePrefixes.wireGt04.get(Materials.NaquadahAlloy), 'K', ItemList.Circuit_Chip_HPIC });
     }
 }

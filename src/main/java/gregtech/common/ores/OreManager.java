@@ -137,6 +137,8 @@ public final class OreManager {
                 ImmutableBlockMeta oreBlock = oreAdapter.getBlock(info);
 
                 if (oreBlock != null) {
+                    if (gregtech.common.iis.IISProgression
+                        .isDisabled(new ItemStack(oreBlock.getBlock(), 1, oreBlock.getBlockMeta()))) continue;
                     return oreBlock;
                 }
             }

@@ -211,6 +211,8 @@ public class NEIGTConfig implements IConfigureNEI {
     }
 
     private void hideItems() {
+        API.addItemFilter(() -> stack -> !gregtech.common.iis.IISProgression.isDisabled(stack));
+        gregtech.common.iis.IISProgression.hideDisabledItems();
         GTOreAdapter.INSTANCE.hideOres();
     }
 
@@ -265,6 +267,7 @@ public class NEIGTConfig implements IConfigureNEI {
         for (int i = 1; i < GregTechAPI.METATILEENTITIES.length; i++) {
             IMetaTileEntity mte = GregTechAPI.METATILEENTITIES[i];
             if (!(mte instanceof RecipeMapWorkable recipeMapWorkable)) continue;
+            if (gregtech.common.iis.IISProgression.isDisabled(mte.getStackForm(1))) continue;
             boolean deprecated = recipeMapWorkable.isDeprecated();
             for (RecipeMap<?> recipeMap : recipeMapWorkable.getAvailableRecipeMaps()) {
                 for (RecipeCategory recipeCategory : recipeMap.getAssociatedCategories()) {

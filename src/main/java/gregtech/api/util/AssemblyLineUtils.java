@@ -28,6 +28,12 @@ public class AssemblyLineUtils {
         .arrayListValues()
         .build();
 
+    /** Rebuild lazily after pack progression rules remove recipes, including on subsequent server starts. */
+    public static void invalidateRecipeCache() {
+        AL_RECIPE_LOOKUP.clear();
+        loadedALRecipes = false;
+    }
+
     private static void loadALRecipes() {
         if (loadedALRecipes) return;
 

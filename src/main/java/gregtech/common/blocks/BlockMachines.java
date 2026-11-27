@@ -698,7 +698,8 @@ public class BlockMachines extends GTGenericBlock implements IDebugableBlock, IT
     @Override
     public void getSubBlocks(Item item, CreativeTabs aCreativeTab, List<ItemStack> outputSubBlocks) {
         for (int i = 1; i < GregTechAPI.METATILEENTITIES.length; i++) {
-            if (GregTechAPI.METATILEENTITIES[i] != null) {
+            if (GregTechAPI.METATILEENTITIES[i] != null
+                && !gregtech.common.iis.IISProgression.isDisabled(new ItemStack(item, 1, i))) {
                 outputSubBlocks.add(new ItemStack(item, 1, i));
             }
         }

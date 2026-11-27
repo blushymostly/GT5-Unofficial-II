@@ -148,7 +148,7 @@ public abstract class BlockCasingsAbstract extends GTGenericBlock
     public void getSubBlocks(Item aItem, CreativeTabs aCreativeTab, List<ItemStack> aList) {
         for (int i = 0; i < 16; i++) {
             ItemStack aStack = new ItemStack(aItem, 1, i);
-            if (!aStack.getDisplayName()
+            if (!gregtech.common.iis.IISProgression.isDisabled(aStack) && !aStack.getDisplayName()
                 .contains(".name")) aList.add(aStack);
         }
     }
