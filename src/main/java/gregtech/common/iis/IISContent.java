@@ -39,7 +39,7 @@ public final class IISContent {
         dirtyWater = GTFluidFactory.builder("iis.dirtywater")
             .withDefaultLocalName("Dirty Water")
             .withStateAndTemperature(FluidState.LIQUID, 300)
-            .withTextureName("fluid.water")
+            .withTextures(IISRenderAssets.WATER_STILL, IISRenderAssets.WATER_FLOW)
             .withColorRGBA(new short[] { 82, 39, 20, 255 })
             .buildAndRegister()
             .addLocalizedName()
@@ -47,7 +47,7 @@ public final class IISContent {
         muddyWater = GTFluidFactory.builder("iis.muddywater")
             .withDefaultLocalName("Muddy Water")
             .withStateAndTemperature(FluidState.LIQUID, 300)
-            .withTextureName("fluid.water")
+            .withTextures(IISRenderAssets.WATER_STILL, IISRenderAssets.WATER_FLOW)
             .withColorRGBA(new short[] { 82, 51, 74, 255 })
             .buildAndRegister()
             .addLocalizedName()
@@ -58,6 +58,7 @@ public final class IISContent {
     }
 
     public static void registerMachines() {
+        IISRenderAssets.registerMiningIcons();
         mineDigger = new MTEPrimitiveMiningMachine(
             MetaTileEntityIDs.IIS_PrimitiveMineDigger.ID,
             "iis.primitive_mine_digger",
