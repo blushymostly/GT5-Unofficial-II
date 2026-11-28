@@ -93,6 +93,7 @@ public class MTERecipeLoader implements Runnable {
         registerUnpackager();
         registerWiremill();
         registerDrawerFramer();
+        gregtech.common.iis.IISHighTierMachineRecipes.register();
     }
 
     private static void registerAlloySmelter() {

@@ -1695,6 +1695,7 @@ public enum GTBeeDefinition implements IBeeDefinition {
         AlleleHelper.instance.set(template, HUMIDITY_TOLERANCE, Tolerance.BOTH_1);
         AlleleHelper.instance.set(template, NOCTURNAL, true);
     }, dis -> {
+        if (!iisHasWalrusResource()) return;
         IBeeMutationCustom tMutation = dis
             .registerMutation(getSpecies(MAGICBEES, "Watery"), getSpecies(MAGICBEES, "Catty"), 45, 2);
         if (ExtraCells2.isModLoaded()) {
@@ -2866,6 +2867,10 @@ public enum GTBeeDefinition implements IBeeDefinition {
 
     private void setAlleles(IAllele[] template) {
         this.mAlleles.accept(template);
+    }
+
+    private static boolean iisHasWalrusResource() {
+        return !ExtraCells2.isModLoaded() || GameRegistry.findItem(ExtraCells2.ID, "walrus") != null;
     }
 
     private void registerMutations() {

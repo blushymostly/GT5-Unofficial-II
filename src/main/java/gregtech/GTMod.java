@@ -652,6 +652,7 @@ public class GTMod {
         }
         gregtech.common.iis.IISProgression.registerTerminalRecipes();
         gregtech.common.iis.IISDisassembly.registerRecipes();
+        gregtech.common.iis.IISHighTierMachineRecipes.registerSupportingRecipes();
         gregtech.common.iis.IISContentPolicy.initialize();
         gregtech.common.iis.IISProgression.removeDisabledRecipes();
         GregTechAPI.sGTCompleteLoad = null;

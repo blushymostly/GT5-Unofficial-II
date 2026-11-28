@@ -97,7 +97,7 @@ public class MTEPrimitiveMiningMachine extends MTEIISMachine {
         if (side != facing) return new ITexture[] { casing };
         String icon = digger ? "primitive_digger" : "primitive_miner";
         return new ITexture[] { casing, TextureFactory
-            .of(Textures.BlockIcons.custom("gregtech", "iis/" + icon + "/OVERLAY_FRONT" + (active ? "_ACTIVE" : ""))) };
+            .of(IISRenderAssets.miningIcon("gregtech", "iis/" + icon + "/OVERLAY_FRONT" + (active ? "_ACTIVE" : ""))) };
     }
 
     @Override
