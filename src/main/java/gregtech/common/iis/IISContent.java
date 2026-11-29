@@ -28,6 +28,7 @@ public final class IISContent {
     public static ItemStack mineDigger;
     public static ItemStack miner;
     public static ItemStack well;
+    public static ItemStack processingArray;
     public static ItemStack advancedProcessingArray;
     public static ItemStack waterPumpPrimitive;
     public static final ItemStack[] WATER_PUMPS = new ItemStack[6];
@@ -72,6 +73,10 @@ public final class IISContent {
             "Primitive Small Ore Miner",
             false).getStackForm(1);
         well = new MTEWell(MetaTileEntityIDs.IIS_Well.ID, "iis.well", "Well").getStackForm(1);
+        processingArray = new MTEProcessingArray(
+            MetaTileEntityIDs.IIS_ProcessingArray.ID,
+            "iis.processing_array",
+            "Processing Array").getStackForm(1);
         advancedProcessingArray = new MTEAdvancedProcessingArray(
             MetaTileEntityIDs.IIS_AdvancedProcessingArray.ID,
             "iis.advanced_processing_array",
@@ -146,11 +151,20 @@ public final class IISContent {
                 .getToolWithStats(IDMetaTool01.IIS_PRIMITIVE_DRILL.ID, 1, Materials.Flint, Materials.Stone, null),
             bits,
             new Object[] { " Fh", "FFF", "FF ", 'F', new ItemStack(Items.flint) });
+        // IIS PA craft (Digital Transformer → EV→HV transformer stand-in).
+        long bitsd = bits | GTModHandler.RecipeBits.DISMANTLEABLE;
+        GTModHandler.addCraftingRecipe(
+            processingArray,
+            bitsd,
+            new Object[] { "CTC", "FMF", "CBC", 'M', ItemList.Hull_EV, 'B', ItemList.Electric_Pump_EV, 'C',
+                OrePrefixes.circuit.get(Materials.IV), 'F', ItemList.Robot_Arm_EV, 'T',
+                ItemList.Transformer_EV_HV });
+        // IIS APA craft: needs PA as ingredient.
         GTModHandler.addCraftingRecipe(
             advancedProcessingArray,
-            bits,
-            new Object[] { "RAR", "CHC", "RAR", 'R', ItemList.Robot_Arm_LuV, 'A', ItemList.Machine_IV_Assembler, 'H',
-                ItemList.Hull_LuV, 'C', OrePrefixes.circuit.get(Materials.LuV) });
+            bitsd,
+            new Object[] { "RRR", "CPC", "CPC", 'R', ItemList.Robot_Arm_LuV, 'C',
+                OrePrefixes.circuit.get(Materials.LuV), 'P', processingArray });
 
         GTModHandler.addCraftingRecipe(
             waterPumpPrimitive,

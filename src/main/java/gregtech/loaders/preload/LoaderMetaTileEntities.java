@@ -142,6 +142,7 @@ import gregtech.common.tileentities.machines.multi.MTEAirFilter3;
 import gregtech.common.tileentities.machines.multi.MTEAlgaePond;
 import gregtech.common.tileentities.machines.multi.MTEAssemblyLine;
 import gregtech.common.tileentities.machines.multi.MTEBrickedBlastFurnace;
+import gregtech.common.tileentities.machines.multi.MTEBronzeBlastFurnace;
 import gregtech.common.tileentities.machines.multi.MTECharcoalPit;
 import gregtech.common.tileentities.machines.multi.MTECleanroom;
 import gregtech.common.tileentities.machines.multi.MTECokeOven;
@@ -319,6 +320,12 @@ public class LoaderMetaTileEntities implements Runnable { // TODO CHECK CIRCUIT 
     private static void registerMultiblockControllers() {
         ItemList.CokeOvenController
             .set(new MTECokeOven(COKE_OVEN_CONTROLLER.ID, "multimachine.cokeoven", "Coke Oven").getStackForm(1L));
+
+        ItemList.Machine_Bronze_BlastFurnace.set(
+            new MTEBronzeBlastFurnace(
+                BRONZE_BLAST_FURNACE_CONTROLLER.ID,
+                "bronzemachine.blastfurnace",
+                "Primitive Bronze Plated Blast Furnace").getStackForm(1L));
 
         ItemList.Machine_Bricked_BlastFurnace.set(
             new MTEBrickedBlastFurnace(
