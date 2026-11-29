@@ -115,6 +115,7 @@ public enum MetaTileEntityIDs {
     SIMPLE_SOLAR_BOILER(105),
     STEAM_MACERATOR(106),
     HP_STEAM_MACERATOR(107),
+    BRONZE_BLAST_FURNACE_CONTROLLER(108),
     STEAM_EXTRACTOR(109),
     HP_STEAM_EXTRACTOR(110),
     AUTO_MAINTENANCE_HATCH(111),
@@ -2094,6 +2095,7 @@ public enum MetaTileEntityIDs {
     IIS_PrimitiveMiner(32101),
     IIS_Well(32102),
     IIS_AdvancedProcessingArray(32103),
+    IIS_ProcessingArray(32104),
     IIS_FluidFilter_LV(32110),
     IIS_FluidFilter_MV(32111),
     IIS_FluidFilter_HV(32112),
@@ -2117,7 +2119,13 @@ public enum MetaTileEntityIDs {
     IIS_Disassembler_IV(32134),
     IIS_Disassembler_LuV(32135),
     IIS_Disassembler_ZPM(32136),
-    IIS_Disassembler_UV(32137);
+    IIS_Disassembler_UV(32137),
+    IIS_WaterPump_Primitive(32140),
+    IIS_WaterPump_LV(32141),
+    IIS_WaterPump_MV(32142),
+    IIS_WaterPump_HV(32143),
+    IIS_WaterPump_EV(32144),
+    IIS_WaterPump_IV(32145);
 
     public final int ID;
 

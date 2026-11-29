@@ -17,6 +17,7 @@ import gregtech.api.items.MetaBaseItem;
 import gregtech.api.items.MetaGeneratedTool;
 import gregtech.api.metatileentity.implementations.MTEBasicTank;
 import gregtech.api.util.GTUtility;
+import gregtech.common.iis.MTEWaterPumpBase;
 
 public class BehaviourPlungerFluid extends BehaviourNone {
 
@@ -49,6 +50,11 @@ public class BehaviourPlungerFluid extends BehaviourNone {
         }
         if (aTileEntity instanceof IGregTechTileEntity tTileEntity) {
             IMetaTileEntity mTileEntity = tTileEntity.getMetaTileEntity();
+            if (aPlayer.isSneaking() && mTileEntity instanceof MTEWaterPumpBase pump) {
+                pump.clearIntakeClog();
+                GTUtility.sendChatToPlayer(aPlayer, StatCollector.translateToLocal("gt.plunger.clearpump"));
+                return true;
+            }
             if (mTileEntity instanceof MTEBasicTank machine) {
                 if (machine.mFluid != null && machine.mFluid.amount > 0)
                     machine.mFluid.amount = machine.mFluid.amount - Math.min(machine.mFluid.amount, drainAmount);

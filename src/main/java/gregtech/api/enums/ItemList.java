@@ -759,6 +759,7 @@ public enum ItemList implements IItemContainer {
     Machine_Bronze_Hammer,
     Machine_Bronze_Compressor,
     Machine_Bronze_AlloySmelter,
+    Machine_Bronze_BlastFurnace,
     Machine_Bricked_BlastFurnace,
     Machine_Steel_Boiler_Lava,
     Machine_Steel_Boiler,
@@ -855,6 +856,13 @@ public enum ItemList implements IItemContainer {
     Casing_Firebox_Steel,
     Casing_Firebox_TungstenSteel,
     Casing_Chemically_Inert,
+
+    Casing_IIS_Pump_Intake_Primitive,
+    Casing_IIS_Pump_Intake_LV,
+    Casing_IIS_Pump_Intake_MV,
+    Casing_IIS_Pump_Intake_HV,
+    Casing_IIS_Pump_Intake_EV,
+    Casing_IIS_Pump_Intake_IV,
 
     Casing_MiningOsmiridium,
     Casing_RobustTungstenSteel,

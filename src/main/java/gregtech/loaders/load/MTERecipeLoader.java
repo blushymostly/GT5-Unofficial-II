@@ -2144,6 +2144,12 @@ public class MTERecipeLoader implements Runnable {
                 OrePrefixes.frameGt.get(Materials.Iridium) });
 
         GTModHandler.addCraftingRecipe(
+            ItemList.Machine_Bronze_BlastFurnace.get(1L),
+            NOT_REMOVABLE | BUFFERED | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
+            new Object[] { "PFP", "FwF", "PFP", 'P', OrePrefixes.plate.get(Materials.Bronze), 'F',
+                OreDictNames.craftingFurnace });
+
+        GTModHandler.addCraftingRecipe(
             ItemList.Machine_Bricked_BlastFurnace.get(1L),
             NOT_REMOVABLE | BUFFERED | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
             new Object[] { "BFB", "FwF", "BFB", 'B', ItemList.Casing_Firebricks, 'F',

@@ -84,11 +84,21 @@ public class MTEBrickedBlastFurnace extends MetaTileEntity implements IAlignment
             transpose(
                 new String[][] { { "ccc", "c-c", "ccc" }, { "ccc", "clc", "ccc" }, { "c~c", "clc", "ccc" },
                     { "ccc", "ccc", "ccc" }, }))
-        .addElement('c', lazy(t -> ofBlock(GregTechAPI.sBlockCasings4, 15)))
+        .addElement('c', lazy(t -> ofBlock(t.getCasingBlock(), t.getCasingMeta())))
         .addElement('l', ofChain(ofBlockAnyMeta(Blocks.lava, 1), ofBlockAnyMeta(Blocks.flowing_lava, 1), isAir()))
         .build();
 
     private MultiblockTooltipBuilder tooltipBuilder;
+
+    /** Casing block for the 3×4×3 shell. Subclasses override for bronze plated bricks. */
+    protected Block getCasingBlock() {
+        return GregTechAPI.sBlockCasings4;
+    }
+
+    /** Casing meta for the 3×4×3 shell. Firebricks = 15. */
+    protected int getCasingMeta() {
+        return 15;
+    }
 
     public int mMaxProgresstime = 0;
     private volatile boolean mUpdated;
@@ -131,20 +141,25 @@ public class MTEBrickedBlastFurnace extends MetaTileEntity implements IAlignment
 
     protected MultiblockTooltipBuilder getTooltip() {
         if (tooltipBuilder == null) {
-            tooltipBuilder = new MultiblockTooltipBuilder();
-            tooltipBuilder.addMachineType(StatCollector.translateToLocal("gt.mbtt.machine_type.bricked_blast_furnace"))
-                .addMarkdown(new ResourceLocation("gregtech", "bricked-blast-furnace"))
-                .addPollutionAmount(GTMod.proxy.mPollutionPrimitveBlastFurnacePerSecond)
-                .beginStructureBlock(3, 4, 3, true)
-                .addController(StatCollector.translateToLocal("gt.mbtt.structure.front_center"))
-                .addCasing("32", Casings.Firebricks.getLocalizedName(), false)
-                .addAir(StatCollector.translateToLocal("gt.mbtt.structure.interior_and_top_center"))
-                .addStructureInfo("")
-                .addStructureFooter(StatCollector.translateToLocal("gt.mbtt.structure.wallshare_1"))
-                .addStructureFooter(StatCollector.translateToLocal("gt.mbtt.structure.wallshare_2"))
-                .toolTipFinisher();
+            tooltipBuilder = createTooltipBuilder();
         }
         return tooltipBuilder;
+    }
+
+    protected MultiblockTooltipBuilder createTooltipBuilder() {
+        MultiblockTooltipBuilder builder = new MultiblockTooltipBuilder();
+        builder.addMachineType(StatCollector.translateToLocal("gt.mbtt.machine_type.bricked_blast_furnace"))
+            .addMarkdown(new ResourceLocation("gregtech", "bricked-blast-furnace"))
+            .addPollutionAmount(GTMod.proxy.mPollutionPrimitveBlastFurnacePerSecond)
+            .beginStructureBlock(3, 4, 3, true)
+            .addController(StatCollector.translateToLocal("gt.mbtt.structure.front_center"))
+            .addCasing("32", Casings.Firebricks.getLocalizedName(), false)
+            .addAir(StatCollector.translateToLocal("gt.mbtt.structure.interior_and_top_center"))
+            .addStructureInfo("")
+            .addStructureFooter(StatCollector.translateToLocal("gt.mbtt.structure.wallshare_1"))
+            .addStructureFooter(StatCollector.translateToLocal("gt.mbtt.structure.wallshare_2"))
+            .toolTipFinisher();
+        return builder;
     }
 
     @Override
