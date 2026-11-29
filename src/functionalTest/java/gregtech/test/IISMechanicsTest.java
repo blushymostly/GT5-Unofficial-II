@@ -37,19 +37,19 @@ class IISMechanicsTest {
 
     @Test
     void flintStarterToolRecipesProduceDistinctToolsWithLegacyStats() {
-        assertFlintRecipe(IDMetaTool01.IIS_FLINT_SWORD, " F ", " F ", " S ");
-        assertFlintRecipe(IDMetaTool01.IIS_FLINT_PICKAXE, "FFF", " S ", " S ");
-        assertFlintRecipe(IDMetaTool01.IIS_FLINT_SHOVEL, " F ", " S ", " S ");
-        assertFlintRecipe(IDMetaTool01.IIS_FLINT_AXE, "FF ", "FS ", " S ");
-        assertFlintRecipe(IDMetaTool01.IIS_FLINT_AXE, " FF", " SF", " S ");
-        assertFlintRecipe(IDMetaTool01.IIS_FLINT_HOE, "FF ", " S ", " S ");
-        assertFlintRecipe(IDMetaTool01.IIS_FLINT_HOE, " FF", " S ", " S ");
+        assertFlintRecipe(IDMetaTool01.SWORD, " F ", " F ", " S ");
+        assertFlintRecipe(IDMetaTool01.PICKAXE, "FFF", " S ", " S ");
+        assertFlintRecipe(IDMetaTool01.SHOVEL, " F ", " S ", " S ");
+        assertFlintRecipe(IDMetaTool01.AXE, "FF ", "FS ", " S ");
+        assertFlintRecipe(IDMetaTool01.AXE, " FF", " SF", " S ");
+        assertFlintRecipe(IDMetaTool01.HOE, "FF ", " S ", " S ");
+        assertFlintRecipe(IDMetaTool01.HOE, " FF", " S ", " S ");
 
         ItemStack sword = MetaGeneratedTool01.INSTANCE
-            .getToolWithStats(IDMetaTool01.IIS_FLINT_SWORD.ID, 1, Materials.Flint, Materials.Wood, null);
+            .getToolWithStats(IDMetaTool01.SWORD.ID, 1, Materials.Flint, Materials.Wood, null);
         assertEquals(1, EnchantmentHelper.getEnchantmentLevel(Enchantment.fireAspect.effectId, sword));
         ItemStack pickaxe = MetaGeneratedTool01.INSTANCE
-            .getToolWithStats(IDMetaTool01.IIS_FLINT_PICKAXE.ID, 1, Materials.Flint, Materials.Wood, null);
+            .getToolWithStats(IDMetaTool01.PICKAXE.ID, 1, Materials.Flint, Materials.Wood, null);
         assertTrue(pickaxe.getItem().canHarvestBlock(Blocks.stone, pickaxe));
         assertFalse(pickaxe.getItem().canHarvestBlock(Blocks.diamond_ore, pickaxe));
     }

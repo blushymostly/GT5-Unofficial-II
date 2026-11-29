@@ -17,11 +17,15 @@ import static gregtech.common.items.IDMetaTool01.FILE_HV;
 import static gregtech.common.items.IDMetaTool01.FILE_LV;
 import static gregtech.common.items.IDMetaTool01.FILE_MV;
 import static gregtech.common.items.IDMetaTool01.HARDHAMMER;
+import static gregtech.common.items.IDMetaTool01.HOE;
+import static gregtech.common.items.IDMetaTool01.AXE;
 import static gregtech.common.items.IDMetaTool01.JACKHAMMER_HV;
 import static gregtech.common.items.IDMetaTool01.JACKHAMMER_LV;
 import static gregtech.common.items.IDMetaTool01.JACKHAMMER_MV;
 import static gregtech.common.items.IDMetaTool01.KNIFE;
 import static gregtech.common.items.IDMetaTool01.MORTAR;
+import static gregtech.common.items.IDMetaTool01.PICKAXE;
+import static gregtech.common.items.IDMetaTool01.PLOW;
 import static gregtech.common.items.IDMetaTool01.PLUNGER;
 import static gregtech.common.items.IDMetaTool01.POCKET_BRANCHCUTTER;
 import static gregtech.common.items.IDMetaTool01.POCKET_FILE;
@@ -33,6 +37,9 @@ import static gregtech.common.items.IDMetaTool01.POCKET_WIRECUTTER;
 import static gregtech.common.items.IDMetaTool01.ROLLING_PIN;
 import static gregtech.common.items.IDMetaTool01.SAW;
 import static gregtech.common.items.IDMetaTool01.SCOOP;
+import static gregtech.common.items.IDMetaTool01.SENSE;
+import static gregtech.common.items.IDMetaTool01.SHOVEL;
+import static gregtech.common.items.IDMetaTool01.SWORD;
 import static gregtech.common.items.IDMetaTool01.SCREWDRIVER;
 import static gregtech.common.items.IDMetaTool01.SCREWDRIVER_HV;
 import static gregtech.common.items.IDMetaTool01.SCREWDRIVER_LV;
@@ -46,6 +53,7 @@ import static gregtech.common.items.IDMetaTool01.TURBINE;
 import static gregtech.common.items.IDMetaTool01.TURBINE_HUGE;
 import static gregtech.common.items.IDMetaTool01.TURBINE_LARGE;
 import static gregtech.common.items.IDMetaTool01.TURBINE_SMALL;
+import static gregtech.common.items.IDMetaTool01.UNIVERSALSPADE;
 import static gregtech.common.items.IDMetaTool01.WIRECUTTER;
 import static gregtech.common.items.IDMetaTool01.WIRECUTTER_HV;
 import static gregtech.common.items.IDMetaTool01.WIRECUTTER_LV;
@@ -93,17 +101,24 @@ import gregtech.common.tools.ToolFile;
 import gregtech.common.tools.ToolFileHV;
 import gregtech.common.tools.ToolFileLV;
 import gregtech.common.tools.ToolFileMV;
+import gregtech.common.tools.ToolAxe;
 import gregtech.common.tools.ToolHardHammer;
-import gregtech.common.tools.ToolIISFlint;
+import gregtech.common.tools.ToolHoe;
 import gregtech.common.tools.ToolJackHammerHV;
 import gregtech.common.tools.ToolJackHammerLV;
 import gregtech.common.tools.ToolJackHammerMV;
 import gregtech.common.tools.ToolKnife;
 import gregtech.common.tools.ToolMortar;
+import gregtech.common.tools.ToolPickaxe;
+import gregtech.common.tools.ToolPlow;
 import gregtech.common.tools.ToolPlunger;
 import gregtech.common.tools.ToolRollingPin;
 import gregtech.common.tools.ToolSaw;
 import gregtech.common.tools.ToolScoop;
+import gregtech.common.tools.ToolSense;
+import gregtech.common.tools.ToolShovel;
+import gregtech.common.tools.ToolSword;
+import gregtech.common.tools.ToolUniversalSpade;
 import gregtech.common.tools.ToolScrewdriver;
 import gregtech.common.tools.ToolScrewdriverHV;
 import gregtech.common.tools.ToolScrewdriverLV;
@@ -143,7 +158,48 @@ public class MetaGeneratedTool01 extends MetaGeneratedTool {
     public MetaGeneratedTool01() {
         super("metatool.01");
         INSTANCE = this;
-        for (ToolIISFlint.Kind tool : ToolIISFlint.Kind.values()) tool.register(this);
+        addTool(
+            SWORD.ID,
+            "Sword",
+            "",
+            new ToolSword(),
+            ToolDictNames.craftingToolSword,
+            ToolDictNames.craftingToolBlade,
+            new TCAspects.TC_AspectStack(TCAspects.INSTRUMENTUM, 2L),
+            new TCAspects.TC_AspectStack(TCAspects.TELUM, 4L));
+        addTool(
+            PICKAXE.ID,
+            "Pickaxe",
+            "",
+            new ToolPickaxe(),
+            ToolDictNames.craftingToolPickaxe,
+            new TCAspects.TC_AspectStack(TCAspects.INSTRUMENTUM, 2L),
+            new TCAspects.TC_AspectStack(TCAspects.PERFODIO, 4L));
+        addTool(
+            SHOVEL.ID,
+            "Shovel",
+            "",
+            new ToolShovel(),
+            ToolDictNames.craftingToolShovel,
+            new TCAspects.TC_AspectStack(TCAspects.INSTRUMENTUM, 2L),
+            new TCAspects.TC_AspectStack(TCAspects.PERFODIO, 4L));
+        addTool(
+            AXE.ID,
+            "Axe",
+            "",
+            new ToolAxe(),
+            ToolDictNames.craftingToolAxe,
+            new TCAspects.TC_AspectStack(TCAspects.INSTRUMENTUM, 2L),
+            new TCAspects.TC_AspectStack(TCAspects.METO, 2L),
+            new TCAspects.TC_AspectStack(TCAspects.ARBOR, 2L));
+        addTool(
+            HOE.ID,
+            "Hoe",
+            "",
+            new ToolHoe(),
+            ToolDictNames.craftingToolHoe,
+            new TCAspects.TC_AspectStack(TCAspects.INSTRUMENTUM, 2L),
+            new TCAspects.TC_AspectStack(TCAspects.MESSIS, 4L));
         addTool(
             SAW.ID,
             "Saw",
@@ -254,6 +310,21 @@ public class MetaGeneratedTool01 extends MetaGeneratedTool {
             new TCAspects.TC_AspectStack(TCAspects.INSTRUMENTUM, 2L),
             new TCAspects.TC_AspectStack(TCAspects.METO, 2L),
             new TCAspects.TC_AspectStack(TCAspects.HERBA, 2L));
+        GregTechAPI.registerTool(
+            addTool(
+                UNIVERSALSPADE.ID,
+                "Universal Spade",
+                "",
+                new ToolUniversalSpade(),
+                ToolDictNames.craftingToolBlade,
+                ToolDictNames.craftingToolShovel,
+                ToolDictNames.craftingToolCrowbar,
+                ToolDictNames.craftingToolSaw,
+                new TCAspects.TC_AspectStack(TCAspects.INSTRUMENTUM, 2L),
+                new TCAspects.TC_AspectStack(TCAspects.TELUM, 1L),
+                new TCAspects.TC_AspectStack(TCAspects.METO, 1L),
+                new TCAspects.TC_AspectStack(TCAspects.FABRICO, 1L)),
+            GregTechAPI.sCrowbarList);
         addTool(
             KNIFE.ID,
             "Knife",
@@ -273,6 +344,25 @@ public class MetaGeneratedTool01 extends MetaGeneratedTool {
             new TCAspects.TC_AspectStack(TCAspects.INSTRUMENTUM, 2L),
             new TCAspects.TC_AspectStack(TCAspects.FABRICO, 2L),
             new TCAspects.TC_AspectStack(TCAspects.CORPUS, 4L));
+        addTool(
+            SENSE.ID,
+            "Sense",
+            "Because a Scythe doesn't make Sense",
+            new ToolSense(),
+            ToolDictNames.craftingToolBlade,
+            new TCAspects.TC_AspectStack(TCAspects.INSTRUMENTUM, 2L),
+            new TCAspects.TC_AspectStack(TCAspects.METO, 2L),
+            new TCAspects.TC_AspectStack(TCAspects.HERBA, 2L),
+            new TCAspects.TC_AspectStack(TCAspects.MORTUUS, 2L));
+        addTool(
+            PLOW.ID,
+            "Plow",
+            "Used to get rid of Snow",
+            new ToolPlow(),
+            ToolDictNames.craftingToolPlow,
+            new TCAspects.TC_AspectStack(TCAspects.INSTRUMENTUM, 2L),
+            new TCAspects.TC_AspectStack(TCAspects.METO, 2L),
+            new TCAspects.TC_AspectStack(TCAspects.GELUM, 2L));
 
         addTool(
             PLUNGER.ID,
@@ -758,17 +848,37 @@ public class MetaGeneratedTool01 extends MetaGeneratedTool {
             new Object[] { ToolDictNames.craftingToolMortar, new ItemStack(Items.blaze_rod, 1) });
     }
 
-    @Override
-    protected void addCreativeVariants(ItemStack stack, List<ItemStack> variants) {
-        if (getToolStats(stack) instanceof ToolIISFlint flint) {
-            variants.add(flint.createStack(this));
-        } else {
-            super.addCreativeVariants(stack, variants);
-        }
-    }
-
     private void initCraftingShapedRecipes() {
-        for (ToolIISFlint.Kind tool : ToolIISFlint.Kind.values()) tool.addRecipe(this);
+        GTModHandler.addCraftingRecipe(
+            INSTANCE.getToolWithStats(SWORD.ID, 1, Materials.Flint, Materials.Wood, null),
+            GTModHandler.RecipeBits.NOT_REMOVABLE,
+            new Object[] { "F", "F", "S", 'S', OrePrefixes.stick.get(Materials.Wood), 'F',
+                new ItemStack(Items.flint, 1) });
+        GTModHandler.addCraftingRecipe(
+            INSTANCE.getToolWithStats(PICKAXE.ID, 1, Materials.Flint, Materials.Wood, null),
+            GTModHandler.RecipeBits.NOT_REMOVABLE,
+            new Object[] { "FFF", " S ", " S ", 'S', OrePrefixes.stick.get(Materials.Wood), 'F',
+                new ItemStack(Items.flint, 1) });
+        GTModHandler.addCraftingRecipe(
+            INSTANCE.getToolWithStats(SHOVEL.ID, 1, Materials.Flint, Materials.Wood, null),
+            GTModHandler.RecipeBits.NOT_REMOVABLE,
+            new Object[] { "F", "S", "S", 'S', OrePrefixes.stick.get(Materials.Wood), 'F',
+                new ItemStack(Items.flint, 1) });
+        GTModHandler.addCraftingRecipe(
+            INSTANCE.getToolWithStats(AXE.ID, 1, Materials.Flint, Materials.Wood, null),
+            GTModHandler.RecipeBits.MIRRORED | GTModHandler.RecipeBits.NOT_REMOVABLE,
+            new Object[] { "FF", "FS", " S", 'S', OrePrefixes.stick.get(Materials.Wood), 'F',
+                new ItemStack(Items.flint, 1) });
+        GTModHandler.addCraftingRecipe(
+            INSTANCE.getToolWithStats(HOE.ID, 1, Materials.Flint, Materials.Wood, null),
+            GTModHandler.RecipeBits.MIRRORED | GTModHandler.RecipeBits.NOT_REMOVABLE,
+            new Object[] { "FF", " S", " S", 'S', OrePrefixes.stick.get(Materials.Wood), 'F',
+                new ItemStack(Items.flint, 1) });
+        GTModHandler.addCraftingRecipe(
+            INSTANCE.getToolWithStats(KNIFE.ID, 1, Materials.Flint, Materials.Wood, null),
+            GTModHandler.RecipeBits.NOT_REMOVABLE,
+            new Object[] { "F", "S", 'S', OrePrefixes.stick.get(Materials.Wood), 'F',
+                new ItemStack(Items.flint, 1) });
         GTModHandler.addCraftingRecipe(
             INSTANCE.getToolWithStats(MORTAR.ID, 1, Materials.Flint, Materials.Stone, null),
             GTModHandler.RecipeBits.NOT_REMOVABLE,
@@ -841,10 +951,5 @@ public class MetaGeneratedTool01 extends MetaGeneratedTool {
             GTModHandler.RecipeBits.NOT_REMOVABLE,
             new Object[] { "  S", " I ", "S f", 'I', OrePrefixes.ingot.get(Materials.IronWood), 'S',
                 OrePrefixes.stick.get(Materials.IronWood) });
-
-        GTModHandler.addCraftingRecipe(
-            INSTANCE.getToolWithStats(KNIFE.ID, 1, Materials.Flint, Materials.Wood, null),
-            GTModHandler.RecipeBits.NOT_REMOVABLE,
-            new Object[] { "F", "S", 'S', OrePrefixes.stick.get(Materials.Wood), 'F', new ItemStack(Items.flint, 1) });
     }
 }

@@ -51,11 +51,11 @@ public class MaterialIconRegistry {
         CELL("/cell", TextureType.ITEM),
         CELL_PLASMA("/cellPlasma", TextureType.ITEM),
 
-        VOID_05("/void", TextureType.ITEM),
-        VOID_06("/void", TextureType.ITEM),
-        VOID_07("/void", TextureType.ITEM),
-        VOID_08("/void", TextureType.ITEM),
-        VOID_09("/void", TextureType.ITEM),
+        TOOL_HEAD_SWORD("/toolHeadSword", TextureType.ITEM),
+        TOOL_HEAD_PICKAXE("/toolHeadPickaxe", TextureType.ITEM),
+        TOOL_HEAD_SHOVEL("/toolHeadShovel", TextureType.ITEM),
+        TOOL_HEAD_AXE("/toolHeadAxe", TextureType.ITEM),
+        TOOL_HEAD_HOE("/toolHeadHoe", TextureType.ITEM),
 
         TOOL_HEAD_HAMMER("/toolHeadHammer", TextureType.ITEM),
         TOOL_HEAD_FILE("/toolHeadFile", TextureType.ITEM),
@@ -64,10 +64,10 @@ public class MaterialIconRegistry {
         TOOL_HEAD_CHAINSAW("/toolHeadChainsaw", TextureType.ITEM),
         TOOL_HEAD_WRENCH("/toolHeadWrench", TextureType.ITEM),
 
-        VOID_10("/void", TextureType.ITEM),
-        VOID_11("/void", TextureType.ITEM),
-        VOID_12("/void", TextureType.ITEM),
-        VOID_13("/void", TextureType.ITEM),
+        TOOL_HEAD_UNIVERSAL_SPADE("/toolHeadUniversalSpade", TextureType.ITEM),
+        TOOL_HEAD_SENSE("/toolHeadSense", TextureType.ITEM),
+        TOOL_HEAD_PLOW("/toolHeadPlow", TextureType.ITEM),
+        TOOL_HEAD_ARROW("/toolHeadArrow", TextureType.ITEM),
 
         TOOL_HEAD_SCREWDRIVER("/toolHeadScrewdriver", TextureType.ITEM),
         TOOL_HEAD_BUZZSAW("/toolHeadBuzzSaw", TextureType.ITEM),
