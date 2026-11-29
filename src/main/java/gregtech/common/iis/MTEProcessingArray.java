@@ -1,5 +1,6 @@
 package gregtech.common.iis;
 
+import static com.gtnewhorizon.structurelib.structure.StructureUtility.ofBlock;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.onElementPass;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.transpose;
 import static gregtech.api.enums.HatchElement.Energy;
@@ -19,7 +20,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.gtnewhorizon.structurelib.alignment.constructable.ISurvivalConstructable;
 import com.gtnewhorizon.structurelib.structure.IStructureDefinition;
+import com.gtnewhorizon.structurelib.structure.ISurvivalBuildEnvironment;
 import com.gtnewhorizon.structurelib.structure.StructureDefinition;
 
 import gregtech.GTMod;
@@ -49,22 +52,21 @@ import gregtech.api.util.MultiblockTooltipBuilder;
 
 /** Mid-tier IIS Processing Array: 3×3×3 tungstensteel shell, up to 16 singleblocks. */
 public class MTEProcessingArray extends MTEExtendedPowerMultiBlockBase<MTEProcessingArray>
-    implements ICasingTextureProvider {
+    implements ICasingTextureProvider, ISurvivalConstructable {
 
+    /** Same hatch/casing pattern as Vacuum Freezer / Large Chemical Reactor for BlockRenderer. */
     private static final IStructureDefinition<MTEProcessingArray> STRUCTURE = StructureDefinition
         .<MTEProcessingArray>builder()
         .addShape(
             "main",
-            transpose(
-                new String[][] { { "CCC", "CCC", "CCC" }, { "C~C", "C-C", "CCC" }, { "CCC", "CCC", "CCC" } }))
+            transpose(new String[][] { { "CCC", "CCC", "CCC" }, { "C~C", "C-C", "CCC" }, { "CCC", "CCC", "CCC" } }))
         .addElement(
             'C',
             buildHatchAdder(MTEProcessingArray.class)
-                .atLeast(InputBus, OutputBus, InputHatch, OutputHatch, Energy, Maintenance)
-                .casingIndex(Casings.RobustTungstenSteelMachineCasing.textureId)
+                .atLeast(InputHatch, OutputHatch, InputBus, OutputBus, Maintenance, Energy)
+                .casingIndex(Casings.RobustTungstenSteelMachineCasing.getTextureId())
                 .hint(1)
-                .buildAndChain(
-                    onElementPass(machine -> machine.casings++, Casings.RobustTungstenSteelMachineCasing.asElement())))
+                .buildAndChain(onElementPass(machine -> machine.casings++, ofBlock(GregTechAPI.sBlockCasings4, 0))))
         .build();
 
     private int casings;
@@ -186,6 +188,12 @@ public class MTEProcessingArray extends MTEExtendedPowerMultiBlockBase<MTEProces
     }
 
     @Override
+    public int survivalConstruct(ItemStack stack, int elementBudget, ISurvivalBuildEnvironment env) {
+        if (mMachine) return -1;
+        return survivalBuildPiece("main", stack, 1, 1, 0, elementBudget, env, false, true);
+    }
+
+    @Override
     public void checkMachine(IGregTechTileEntity tile, ItemStack stack, List<StructureError> errors) {
         casings = 0;
         if (!checkPiece("main", 1, 1, 0, errors)) return;
@@ -205,9 +213,10 @@ public class MTEProcessingArray extends MTEExtendedPowerMultiBlockBase<MTEProces
     public ITexture[] getTexture(IGregTechTileEntity tile, ForgeDirection side, ForgeDirection facing, int color,
         boolean active, boolean redstone) {
         if (side != facing) return new ITexture[] { getCasingTexture() };
-        return new ITexture[] { getCasingTexture(), TextureFactory
-            .of(active ? Textures.BlockIcons.OVERLAY_FRONT_PROCESSING_ARRAY_ACTIVE
-                : Textures.BlockIcons.OVERLAY_FRONT_PROCESSING_ARRAY) };
+        return new ITexture[] { getCasingTexture(),
+            TextureFactory.of(
+                active ? Textures.BlockIcons.OVERLAY_FRONT_PROCESSING_ARRAY_ACTIVE
+                    : Textures.BlockIcons.OVERLAY_FRONT_PROCESSING_ARRAY) };
     }
 
     @Override
@@ -221,6 +230,7 @@ public class MTEProcessingArray extends MTEExtendedPowerMultiBlockBase<MTEProces
             .beginStructureBlock(3, 3, 3, true)
             .addController("Front center")
             .addCasingInfoMin("Robust Tungstensteel Machine Casing", 16, false)
+            .addAir("Interior")
             .addInputBus("Any casing", 1)
             .addOutputBus("Any casing", 1)
             .addInputHatch("Any casing", 1)

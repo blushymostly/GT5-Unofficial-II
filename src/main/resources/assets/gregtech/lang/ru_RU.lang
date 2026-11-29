@@ -10793,16 +10793,17 @@ gt.oreprefix.material_ore.with_stone=[Р СѓРґР°] %1$s (%2$s)
 gt.oreprefix.small_material_ore.with_stone=[РњР°Р»Р°СЏ СЂСѓРґР°] %1$s (%2$s)
 
 # IIS water pumps + intakes
-gt.blockmachines.iis.waterpump.0.name=Примитивный водяной насос
-gt.blockmachines.iis.waterpump.1.name=Электрический водяной насос (LV)
-gt.blockmachines.iis.waterpump.2.name=Электрический водяной насос (MV)
-gt.blockmachines.iis.waterpump.3.name=Электрический водяной насос (HV)
-gt.blockmachines.iis.waterpump.4.name=Электрический водяной насос (EV)
-gt.blockmachines.iis.waterpump.5.name=Электрический водяной насос (IV)
-gt.blockcasingsiis.0.name=Примитивный входной модуль насоса
-gt.blockcasingsiis.1.name=Входной модуль насоса (LV)
-gt.blockcasingsiis.2.name=Входной модуль насоса (MV)
-gt.blockcasingsiis.3.name=Входной модуль насоса (HV)
-gt.blockcasingsiis.4.name=Входной модуль насоса (EV)
-gt.blockcasingsiis.5.name=Входной модуль насоса (IV)
-gt.plunger.clearpump=Очищено
+gt.blockmachines.iis.waterpump.0.name=РџСЂРёРјРёС‚РёРІРЅС‹Р№ РІРѕРґСЏРЅРѕР№ РЅР°СЃРѕСЃ
+gt.blockmachines.iis.waterpump.1.name=Р­Р»РµРєС‚СЂРёС‡РµСЃРєРёР№ РІРѕРґСЏРЅРѕР№ РЅР°СЃРѕСЃ (LV)
+gt.blockmachines.iis.waterpump.2.name=Р­Р»РµРєС‚СЂРёС‡РµСЃРєРёР№ РІРѕРґСЏРЅРѕР№ РЅР°СЃРѕСЃ (MV)
+gt.blockmachines.iis.waterpump.3.name=Р­Р»РµРєС‚СЂРёС‡РµСЃРєРёР№ РІРѕРґСЏРЅРѕР№ РЅР°СЃРѕСЃ (HV)
+gt.blockmachines.iis.waterpump.4.name=Р­Р»РµРєС‚СЂРёС‡РµСЃРєРёР№ РІРѕРґСЏРЅРѕР№ РЅР°СЃРѕСЃ (EV)
+gt.blockmachines.iis.waterpump.5.name=Р­Р»РµРєС‚СЂРёС‡РµСЃРєРёР№ РІРѕРґСЏРЅРѕР№ РЅР°СЃРѕСЃ (IV)
+gt.blockcasingsiis.0.name=РџСЂРёРјРёС‚РёРІРЅС‹Р№ РІС…РѕРґРЅРѕР№ РјРѕРґСѓР»СЊ РЅР°СЃРѕСЃР°
+gt.blockcasingsiis.1.name=Р’С…РѕРґРЅРѕР№ РјРѕРґСѓР»СЊ РЅР°СЃРѕСЃР° (LV)
+gt.blockcasingsiis.2.name=Р’С…РѕРґРЅРѕР№ РјРѕРґСѓР»СЊ РЅР°СЃРѕСЃР° (MV)
+gt.blockcasingsiis.3.name=Р’С…РѕРґРЅРѕР№ РјРѕРґСѓР»СЊ РЅР°СЃРѕСЃР° (HV)
+gt.blockcasingsiis.4.name=Р’С…РѕРґРЅРѕР№ РјРѕРґСѓР»СЊ РЅР°СЃРѕСЃР° (EV)
+gt.blockcasingsiis.5.name=Р’С…РѕРґРЅРѕР№ РјРѕРґСѓР»СЊ РЅР°СЃРѕСЃР° (IV)
+gt.plunger.clearpump=РћС‡РёС‰РµРЅРѕ
+

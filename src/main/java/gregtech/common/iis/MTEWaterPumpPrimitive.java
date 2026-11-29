@@ -1,7 +1,11 @@
 package gregtech.common.iis;
 
+import static gregtech.api.enums.HatchElement.InputHatch;
+
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
+
+import com.gtnewhorizon.structurelib.structure.IStructureDefinition;
 
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.Textures;
@@ -18,6 +22,11 @@ import gregtech.api.util.MultiblockTooltipBuilder;
 import gregtech.common.blocks.BlockCasingsIIS;
 
 public class MTEWaterPumpPrimitive extends MTEWaterPumpBase {
+
+    private static final IStructureDefinition<MTEWaterPumpPrimitive> STRUCTURE = buildControllerCubeStructure(
+        MTEWaterPumpPrimitive.class,
+        InputHatch,
+        BlockCasingsIIS.pumpBodyTextureId(0));
 
     private static final IIconContainer[] FACES = new IIconContainer[] {
         Textures.BlockIcons.OVERLAY_PRIMITIVE_PUMP_ACTIVE, Textures.BlockIcons.OVERLAY_PRIMITIVE_PUMP_INACTIVE };
@@ -61,6 +70,16 @@ public class MTEWaterPumpPrimitive extends MTEWaterPumpBase {
     }
 
     @Override
+    protected Materials getStructurePipeMaterial() {
+        return Materials.Bronze;
+    }
+
+    @Override
+    public IStructureDefinition<MTEWaterPumpPrimitive> getStructureDefinition() {
+        return STRUCTURE;
+    }
+
+    @Override
     public boolean checkRecipe(ItemStack stack) {
         super.checkRecipe(stack);
         if (!depleteInput(GTModHandler.getSteam(40))) return false;
@@ -78,8 +97,10 @@ public class MTEWaterPumpPrimitive extends MTEWaterPumpBase {
     @Override
     public boolean addToStructure(TileEntity input, TileEntity pipe, TileEntity output, boolean doAdd) {
         if (input instanceof IGregTechTileEntity gtIn && gtIn.getMetaTileEntity() instanceof MTEHatchInput
-            && output instanceof IGregTechTileEntity gtOut && gtOut.getMetaTileEntity() instanceof MTEHatchOutput
-            && pipe instanceof IGregTechTileEntity gtPipe && gtPipe.getMetaTileEntity() instanceof MTEFluidPipe fluidPipe
+            && output instanceof IGregTechTileEntity gtOut
+            && gtOut.getMetaTileEntity() instanceof MTEHatchOutput
+            && pipe instanceof IGregTechTileEntity gtPipe
+            && gtPipe.getMetaTileEntity() instanceof MTEFluidPipe fluidPipe
             && fluidPipe.mMaterial == Materials.Bronze) {
             if (doAdd) {
                 addToMachineList((IGregTechTileEntity) input, BlockCasingsIIS.pumpBodyTextureId(0));
@@ -121,6 +142,12 @@ public class MTEWaterPumpPrimitive extends MTEWaterPumpBase {
             .addInfo("Must cover 128 surface water blocks in a radius of 16")
             .addInfo("Nearby pumps and clogging reduce efficiency; sneak-plunger clears clog")
             .addInfo("Uses 200 L of steam per second")
+            .beginStructureBlock(3, 2, 1, false)
+            .addController("Front left")
+            .addInputHatch("ULV steam input", 1)
+            .addOutputHatch("ULV only", 2)
+            .addOtherStructurePart("Bronze Fluid Pipe", "Above controller")
+            .addOtherStructurePart("Primitive Pump Intake", "Above energy/steam hatch")
             .toolTipFinisher();
     }
 }

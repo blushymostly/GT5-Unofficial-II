@@ -1,8 +1,17 @@
 package gregtech.common.tileentities.machines.multi;
 
-import net.minecraft.block.Block;
+import static com.gtnewhorizon.structurelib.structure.StructureUtility.isAir;
+import static com.gtnewhorizon.structurelib.structure.StructureUtility.lazy;
+import static com.gtnewhorizon.structurelib.structure.StructureUtility.ofBlock;
+import static com.gtnewhorizon.structurelib.structure.StructureUtility.ofBlockAnyMeta;
+import static com.gtnewhorizon.structurelib.structure.StructureUtility.ofChain;
+import static com.gtnewhorizon.structurelib.structure.StructureUtility.transpose;
+
+import net.minecraft.init.Blocks;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.common.util.ForgeDirection;
+
+import com.gtnewhorizon.structurelib.structure.IStructureDefinition;
 
 import gregtech.GTMod;
 import gregtech.api.GregTechAPI;
@@ -19,9 +28,23 @@ import gregtech.api.util.MultiblockTooltipBuilder;
 /**
  * IIS Bronze Plated Blast Furnace — same primitive BF behaviour as
  * {@link MTEBrickedBlastFurnace}, but built from Bronze Plated Bricks.
+ * <p>
+ * Owns a separate structure definition so StructureLib {@code lazy} caching cannot
+ * make Bricked BF require bronze plated bricks (or vice versa).
  */
 @IMetaTileEntity.SkipGenerateDescription
 public class MTEBronzeBlastFurnace extends MTEBrickedBlastFurnace {
+
+    private static final IStructureDefinition<MTEBrickedBlastFurnace> STRUCTURE_DEFINITION = IStructureDefinition
+        .<MTEBrickedBlastFurnace>builder()
+        .addShape(
+            "main",
+            transpose(
+                new String[][] { { "ccc", "c-c", "ccc" }, { "ccc", "clc", "ccc" }, { "c~c", "clc", "ccc" },
+                    { "ccc", "ccc", "ccc" }, }))
+        .addElement('c', lazy(t -> ofBlock(GregTechAPI.sBlockCasings1, 10)))
+        .addElement('l', ofChain(ofBlockAnyMeta(Blocks.lava, 1), ofBlockAnyMeta(Blocks.flowing_lava, 1), isAir()))
+        .build();
 
     public MTEBronzeBlastFurnace(int aID, String aName, String aNameRegional) {
         super(aID, aName, aNameRegional);
@@ -37,13 +60,8 @@ public class MTEBronzeBlastFurnace extends MTEBrickedBlastFurnace {
     }
 
     @Override
-    protected Block getCasingBlock() {
-        return GregTechAPI.sBlockCasings1;
-    }
-
-    @Override
-    protected int getCasingMeta() {
-        return 10;
+    public IStructureDefinition<MTEBrickedBlastFurnace> getStructureDefinition() {
+        return STRUCTURE_DEFINITION;
     }
 
     @Override
