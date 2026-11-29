@@ -1220,6 +1220,66 @@ public class OrePrefixes {
         .build();
 
     /** consisting out of 2 Ingots. */
+    public static final OrePrefixes toolHeadSword = new OrePrefixBuilder("toolHeadSword")
+        .withDefaultLocalName("Sword Blades")
+        .withSuffix(" Sword Blade")
+        .unifiable()
+        .materialBased()
+        .recyclable()
+        .materialGenerationBits(TOOL)
+        .materialAmount(M * 2)
+        .textureIndex(OrePrefixTextureID.TOOL_HEAD_SWORD)
+        .build();
+
+    /** consisting out of 3 Ingots. */
+    public static final OrePrefixes toolHeadPickaxe = new OrePrefixBuilder("toolHeadPickaxe")
+        .withDefaultLocalName("Pickaxe Heads")
+        .withSuffix(" Pickaxe Head")
+        .unifiable()
+        .materialBased()
+        .recyclable()
+        .materialGenerationBits(TOOL)
+        .materialAmount(M * 3)
+        .textureIndex(OrePrefixTextureID.TOOL_HEAD_PICKAXE)
+        .build();
+
+    /** consisting out of 1 Ingot. */
+    public static final OrePrefixes toolHeadShovel = new OrePrefixBuilder("toolHeadShovel")
+        .withDefaultLocalName("Shovel Heads")
+        .withSuffix(" Shovel Head")
+        .unifiable()
+        .materialBased()
+        .recyclable()
+        .materialGenerationBits(TOOL)
+        .materialAmount(M * 1)
+        .textureIndex(OrePrefixTextureID.TOOL_HEAD_SHOVEL)
+        .build();
+
+    /** consisting out of 3 Ingots. */
+    public static final OrePrefixes toolHeadAxe = new OrePrefixBuilder("toolHeadAxe")
+        .withDefaultLocalName("Axe Heads")
+        .withSuffix(" Axe Head")
+        .unifiable()
+        .materialBased()
+        .recyclable()
+        .materialGenerationBits(TOOL)
+        .materialAmount(M * 3)
+        .textureIndex(OrePrefixTextureID.TOOL_HEAD_AXE)
+        .build();
+
+    /** consisting out of 2 Ingots. */
+    public static final OrePrefixes toolHeadHoe = new OrePrefixBuilder("toolHeadHoe")
+        .withDefaultLocalName("Hoe Heads")
+        .withSuffix(" Hoe Head")
+        .unifiable()
+        .materialBased()
+        .recyclable()
+        .materialGenerationBits(TOOL)
+        .materialAmount(M * 2)
+        .textureIndex(OrePrefixTextureID.TOOL_HEAD_HOE)
+        .build();
+
+    /** consisting out of 2 Ingots. */
     public static final OrePrefixes toolHeadFile = new OrePrefixBuilder("toolHeadFile")
         .withDefaultLocalName("File Heads")
         .withSuffix(" File Head")
@@ -1312,6 +1372,54 @@ public class OrePrefixes {
         .materialGenerationBits(TOOL)
         .materialAmount(M * 4)
         .textureIndex(OrePrefixTextureID.TOOL_HEAD_WRENCH)
+        .build();
+
+    /** consisting out of 1 Ingot. */
+    public static final OrePrefixes toolHeadUniversalSpade = new OrePrefixBuilder("toolHeadUniversalSpade")
+        .withDefaultLocalName("Universal Spade Heads")
+        .withSuffix(" Universal Spade Head")
+        .unifiable()
+        .materialBased()
+        .recyclable()
+        .materialGenerationBits(TOOL)
+        .materialAmount(M * 1)
+        .textureIndex(OrePrefixTextureID.TOOL_HEAD_UNIVERSAL_SPADE)
+        .build();
+
+    /** consisting out of 3 Ingots. */
+    public static final OrePrefixes toolHeadSense = new OrePrefixBuilder("toolHeadSense")
+        .withDefaultLocalName("Sense Blades")
+        .withSuffix(" Sense Blade")
+        .unifiable()
+        .materialBased()
+        .recyclable()
+        .materialGenerationBits(TOOL)
+        .materialAmount(M * 3)
+        .textureIndex(OrePrefixTextureID.TOOL_HEAD_SENSE)
+        .build();
+
+    /** consisting out of 4 Ingots. */
+    public static final OrePrefixes toolHeadPlow = new OrePrefixBuilder("toolHeadPlow")
+        .withDefaultLocalName("Plow Heads")
+        .withSuffix(" Plow Head")
+        .unifiable()
+        .materialBased()
+        .recyclable()
+        .materialGenerationBits(TOOL)
+        .materialAmount(M * 4)
+        .textureIndex(OrePrefixTextureID.TOOL_HEAD_PLOW)
+        .build();
+
+    /** consisting out of 1/4 Ingot. */
+    public static final OrePrefixes toolHeadArrow = new OrePrefixBuilder("toolHeadArrow")
+        .withDefaultLocalName("Arrow Heads")
+        .withSuffix(" Arrow Head")
+        .unifiable()
+        .materialBased()
+        .recyclable()
+        .materialGenerationBits(TOOL)
+        .materialAmount(M / 4)
+        .textureIndex(OrePrefixTextureID.TOOL_HEAD_ARROW)
         .build();
 
     /** consisting out of 6 Ingots. */
@@ -2810,12 +2918,21 @@ public class OrePrefixes {
             OrePrefixes.screw,
             OrePrefixes.ring,
             OrePrefixes.foil,
+            OrePrefixes.toolHeadSword,
+            OrePrefixes.toolHeadPickaxe,
+            OrePrefixes.toolHeadShovel,
+            OrePrefixes.toolHeadAxe,
+            OrePrefixes.toolHeadHoe,
             OrePrefixes.toolHeadHammer,
             OrePrefixes.toolHeadFile,
             OrePrefixes.toolHeadSaw,
             OrePrefixes.toolHeadDrill,
             OrePrefixes.toolHeadChainsaw,
             OrePrefixes.toolHeadWrench,
+            OrePrefixes.toolHeadUniversalSpade,
+            OrePrefixes.toolHeadSense,
+            OrePrefixes.toolHeadPlow,
+            OrePrefixes.toolHeadArrow,
             OrePrefixes.toolHeadBuzzSaw,
             OrePrefixes.turbineBlade,
             OrePrefixes.wireFine,

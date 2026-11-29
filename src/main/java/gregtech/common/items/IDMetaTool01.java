@@ -3,11 +3,11 @@ package gregtech.common.items;
 public enum IDMetaTool01 {
 
     // Please pretty please, add your entries while conserving the order
-    IIS_FLINT_SWORD(0),
-    IIS_FLINT_PICKAXE(2),
-    IIS_FLINT_SHOVEL(4),
-    IIS_FLINT_AXE(6),
-    IIS_FLINT_HOE(8),
+    SWORD(0),
+    PICKAXE(2),
+    SHOVEL(4),
+    AXE(6),
+    HOE(8),
     SAW(10),
     HARDHAMMER(12),
     SOFTMALLET(14),
@@ -22,6 +22,8 @@ public enum IDMetaTool01 {
     UNIVERSALSPADE(32),
     KNIFE(34),
     BUTCHERYKNIFE(36),
+    SENSE(40),
+    PLOW(42),
     PLUNGER(44),
     ROLLING_PIN(46),
     DRILL_LV(100),
