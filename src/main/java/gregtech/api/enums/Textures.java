@@ -2671,6 +2671,9 @@ public class Textures {
             GTUtility.addTexturePage((byte) 8);
             GTUtility.addTexturePage((byte) 16);
             GTUtility.addTexturePage((byte) 17);
+            // IIS pump intake / pump-body casings (BlockCasingsIIS) — must exist before that
+            // block's super() calls setCasingTextureForId with page-18 indices.
+            GTUtility.addTexturePage((byte) 18);
             setCasingTextureForId(ERROR_TEXTURE_INDEX, ERROR_RENDERING[0]);
         }
 

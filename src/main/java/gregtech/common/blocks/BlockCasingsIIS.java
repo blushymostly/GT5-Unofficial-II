@@ -18,9 +18,14 @@ public class BlockCasingsIIS extends BlockCasingsAbstract {
     /** Texture page reserved for IIS casings / pump body icons. */
     public static final int TEXTURE_PAGE = 18;
 
+    static {
+        // Ensure page exists before super() indexes into casingTexturePages[18].
+        // Also pre-allocated in Textures.BlockIcons; this is belt-and-suspenders.
+        GTUtility.addTexturePage((byte) TEXTURE_PAGE);
+    }
+
     public BlockCasingsIIS() {
         super(ItemCasings.class, "gt.blockcasingsiis", MaterialCasings.INSTANCE, 6);
-        GTUtility.addTexturePage((byte) TEXTURE_PAGE);
 
         register(0, ItemList.Casing_IIS_Pump_Intake_Primitive);
         register(1, ItemList.Casing_IIS_Pump_Intake_LV);
