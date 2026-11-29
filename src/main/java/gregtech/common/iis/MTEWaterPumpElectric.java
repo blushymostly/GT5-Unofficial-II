@@ -64,6 +64,11 @@ public class MTEWaterPumpElectric extends MTEWaterPumpBase {
         return mTier;
     }
 
+    @Override
+    protected int getPreviewHatchTier() {
+        return getTier();
+    }
+
     public Materials getFrameMaterial() {
         return TIER_MATERIALS[Math.max(0, Math.min(TIER_MATERIALS.length - 1, getTier() - 1))];
     }
@@ -172,6 +177,12 @@ public class MTEWaterPumpElectric extends MTEWaterPumpBase {
             .addInfo("River → water, ocean → salt water, swamp → dirty water")
             .addInfo("Must cover " + getSurfaceBlocksCount() + " surface water blocks in a radius of " + getRadius())
             .addInfo("Nearby pumps and clogging reduce efficiency; sneak-plunger clears clog")
+            .beginStructureBlock(3, 2, 1, false)
+            .addController("Front left")
+            .addEnergyHatch(GTValues.VN[getTier()] + " only", 1)
+            .addOutputHatch(GTValues.VN[getTier()] + " only", 2)
+            .addOtherStructurePart(getFrameMaterial().mDefaultLocalName + " Fluid Pipe", "Above controller")
+            .addOtherStructurePart("Pump Intake (" + GTValues.VN[getTier()] + ")", "Above energy hatch")
             .toolTipFinisher();
     }
 }

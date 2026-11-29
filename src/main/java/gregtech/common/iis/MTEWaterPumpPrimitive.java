@@ -142,6 +142,12 @@ public class MTEWaterPumpPrimitive extends MTEWaterPumpBase {
             .addInfo("Must cover 128 surface water blocks in a radius of 16")
             .addInfo("Nearby pumps and clogging reduce efficiency; sneak-plunger clears clog")
             .addInfo("Uses 200 L of steam per second")
+            .beginStructureBlock(3, 2, 1, false)
+            .addController("Front left")
+            .addInputHatch("ULV steam input", 1)
+            .addOutputHatch("ULV only", 2)
+            .addOtherStructurePart("Bronze Fluid Pipe", "Above controller")
+            .addOtherStructurePart("Primitive Pump Intake", "Above energy/steam hatch")
             .toolTipFinisher();
     }
 }

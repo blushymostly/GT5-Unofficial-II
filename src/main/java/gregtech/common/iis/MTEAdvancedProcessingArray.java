@@ -1,6 +1,7 @@
 package gregtech.common.iis;
 
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.ofBlock;
+import static com.gtnewhorizon.structurelib.structure.StructureUtility.ofChain;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.onElementPass;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.transpose;
 import static gregtech.api.enums.HatchElement.Energy;
@@ -9,7 +10,6 @@ import static gregtech.api.enums.HatchElement.InputHatch;
 import static gregtech.api.enums.HatchElement.Maintenance;
 import static gregtech.api.enums.HatchElement.OutputBus;
 import static gregtech.api.enums.HatchElement.OutputHatch;
-import static gregtech.api.util.GTStructureUtility.buildHatchAdder;
 
 import java.util.List;
 import java.util.stream.Stream;
@@ -52,22 +52,39 @@ import gregtech.api.util.MultiblockTooltipBuilder;
 public class MTEAdvancedProcessingArray extends MTEExtendedPowerMultiBlockBase<MTEAdvancedProcessingArray>
     implements ICasingTextureProvider, ISurvivalConstructable {
 
+    private static final int CASING_TEXTURE = Casings.RobustTungstenSteelMachineCasing.getTextureId();
+
+    /**
+     * Hollow 5×5×5 shell. Written as Y-layers (bottom→top) for {@code transpose}; controller at front-center of
+     * the middle layer so construct offsets (2,2,0) match {@code ~}. Distinct hatch hint dots so BlockRenderer
+     * lists each hatch/bus type and its tiers.
+     */
     private static final IStructureDefinition<MTEAdvancedProcessingArray> STRUCTURE = StructureDefinition
         .<MTEAdvancedProcessingArray>builder()
         .addShape(
             "main",
             transpose(
-                new String[][] { { "CCCCC", "CCCCC", "CC~CC", "CCCCC", "CCCCC" },
-                    { "CCCCC", "C---C", "C---C", "C---C", "CCCCC" }, { "CCCCC", "C---C", "C---C", "C---C", "CCCCC" },
-                    { "CCCCC", "C---C", "C---C", "C---C", "CCCCC" }, { "CCCCC", "CCCCC", "CCCCC", "CCCCC", "CCCCC" } }))
+                new String[][] {
+                    // y=0 bottom
+                    { "CCCCC", "CCCCC", "CCCCC", "CCCCC", "CCCCC" },
+                    // y=1
+                    { "CCCCC", "C---C", "C---C", "C---C", "CCCCC" },
+                    // y=2 middle — controller on front (z=0)
+                    { "CC~CC", "C---C", "C---C", "C---C", "CCCCC" },
+                    // y=3
+                    { "CCCCC", "C---C", "C---C", "C---C", "CCCCC" },
+                    // y=4 top
+                    { "CCCCC", "CCCCC", "CCCCC", "CCCCC", "CCCCC" }, }))
         .addElement(
             'C',
-            buildHatchAdder(MTEAdvancedProcessingArray.class)
-                .atLeast(InputBus, OutputBus, InputHatch, OutputHatch, Energy, Maintenance)
-                .casingIndex(Casings.RobustTungstenSteelMachineCasing.getTextureId())
-                .hint(1)
-                // ofBlock — not Casings.asElement()'s nested lazy — so BlockRenderer can list casing stacks.
-                .buildAndChain(onElementPass(machine -> machine.casings++, ofBlock(GregTechAPI.sBlockCasings4, 0))))
+            ofChain(
+                InputBus.newAny(CASING_TEXTURE, 1),
+                OutputBus.newAny(CASING_TEXTURE, 2),
+                InputHatch.newAny(CASING_TEXTURE, 3),
+                OutputHatch.newAny(CASING_TEXTURE, 4),
+                Energy.newAny(CASING_TEXTURE, 5),
+                Maintenance.newAny(CASING_TEXTURE, 6),
+                onElementPass(machine -> machine.casings++, ofBlock(GregTechAPI.sBlockCasings4, 0))))
         .build();
 
     private int casings;
@@ -230,12 +247,13 @@ public class MTEAdvancedProcessingArray extends MTEExtendedPowerMultiBlockBase<M
             .beginStructureBlock(5, 5, 5, true)
             .addController("Front center")
             .addCasingInfoMin("Robust Tungstensteel Machine Casing", 60, false)
+            .addAir("Interior")
             .addInputBus("Any casing", 1)
-            .addOutputBus("Any casing", 1)
-            .addInputHatch("Any casing", 1)
-            .addOutputHatch("Any casing", 1)
-            .addEnergyHatch("Any casing", 1)
-            .addMaintenanceHatch("Any casing", 1)
+            .addOutputBus("Any casing", 2)
+            .addInputHatch("Any casing", 3)
+            .addOutputHatch("Any casing", 4)
+            .addEnergyHatch("Any casing", 5)
+            .addMaintenanceHatch("Any casing", 6)
             .toolTipFinisher();
     }
 

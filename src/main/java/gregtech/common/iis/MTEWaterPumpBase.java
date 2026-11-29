@@ -104,27 +104,98 @@ public abstract class MTEWaterPumpBase extends MTETooltipMultiBlockBase implemen
     protected abstract Materials getStructurePipeMaterial();
 
     /**
-     * Compact 2×2×1 controller cube used for StructureLib / BlockRenderer preview.
+     * Compact preview: controller + tier-matched power hatch + output hatch + pipe + intake casing.
      * Runtime validation still uses {@link #checkMachine} (pipe run + intake + biome).
      */
     protected static <T extends MTEWaterPumpBase> IStructureDefinition<T> buildControllerCubeStructure(Class<T> type,
         IHatchElement<? super T> powerHatch, int casingTextureId) {
         return StructureDefinition.<T>builder()
-            .addShape("main", transpose(new String[][] { { "PO" }, { "~H" } }))
+            .addShape("main", transpose(new String[][] { { "PIO" }, { "~H-" } }))
             .addElement(
                 'H',
                 buildHatchAdder(type).atLeast(powerHatch)
                     .casingIndex(casingTextureId)
                     .hint(1)
+                    // Only hatches at this pump's voltage tier (LV pump → LV energy, etc.).
+                    .hatchItemFilterAnd(t -> stack -> matchesPumpHatchTier(t, stack))
                     .build())
             .addElement(
                 'O',
                 buildHatchAdder(type).atLeast(HatchElement.OutputHatch)
                     .casingIndex(casingTextureId)
                     .hint(2)
+                    .hatchItemFilterAnd(t -> stack -> matchesPumpHatchTier(t, stack))
                     .build())
             .addElement('P', ofFluidPipe(T::getStructurePipeMaterial))
+            .addElement('I', ofIntakeCasing(T::getFilterMeta))
             .build();
+    }
+
+    /** Primitive = ULV (tier 0); electric pumps use {@link MTEWaterPumpElectric#getTier()}. */
+    protected int getPreviewHatchTier() {
+        return 0;
+    }
+
+    private static boolean matchesPumpHatchTier(MTEWaterPumpBase pump, ItemStack stack) {
+        if (!(ItemMachines
+            .getMetaTileEntity(stack) instanceof gregtech.api.metatileentity.implementations.MTEHatch hatch)) {
+            return false;
+        }
+        return hatch.mTier == pump.getPreviewHatchTier();
+    }
+
+    protected static <T extends MTEWaterPumpBase> IStructureElement<T> ofIntakeCasing(
+        java.util.function.ToIntFunction<T> filterMeta) {
+        return new IStructureElement<>() {
+
+            private ItemStack stackFor(T t) {
+                return new ItemStack(GregTechAPI.sBlockCasingsIIS, 1, filterMeta.applyAsInt(t));
+            }
+
+            @Override
+            public boolean check(T t, World world, int x, int y, int z) {
+                return world.getBlock(x, y, z) == GregTechAPI.sBlockCasingsIIS
+                    && world.getBlockMetadata(x, y, z) == filterMeta.applyAsInt(t);
+            }
+
+            @Override
+            public boolean spawnHint(T t, World world, int x, int y, int z, ItemStack trigger) {
+                StructureLibAPI.hintParticle(world, x, y, z, GregTechAPI.sBlockCasingsIIS, filterMeta.applyAsInt(t));
+                return true;
+            }
+
+            @Override
+            public boolean placeBlock(T t, World world, int x, int y, int z, ItemStack trigger) {
+                return world.setBlock(x, y, z, GregTechAPI.sBlockCasingsIIS, filterMeta.applyAsInt(t), 2);
+            }
+
+            @Override
+            public BlocksToPlace getBlocksToPlace(T t, World world, int x, int y, int z, ItemStack trigger,
+                AutoPlaceEnvironment env) {
+                return BlocksToPlace.create(stackFor(t));
+            }
+
+            @Override
+            public PlaceResult survivalPlaceBlock(T t, World world, int x, int y, int z, ItemStack trigger,
+                AutoPlaceEnvironment env) {
+                if (check(t, world, x, y, z)) return PlaceResult.SKIP;
+                if (!StructureLibAPI.isBlockTriviallyReplaceable(world, x, y, z, env.getActor())) {
+                    return PlaceResult.REJECT;
+                }
+                return StructureUtility.survivalPlaceBlock(
+                    stackFor(t),
+                    ItemStackPredicate.NBTMode.EXACT,
+                    null,
+                    true,
+                    world,
+                    x,
+                    y,
+                    z,
+                    env.getSource(),
+                    env.getActor(),
+                    env.getChatter());
+            }
+        };
     }
 
     /** Non-caching pipe element so Electric tiers keep their own pipe material in previews. */
