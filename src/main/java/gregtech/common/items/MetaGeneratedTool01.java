@@ -56,6 +56,7 @@ import static gregtech.common.items.IDMetaTool01.WRENCH_LV;
 import static gregtech.common.items.IDMetaTool01.WRENCH_MV;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -93,6 +94,7 @@ import gregtech.common.tools.ToolFileHV;
 import gregtech.common.tools.ToolFileLV;
 import gregtech.common.tools.ToolFileMV;
 import gregtech.common.tools.ToolHardHammer;
+import gregtech.common.tools.ToolIISFlint;
 import gregtech.common.tools.ToolJackHammerHV;
 import gregtech.common.tools.ToolJackHammerLV;
 import gregtech.common.tools.ToolJackHammerMV;
@@ -141,6 +143,7 @@ public class MetaGeneratedTool01 extends MetaGeneratedTool {
     public MetaGeneratedTool01() {
         super("metatool.01");
         INSTANCE = this;
+        for (ToolIISFlint.Kind tool : ToolIISFlint.Kind.values()) tool.register(this);
         addTool(
             SAW.ID,
             "Saw",
@@ -755,7 +758,17 @@ public class MetaGeneratedTool01 extends MetaGeneratedTool {
             new Object[] { ToolDictNames.craftingToolMortar, new ItemStack(Items.blaze_rod, 1) });
     }
 
+    @Override
+    protected void addCreativeVariants(ItemStack stack, List<ItemStack> variants) {
+        if (getToolStats(stack) instanceof ToolIISFlint flint) {
+            variants.add(flint.createStack(this));
+        } else {
+            super.addCreativeVariants(stack, variants);
+        }
+    }
+
     private void initCraftingShapedRecipes() {
+        for (ToolIISFlint.Kind tool : ToolIISFlint.Kind.values()) tool.addRecipe(this);
         GTModHandler.addCraftingRecipe(
             INSTANCE.getToolWithStats(MORTAR.ID, 1, Materials.Flint, Materials.Stone, null),
             GTModHandler.RecipeBits.NOT_REMOVABLE,

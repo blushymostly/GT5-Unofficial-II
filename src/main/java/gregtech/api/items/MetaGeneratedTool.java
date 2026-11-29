@@ -437,13 +437,15 @@ public abstract class MetaGeneratedTool extends MetaBaseItem
     @SideOnly(Side.CLIENT)
     public final void getSubItems(Item aItem, CreativeTabs aCreativeTab, List<ItemStack> aList) {
         for (int i = 0; i < 32766; i += 2) {
-            if (getToolStats(new ItemStack(this, 1, i)) != null) {
-                ItemStack tStack = new ItemStack(this, 1, i);
-                isItemStackUsable(tStack);
-                aList.add(tStack);
-                aList.add(getToolWithStats(i, 1, Materials.Neutronium, Materials.Neutronium, null));
-            }
+            ItemStack stack = new ItemStack(this, 1, i);
+            if (getToolStats(stack) != null) addCreativeVariants(stack, aList);
         }
+    }
+
+    protected void addCreativeVariants(ItemStack stack, List<ItemStack> variants) {
+        isItemStackUsable(stack);
+        variants.add(stack);
+        variants.add(getToolWithStats(stack.getItemDamage(), 1, Materials.Neutronium, Materials.Neutronium, null));
     }
 
     @Override

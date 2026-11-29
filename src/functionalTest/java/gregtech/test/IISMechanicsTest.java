@@ -8,7 +8,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.HashSet;
 import java.util.Set;
 
+import net.minecraft.enchantment.Enchantment;
+import net.minecraft.enchantment.EnchantmentHelper;
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
+import net.minecraft.inventory.Container;
+import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.CraftingManager;
 
 import org.junit.jupiter.api.Test;
 
@@ -16,14 +23,59 @@ import gregtech.api.GregTechAPI;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.MetaTileEntityIDs;
+import gregtech.api.items.MetaGeneratedTool;
 import gregtech.api.recipe.RecipeMaps;
 import gregtech.api.util.GTRecipe;
 import gregtech.api.util.GTUtility;
 import gregtech.common.iis.IISAutocanning;
 import gregtech.common.iis.IISContent;
 import gregtech.common.iis.IISRecipeMaps;
+import gregtech.common.items.IDMetaTool01;
+import gregtech.common.items.MetaGeneratedTool01;
 
 class IISMechanicsTest {
+
+    @Test
+    void flintStarterToolRecipesProduceDistinctToolsWithLegacyStats() {
+        assertFlintRecipe(IDMetaTool01.IIS_FLINT_SWORD, " F ", " F ", " S ");
+        assertFlintRecipe(IDMetaTool01.IIS_FLINT_PICKAXE, "FFF", " S ", " S ");
+        assertFlintRecipe(IDMetaTool01.IIS_FLINT_SHOVEL, " F ", " S ", " S ");
+        assertFlintRecipe(IDMetaTool01.IIS_FLINT_AXE, "FF ", "FS ", " S ");
+        assertFlintRecipe(IDMetaTool01.IIS_FLINT_AXE, " FF", " SF", " S ");
+        assertFlintRecipe(IDMetaTool01.IIS_FLINT_HOE, "FF ", " S ", " S ");
+        assertFlintRecipe(IDMetaTool01.IIS_FLINT_HOE, " FF", " S ", " S ");
+
+        ItemStack sword = MetaGeneratedTool01.INSTANCE
+            .getToolWithStats(IDMetaTool01.IIS_FLINT_SWORD.ID, 1, Materials.Flint, Materials.Wood, null);
+        assertEquals(1, EnchantmentHelper.getEnchantmentLevel(Enchantment.fireAspect.effectId, sword));
+        ItemStack pickaxe = MetaGeneratedTool01.INSTANCE
+            .getToolWithStats(IDMetaTool01.IIS_FLINT_PICKAXE.ID, 1, Materials.Flint, Materials.Wood, null);
+        assertTrue(pickaxe.getItem().canHarvestBlock(Blocks.stone, pickaxe));
+        assertFalse(pickaxe.getItem().canHarvestBlock(Blocks.diamond_ore, pickaxe));
+    }
+
+    private static void assertFlintRecipe(IDMetaTool01 expected, String... pattern) {
+        Container container = new Container() {
+
+            @Override
+            public boolean canInteractWith(net.minecraft.entity.player.EntityPlayer player) {
+                return true;
+            }
+        };
+        InventoryCrafting grid = new InventoryCrafting(container, 3, 3);
+        for (int slot = 0; slot < 9; slot++) {
+            char ingredient = pattern[slot / 3].charAt(slot % 3);
+            if (ingredient == 'F') grid.setInventorySlotContents(slot, new ItemStack(Items.flint));
+            if (ingredient == 'S') grid.setInventorySlotContents(slot, new ItemStack(Items.stick));
+        }
+        ItemStack result = CraftingManager.getInstance().findMatchingRecipe(grid, null);
+        assertNotNull(result, expected.name());
+        assertEquals(MetaGeneratedTool01.INSTANCE, result.getItem());
+        assertEquals(expected.ID, result.getItemDamage());
+        assertEquals(Materials.Flint, MetaGeneratedTool.getPrimaryMaterial(result));
+        assertEquals(Materials.Wood, MetaGeneratedTool.getSecondaryMaterial(result));
+        assertEquals(6400L, MetaGeneratedTool.getToolMaxDamage(result));
+    }
 
     @Test
     void organicReplicationPreservesSampleAndCopiesGeneticNbt() {
