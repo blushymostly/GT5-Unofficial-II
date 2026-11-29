@@ -1,5 +1,6 @@
 package gregtech.common.iis;
 
+import static com.gtnewhorizon.structurelib.structure.StructureUtility.ofBlock;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.onElementPass;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.transpose;
 import static gregtech.api.enums.HatchElement.Energy;
@@ -19,7 +20,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.gtnewhorizon.structurelib.alignment.constructable.ISurvivalConstructable;
 import com.gtnewhorizon.structurelib.structure.IStructureDefinition;
+import com.gtnewhorizon.structurelib.structure.ISurvivalBuildEnvironment;
 import com.gtnewhorizon.structurelib.structure.StructureDefinition;
 
 import gregtech.GTMod;
@@ -47,7 +50,7 @@ import gregtech.api.util.GTUtility;
 import gregtech.api.util.MultiblockTooltipBuilder;
 
 public class MTEAdvancedProcessingArray extends MTEExtendedPowerMultiBlockBase<MTEAdvancedProcessingArray>
-    implements ICasingTextureProvider {
+    implements ICasingTextureProvider, ISurvivalConstructable {
 
     private static final IStructureDefinition<MTEAdvancedProcessingArray> STRUCTURE = StructureDefinition
         .<MTEAdvancedProcessingArray>builder()
@@ -61,10 +64,10 @@ public class MTEAdvancedProcessingArray extends MTEExtendedPowerMultiBlockBase<M
             'C',
             buildHatchAdder(MTEAdvancedProcessingArray.class)
                 .atLeast(InputBus, OutputBus, InputHatch, OutputHatch, Energy, Maintenance)
-                .casingIndex(Casings.RobustTungstenSteelMachineCasing.textureId)
+                .casingIndex(Casings.RobustTungstenSteelMachineCasing.getTextureId())
                 .hint(1)
-                .buildAndChain(
-                    onElementPass(machine -> machine.casings++, Casings.RobustTungstenSteelMachineCasing.asElement())))
+                // ofBlock — not Casings.asElement()'s nested lazy — so BlockRenderer can list casing stacks.
+                .buildAndChain(onElementPass(machine -> machine.casings++, ofBlock(GregTechAPI.sBlockCasings4, 0))))
         .build();
 
     private int casings;
@@ -184,6 +187,12 @@ public class MTEAdvancedProcessingArray extends MTEExtendedPowerMultiBlockBase<M
     @Override
     public void construct(ItemStack stack, boolean hintsOnly) {
         buildPiece("main", stack, hintsOnly, 2, 2, 0);
+    }
+
+    @Override
+    public int survivalConstruct(ItemStack stack, int elementBudget, ISurvivalBuildEnvironment env) {
+        if (mMachine) return -1;
+        return survivalBuildPiece("main", stack, 2, 2, 0, elementBudget, env, false, true);
     }
 
     @Override

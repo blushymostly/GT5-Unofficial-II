@@ -1,7 +1,11 @@
 package gregtech.common.iis;
 
+import static gregtech.api.enums.HatchElement.Energy;
+
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
+
+import com.gtnewhorizon.structurelib.structure.IStructureDefinition;
 
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.Materials;
@@ -25,6 +29,19 @@ public class MTEWaterPumpElectric extends MTEWaterPumpBase {
 
     private static final IIconContainer[] FACES = new IIconContainer[] {
         Textures.BlockIcons.OVERLAY_ELECTRIC_PUMP_ACTIVE, Textures.BlockIcons.OVERLAY_ELECTRIC_PUMP_INACTIVE };
+
+    /** One structure def per tier so pipe-material previews stay correct. */
+    @SuppressWarnings("unchecked")
+    private static final IStructureDefinition<MTEWaterPumpElectric>[] STRUCTURES = new IStructureDefinition[6];
+
+    static {
+        for (int tier = 1; tier <= 5; tier++) {
+            STRUCTURES[tier] = buildControllerCubeStructure(
+                MTEWaterPumpElectric.class,
+                Energy,
+                BlockCasingsIIS.pumpBodyTextureId(tier));
+        }
+    }
 
     public final int mTier;
 
@@ -69,8 +86,10 @@ public class MTEWaterPumpElectric extends MTEWaterPumpBase {
     @Override
     public boolean addToStructure(TileEntity input, TileEntity pipe, TileEntity output, boolean doAdd) {
         if (input instanceof IGregTechTileEntity gtIn && gtIn.getMetaTileEntity() instanceof MTEHatchEnergy
-            && output instanceof IGregTechTileEntity gtOut && gtOut.getMetaTileEntity() instanceof MTEHatchOutput
-            && pipe instanceof IGregTechTileEntity gtPipe && gtPipe.getMetaTileEntity() instanceof MTEFluidPipe fluidPipe
+            && output instanceof IGregTechTileEntity gtOut
+            && gtOut.getMetaTileEntity() instanceof MTEHatchOutput
+            && pipe instanceof IGregTechTileEntity gtPipe
+            && gtPipe.getMetaTileEntity() instanceof MTEFluidPipe fluidPipe
             && fluidPipe.mMaterial == getFrameMaterial()) {
             if (doAdd) {
                 int tex = BlockCasingsIIS.pumpBodyTextureId(getTier());
@@ -108,6 +127,16 @@ public class MTEWaterPumpElectric extends MTEWaterPumpBase {
     }
 
     @Override
+    protected Materials getStructurePipeMaterial() {
+        return getFrameMaterial();
+    }
+
+    @Override
+    public IStructureDefinition<MTEWaterPumpElectric> getStructureDefinition() {
+        return STRUCTURES[getTier()];
+    }
+
+    @Override
     public ITexture getBaseTexture() {
         return Textures.BlockIcons.getCasingTextureForId(BlockCasingsIIS.pumpBodyTextureId(getTier()));
     }
@@ -141,8 +170,7 @@ public class MTEWaterPumpElectric extends MTEWaterPumpBase {
                     + ") ending at a Pump Intake")
             .addInfo("Uses " + ENERGY[getTier()] + " EU/t")
             .addInfo("River → water, ocean → salt water, swamp → dirty water")
-            .addInfo(
-                "Must cover " + getSurfaceBlocksCount() + " surface water blocks in a radius of " + getRadius())
+            .addInfo("Must cover " + getSurfaceBlocksCount() + " surface water blocks in a radius of " + getRadius())
             .addInfo("Nearby pumps and clogging reduce efficiency; sneak-plunger clears clog")
             .toolTipFinisher();
     }

@@ -1,10 +1,14 @@
 package gregtech.common.iis;
 
+import static com.gtnewhorizon.structurelib.structure.StructureUtility.transpose;
+import static gregtech.api.util.GTStructureUtility.buildHatchAdder;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -20,8 +24,22 @@ import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidTankInfo;
 
+import com.gtnewhorizon.structurelib.StructureLibAPI;
+import com.gtnewhorizon.structurelib.alignment.constructable.ISurvivalConstructable;
+import com.gtnewhorizon.structurelib.alignment.enumerable.ExtendedFacing;
+import com.gtnewhorizon.structurelib.structure.AutoPlaceEnvironment;
+import com.gtnewhorizon.structurelib.structure.IStructureDefinition;
+import com.gtnewhorizon.structurelib.structure.IStructureElement;
+import com.gtnewhorizon.structurelib.structure.ISurvivalBuildEnvironment;
+import com.gtnewhorizon.structurelib.structure.StructureDefinition;
+import com.gtnewhorizon.structurelib.structure.StructureUtility;
+import com.gtnewhorizon.structurelib.util.ItemStackPredicate;
+
 import gregtech.api.GregTechAPI;
+import gregtech.api.enums.HatchElement;
 import gregtech.api.enums.Materials;
+import gregtech.api.enums.OrePrefixes;
+import gregtech.api.interfaces.IHatchElement;
 import gregtech.api.interfaces.IIconContainer;
 import gregtech.api.interfaces.ITexture;
 import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
@@ -30,9 +48,11 @@ import gregtech.api.metatileentity.implementations.MTEFluidPipe;
 import gregtech.api.metatileentity.implementations.MTETooltipMultiBlockBase;
 import gregtech.api.render.TextureFactory;
 import gregtech.api.util.GTModHandler;
+import gregtech.api.util.GTOreDictUnificator;
+import gregtech.common.blocks.ItemMachines;
 
 @IMetaTileEntity.SkipGenerateDescription
-public abstract class MTEWaterPumpBase extends MTETooltipMultiBlockBase {
+public abstract class MTEWaterPumpBase extends MTETooltipMultiBlockBase implements ISurvivalConstructable {
 
     public static final Map<Integer, Map<Long, MTEWaterPumpBase>> mPumps = new HashMap<>();
 
@@ -79,6 +99,150 @@ public abstract class MTEWaterPumpBase extends MTETooltipMultiBlockBase {
     public abstract IIconContainer[] getFacings();
 
     protected abstract String getConsumptionDescription();
+
+    /** Material of the fluid pipe above the controller (preview + structure check). */
+    protected abstract Materials getStructurePipeMaterial();
+
+    /**
+     * Compact 2×2×1 controller cube used for StructureLib / BlockRenderer preview.
+     * Runtime validation still uses {@link #checkMachine} (pipe run + intake + biome).
+     */
+    protected static <T extends MTEWaterPumpBase> IStructureDefinition<T> buildControllerCubeStructure(Class<T> type,
+        IHatchElement<? super T> powerHatch, int casingTextureId) {
+        return StructureDefinition.<T>builder()
+            .addShape("main", transpose(new String[][] { { "PO" }, { "~H" } }))
+            .addElement(
+                'H',
+                buildHatchAdder(type).atLeast(powerHatch)
+                    .casingIndex(casingTextureId)
+                    .hint(1)
+                    .build())
+            .addElement(
+                'O',
+                buildHatchAdder(type).atLeast(HatchElement.OutputHatch)
+                    .casingIndex(casingTextureId)
+                    .hint(2)
+                    .build())
+            .addElement('P', ofFluidPipe(T::getStructurePipeMaterial))
+            .build();
+    }
+
+    /** Non-caching pipe element so Electric tiers keep their own pipe material in previews. */
+    protected static <T extends MTEWaterPumpBase> IStructureElement<T> ofFluidPipe(Function<T, Materials> material) {
+        return new IStructureElement<>() {
+
+            private ItemStack stackFor(T t) {
+                Materials mat = material.apply(t);
+                return mat == null ? null : GTOreDictUnificator.get(OrePrefixes.pipeMedium, mat, 1);
+            }
+
+            @Override
+            public boolean check(T t, World world, int x, int y, int z) {
+                TileEntity te = world.getTileEntity(x, y, z);
+                if (!(te instanceof IGregTechTileEntity gt) || !(gt.getMetaTileEntity() instanceof MTEFluidPipe pipe)) {
+                    return false;
+                }
+                Materials mat = material.apply(t);
+                return mat != null && pipe.mMaterial == mat;
+            }
+
+            @Override
+            public boolean spawnHint(T t, World world, int x, int y, int z, ItemStack trigger) {
+                StructureLibAPI.hintParticle(world, x, y, z, GregTechAPI.sBlockMachines, 0);
+                return true;
+            }
+
+            @Override
+            public boolean placeBlock(T t, World world, int x, int y, int z, ItemStack trigger) {
+                ItemStack stack = stackFor(t);
+                if (stack == null || !(stack.getItem() instanceof ItemMachines item)) return false;
+                return item.placeBlockAt(stack, null, world, x, y, z, ForgeDirection.UP.ordinal(), 0.5f, 0.5f, 0.5f, 0);
+            }
+
+            @Override
+            public BlocksToPlace getBlocksToPlace(T t, World world, int x, int y, int z, ItemStack trigger,
+                AutoPlaceEnvironment env) {
+                ItemStack stack = stackFor(t);
+                return stack == null ? BlocksToPlace.createEmpty() : BlocksToPlace.create(stack);
+            }
+
+            @Override
+            public PlaceResult survivalPlaceBlock(T t, World world, int x, int y, int z, ItemStack trigger,
+                AutoPlaceEnvironment env) {
+                if (check(t, world, x, y, z)) return PlaceResult.SKIP;
+                if (!StructureLibAPI.isBlockTriviallyReplaceable(world, x, y, z, env.getActor())) {
+                    return PlaceResult.REJECT;
+                }
+                ItemStack stack = stackFor(t);
+                if (stack == null) return PlaceResult.REJECT;
+                return StructureUtility.survivalPlaceBlock(
+                    stack,
+                    ItemStackPredicate.NBTMode.EXACT,
+                    null,
+                    false,
+                    world,
+                    x,
+                    y,
+                    z,
+                    env.getSource(),
+                    env.getActor(),
+                    env.getChatter());
+            }
+        };
+    }
+
+    @Override
+    public abstract IStructureDefinition<? extends MTEWaterPumpBase> getStructureDefinition();
+
+    @Override
+    public String[] getStructureDescription(ItemStack stackSize) {
+        return getTooltip().getStructureHint();
+    }
+
+    private ExtendedFacing structureFacing() {
+        return ExtendedFacing.of(getBaseMetaTileEntity().getFrontFacing());
+    }
+
+    @Override
+    @SuppressWarnings({ "rawtypes", "unchecked" })
+    public void construct(ItemStack stackSize, boolean hintsOnly) {
+        IStructureDefinition def = getStructureDefinition();
+        def.buildOrHints(
+            this,
+            stackSize,
+            "main",
+            getBaseMetaTileEntity().getWorld(),
+            structureFacing(),
+            getBaseMetaTileEntity().getXCoord(),
+            getBaseMetaTileEntity().getYCoord(),
+            getBaseMetaTileEntity().getZCoord(),
+            0,
+            1,
+            0,
+            hintsOnly);
+    }
+
+    @Override
+    @SuppressWarnings({ "rawtypes", "unchecked" })
+    public int survivalConstruct(ItemStack stackSize, int elementBudget, ISurvivalBuildEnvironment env) {
+        if (mMachine) return -1;
+        IStructureDefinition def = getStructureDefinition();
+        return def.survivalBuild(
+            this,
+            stackSize,
+            "main",
+            getBaseMetaTileEntity().getWorld(),
+            structureFacing(),
+            getBaseMetaTileEntity().getXCoord(),
+            getBaseMetaTileEntity().getYCoord(),
+            getBaseMetaTileEntity().getZCoord(),
+            0,
+            1,
+            0,
+            elementBudget,
+            env,
+            false);
+    }
 
     @Override
     public boolean checkRecipe(ItemStack stack) {
@@ -214,8 +378,8 @@ public abstract class MTEWaterPumpBase extends MTETooltipMultiBlockBase {
         mScrewdriver = mWrench = mCrowbar = mHardHammer = mSoftMallet = mSolderingTool = true;
 
         ForgeDirection structureDir = ForgeDirection.UNKNOWN;
-        for (ForgeDirection dir : new ForgeDirection[] { ForgeDirection.NORTH, ForgeDirection.SOUTH, ForgeDirection.WEST,
-            ForgeDirection.EAST }) {
+        for (ForgeDirection dir : new ForgeDirection[] { ForgeDirection.NORTH, ForgeDirection.SOUTH,
+            ForgeDirection.WEST, ForgeDirection.EAST }) {
             if (dir == base.getFrontFacing()) continue;
             if (constructStructure(dir)) {
                 structureDir = dir;
@@ -243,8 +407,7 @@ public abstract class MTEWaterPumpBase extends MTETooltipMultiBlockBase {
         mPipes.clear();
         TileEntity mainPipeTile = base.getTileEntityAtSide(mMainFacing);
         MTEFluidPipe headPipe = null;
-        if (mainPipeTile instanceof IGregTechTileEntity gt
-            && gt.getMetaTileEntity() instanceof MTEFluidPipe candidate
+        if (mainPipeTile instanceof IGregTechTileEntity gt && gt.getMetaTileEntity() instanceof MTEFluidPipe candidate
             && candidate.isConnectedAtSide(mMainFacing.getOpposite())) {
             headPipe = candidate;
         }

@@ -77,6 +77,11 @@ public class MTEBrickedBlastFurnace extends MetaTileEntity implements IAlignment
     RecipeMapWorkable, IGetTitleColor, ISecondaryDescribable, ICasingTextureProvider {
 
     public static final int INPUT_SLOTS = 3, OUTPUT_SLOTS = 3;
+
+    /**
+     * Firebrick shell only. Do not use polymorphic casing getters inside {@code lazy(...)} here —
+     * StructureLib caches the first resolution, so a Bronze BF would permanently steal Bricked's casing.
+     */
     private static final IStructureDefinition<MTEBrickedBlastFurnace> STRUCTURE_DEFINITION = IStructureDefinition
         .<MTEBrickedBlastFurnace>builder()
         .addShape(
@@ -84,21 +89,11 @@ public class MTEBrickedBlastFurnace extends MetaTileEntity implements IAlignment
             transpose(
                 new String[][] { { "ccc", "c-c", "ccc" }, { "ccc", "clc", "ccc" }, { "c~c", "clc", "ccc" },
                     { "ccc", "ccc", "ccc" }, }))
-        .addElement('c', lazy(t -> ofBlock(t.getCasingBlock(), t.getCasingMeta())))
+        .addElement('c', lazy(t -> ofBlock(GregTechAPI.sBlockCasings4, 15)))
         .addElement('l', ofChain(ofBlockAnyMeta(Blocks.lava, 1), ofBlockAnyMeta(Blocks.flowing_lava, 1), isAir()))
         .build();
 
     private MultiblockTooltipBuilder tooltipBuilder;
-
-    /** Casing block for the 3×4×3 shell. Subclasses override for bronze plated bricks. */
-    protected Block getCasingBlock() {
-        return GregTechAPI.sBlockCasings4;
-    }
-
-    /** Casing meta for the 3×4×3 shell. Firebricks = 15. */
-    protected int getCasingMeta() {
-        return 15;
-    }
 
     public int mMaxProgresstime = 0;
     private volatile boolean mUpdated;
@@ -271,8 +266,8 @@ public class MTEBrickedBlastFurnace extends MetaTileEntity implements IAlignment
             && f.isNotFlipped();
     }
 
-    private boolean checkMachine() {
-        return STRUCTURE_DEFINITION.check(
+    protected boolean checkMachine() {
+        return getStructureDefinition().check(
             this,
             "main",
             getBaseMetaTileEntity().getWorld(),
@@ -519,7 +514,7 @@ public class MTEBrickedBlastFurnace extends MetaTileEntity implements IAlignment
     @Override
     public int survivalConstruct(ItemStack stackSize, int elementBudget, ISurvivalBuildEnvironment env) {
         if (mMachine) return -1;
-        return STRUCTURE_DEFINITION.survivalBuild(
+        return getStructureDefinition().survivalBuild(
             this,
             stackSize,
             "main",
@@ -543,7 +538,7 @@ public class MTEBrickedBlastFurnace extends MetaTileEntity implements IAlignment
 
     @Override
     public void construct(ItemStack stackSize, boolean hintsOnly) {
-        STRUCTURE_DEFINITION.buildOrHints(
+        getStructureDefinition().buildOrHints(
             this,
             stackSize,
             "main",
