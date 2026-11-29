@@ -104,8 +104,9 @@ public abstract class MTEWaterPumpBase extends MTETooltipMultiBlockBase implemen
     protected abstract Materials getStructurePipeMaterial();
 
     /**
-     * Compact preview: controller + tier-matched power hatch + output hatch + pipe + intake casing.
-     * Runtime validation still uses {@link #checkMachine} (pipe run + intake + biome).
+     * Compact StructureLib / BlockRenderer preview (runtime still uses {@link #checkMachine}).
+     * Hatch adders match Distillation Tower dedicated slots: {@code atLeast(...).hint(n).build()} with no
+     * exclusive {@code newAny} chain. Pipe and intake use explicit {@code getBlocksToPlace} stacks.
      */
     protected static <T extends MTEWaterPumpBase> IStructureDefinition<T> buildControllerCubeStructure(Class<T> type,
         IHatchElement<? super T> powerHatch, int casingTextureId) {
@@ -116,7 +117,6 @@ public abstract class MTEWaterPumpBase extends MTETooltipMultiBlockBase implemen
                 buildHatchAdder(type).atLeast(powerHatch)
                     .casingIndex(casingTextureId)
                     .hint(1)
-                    // Only hatches at this pump's voltage tier (LV pump → LV energy, etc.).
                     .hatchItemFilterAnd(t -> stack -> matchesPumpHatchTier(t, stack))
                     .build())
             .addElement(

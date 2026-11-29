@@ -1,7 +1,6 @@
 package gregtech.common.iis;
 
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.ofBlock;
-import static com.gtnewhorizon.structurelib.structure.StructureUtility.ofChain;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.onElementPass;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.transpose;
 import static gregtech.api.enums.HatchElement.Energy;
@@ -10,6 +9,7 @@ import static gregtech.api.enums.HatchElement.InputHatch;
 import static gregtech.api.enums.HatchElement.Maintenance;
 import static gregtech.api.enums.HatchElement.OutputBus;
 import static gregtech.api.enums.HatchElement.OutputHatch;
+import static gregtech.api.util.GTStructureUtility.buildHatchAdder;
 
 import java.util.List;
 import java.util.stream.Stream;
@@ -52,12 +52,9 @@ import gregtech.api.util.MultiblockTooltipBuilder;
 public class MTEAdvancedProcessingArray extends MTEExtendedPowerMultiBlockBase<MTEAdvancedProcessingArray>
     implements ICasingTextureProvider, ISurvivalConstructable {
 
-    private static final int CASING_TEXTURE = Casings.RobustTungstenSteelMachineCasing.getTextureId();
-
     /**
-     * Hollow 5×5×5 shell. Written as Y-layers (bottom→top) for {@code transpose}; controller at front-center of
-     * the middle layer so construct offsets (2,2,0) match {@code ~}. Distinct hatch hint dots so BlockRenderer
-     * lists each hatch/bus type and its tiers.
+     * Hollow 5×5×5 shell as Y-layers so {@code ~} matches construct offsets (2,2,0). Hatch element matches
+     * Distillation Tower / LCR / Vacuum Freezer: one {@code atLeast} adder chained to bare {@code ofBlock}.
      */
     private static final IStructureDefinition<MTEAdvancedProcessingArray> STRUCTURE = StructureDefinition
         .<MTEAdvancedProcessingArray>builder()
@@ -77,14 +74,11 @@ public class MTEAdvancedProcessingArray extends MTEExtendedPowerMultiBlockBase<M
                     { "CCCCC", "CCCCC", "CCCCC", "CCCCC", "CCCCC" }, }))
         .addElement(
             'C',
-            ofChain(
-                InputBus.newAny(CASING_TEXTURE, 1),
-                OutputBus.newAny(CASING_TEXTURE, 2),
-                InputHatch.newAny(CASING_TEXTURE, 3),
-                OutputHatch.newAny(CASING_TEXTURE, 4),
-                Energy.newAny(CASING_TEXTURE, 5),
-                Maintenance.newAny(CASING_TEXTURE, 6),
-                onElementPass(machine -> machine.casings++, ofBlock(GregTechAPI.sBlockCasings4, 0))))
+            buildHatchAdder(MTEAdvancedProcessingArray.class)
+                .atLeast(InputHatch, OutputHatch, InputBus, OutputBus, Maintenance, Energy)
+                .casingIndex(Casings.RobustTungstenSteelMachineCasing.getTextureId())
+                .hint(1)
+                .buildAndChain(onElementPass(machine -> machine.casings++, ofBlock(GregTechAPI.sBlockCasings4, 0))))
         .build();
 
     private int casings;
@@ -249,11 +243,11 @@ public class MTEAdvancedProcessingArray extends MTEExtendedPowerMultiBlockBase<M
             .addCasingInfoMin("Robust Tungstensteel Machine Casing", 60, false)
             .addAir("Interior")
             .addInputBus("Any casing", 1)
-            .addOutputBus("Any casing", 2)
-            .addInputHatch("Any casing", 3)
-            .addOutputHatch("Any casing", 4)
-            .addEnergyHatch("Any casing", 5)
-            .addMaintenanceHatch("Any casing", 6)
+            .addOutputBus("Any casing", 1)
+            .addInputHatch("Any casing", 1)
+            .addOutputHatch("Any casing", 1)
+            .addEnergyHatch("Any casing", 1)
+            .addMaintenanceHatch("Any casing", 1)
             .toolTipFinisher();
     }
 
