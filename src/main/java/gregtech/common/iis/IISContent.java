@@ -29,6 +29,8 @@ public final class IISContent {
     public static ItemStack miner;
     public static ItemStack well;
     public static ItemStack advancedProcessingArray;
+    public static ItemStack waterPumpPrimitive;
+    public static final ItemStack[] WATER_PUMPS = new ItemStack[6];
     public static final ItemStack[] FILTERS = new ItemStack[9];
     public static final ItemStack[] ORGANIC_REPLICATORS = new ItemStack[9];
     public static final ItemStack[] DISASSEMBLERS = new ItemStack[9];
@@ -74,6 +76,20 @@ public final class IISContent {
             MetaTileEntityIDs.IIS_AdvancedProcessingArray.ID,
             "iis.advanced_processing_array",
             "Advanced Processing Array").getStackForm(1);
+        waterPumpPrimitive = new MTEWaterPumpPrimitive(
+            MetaTileEntityIDs.IIS_WaterPump_Primitive.ID,
+            "iis.waterpump.0",
+            "Primitive Water Pump").getStackForm(1);
+        WATER_PUMPS[0] = waterPumpPrimitive;
+        String[] pumpNames = { "LV Electric Water Pump", "MV Electric Water Pump", "HV Electric Water Pump",
+            "EV Electric Water Pump", "IV Electric Water Pump" };
+        for (int tier = 1; tier <= 5; tier++) {
+            WATER_PUMPS[tier] = new MTEWaterPumpElectric(
+                MetaTileEntityIDs.IIS_WaterPump_LV.ID + tier - 1,
+                "iis.waterpump." + tier,
+                pumpNames[tier - 1],
+                tier).getStackForm(1);
+        }
         for (int tier = 1; tier <= 8; tier++) {
             FILTERS[tier] = new MTEIISMachine(
                 MetaTileEntityIDs.IIS_FluidFilter_LV.ID + tier - 1,
@@ -135,6 +151,56 @@ public final class IISContent {
             bits,
             new Object[] { "RAR", "CHC", "RAR", 'R', ItemList.Robot_Arm_LuV, 'A', ItemList.Machine_IV_Assembler, 'H',
                 ItemList.Hull_LuV, 'C', OrePrefixes.circuit.get(Materials.LuV) });
+
+        GTModHandler.addCraftingRecipe(
+            waterPumpPrimitive,
+            bits,
+            new Object[] { "PBP", "WHW", "PBP", 'B', OrePrefixes.pipeMedium.get(Materials.Bronze), 'W',
+                OrePrefixes.pipeMedium.get(Materials.Wood), 'P', "craftingPiston", 'H', ItemList.Hull_Bronze });
+        Materials[] pumpPipes = { Materials.Bronze, Materials.Steel, Materials.StainlessSteel, Materials.Titanium,
+            Materials.TungstenSteel };
+        Materials[] pumpCircuits = { Materials.LV, Materials.MV, Materials.HV, Materials.EV, Materials.IV };
+        for (int tier = 1; tier <= 5; tier++) {
+            ItemList hull = ItemList.valueOf("Hull_" + GTValues.VN[tier]);
+            ItemList pump = ItemList.valueOf("Electric_Pump_" + GTValues.VN[tier]);
+            GTModHandler.addCraftingRecipe(
+                WATER_PUMPS[tier],
+                bits,
+                new Object[] { "PCP", "BHB", "PCP", 'B', OrePrefixes.pipeMedium.get(pumpPipes[tier - 1]), 'C',
+                    OrePrefixes.circuit.get(pumpCircuits[tier - 1]), 'H', hull, 'P', pump });
+        }
+
+        // Pump intakes (Primitive crafting; LV–IV assembler).
+        GTModHandler.addCraftingRecipe(
+            ItemList.Casing_IIS_Pump_Intake_Primitive.get(1),
+            bits,
+            new Object[] { "RFR", "FPF", "RFR", 'R', OrePrefixes.ring.get(Materials.Tin), 'F',
+                new ItemStack(Items.paper), 'P', OrePrefixes.pipeMedium.get(Materials.Wood) });
+        registerPumpIntakeAssembler(
+            Materials.Bronze,
+            4,
+            ItemList.Casing_IIS_Pump_Intake_LV.get(1),
+            16);
+        registerPumpIntakeAssembler(
+            Materials.Steel,
+            8,
+            ItemList.Casing_IIS_Pump_Intake_MV.get(1),
+            64);
+        registerPumpIntakeAssembler(
+            Materials.StainlessSteel,
+            4,
+            ItemList.Casing_IIS_Pump_Intake_HV.get(1),
+            256);
+        registerPumpIntakeAssembler(
+            Materials.Titanium,
+            8,
+            ItemList.Casing_IIS_Pump_Intake_EV.get(1),
+            1024);
+        registerPumpIntakeAssembler(
+            Materials.TungstenSteel,
+            8,
+            ItemList.Casing_IIS_Pump_Intake_IV.get(1),
+            1024);
 
         Materials[] circuits = { Materials.ULV, Materials.LV, Materials.MV, Materials.HV, Materials.EV, Materials.IV,
             Materials.LuV, Materials.ZPM, Materials.UV };
@@ -207,6 +273,18 @@ public final class IISContent {
             if (circuit == 2) recipe.fluidOutputs(ore ? dirtyWater(10) : muddyWater(10));
             recipe.addTo(gregtech.api.recipe.RecipeMaps.oreWasherRecipes);
         }
+    }
+
+    private static void registerPumpIntakeAssembler(Materials pipeMaterial, int rings, ItemStack output, int eut) {
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                GTOreDictUnificator.get(OrePrefixes.pipeMedium, pipeMaterial, 1L),
+                GTOreDictUnificator.get(OrePrefixes.ring, pipeMaterial, rings),
+                new ItemStack(Items.paper, Math.max(4, rings)))
+            .itemOutputs(output)
+            .duration(160)
+            .eut(eut)
+            .addTo(gregtech.api.recipe.RecipeMaps.assemblerRecipes);
     }
 
     private static void filterRecipe(FluidStack water, ItemStack[] minerals) {

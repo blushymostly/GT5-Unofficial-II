@@ -856,6 +856,13 @@ public enum ItemList implements IItemContainer {
     Casing_Firebox_TungstenSteel,
     Casing_Chemically_Inert,
 
+    Casing_IIS_Pump_Intake_Primitive,
+    Casing_IIS_Pump_Intake_LV,
+    Casing_IIS_Pump_Intake_MV,
+    Casing_IIS_Pump_Intake_HV,
+    Casing_IIS_Pump_Intake_EV,
+    Casing_IIS_Pump_Intake_IV,
+
     Casing_MiningOsmiridium,
     Casing_RobustTungstenSteel,
     Casing_CleanStainlessSteel,

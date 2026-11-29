@@ -176,7 +176,7 @@ public class GregTechAPI {
     public static Block sBlockCasings1, sBlockCasings2, sBlockCasings3, sBlockCasings4, sBlockCasings5, sBlockCasings6,
         sBlockCasings8, sBlockCasings9, sBlockCasings10, sBlockCasings11, sBlockCasings12, sBlockCasings13,
         sBlockCasings14, sSolenoidCoilCasings, sBlockCasingsNH, sBlockCasingsFoundry, sBlockCasingsBEC, sBlockCasingsSE,
-        sBlockCasingsSEMotor, sBlockCasingsDyson, sBlockCasingsSiphon;
+        sBlockCasingsSEMotor, sBlockCasingsDyson, sBlockCasingsSiphon, sBlockCasingsIIS;
     public static Block sBlockLongDistancePipes;
     public static Block sDroneRender;
     public static Block sBlockFenceMetal;

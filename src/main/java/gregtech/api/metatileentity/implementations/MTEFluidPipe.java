@@ -45,6 +45,7 @@ import org.apache.commons.lang3.tuple.MutableTriple;
 
 import cpw.mods.fml.common.Optional;
 import gregtech.GTMod;
+import gregtech.api.GregTechAPI;
 import gregtech.api.enums.Dyes;
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.HarvestTool;
@@ -119,6 +120,11 @@ public class MTEFluidPipe extends MetaPipeEntity implements ILocalizedMetaPipeEn
     public final boolean mGasProof;
     public final FluidStack[] mFluids;
     public byte mLastReceivedFrom = 0, oLastReceivedFrom = 0;
+    /**
+     * Set by IIS water pumps while a pipe is part of the pump structure. Allows connecting toward intake casings and
+     * skips normal fluid distribution (the pump fills pipes itself).
+     */
+    public boolean mPumpStructurePart = false;
     /**
      * Bitmask for whether disable fluid input form each side.
      */
@@ -324,7 +330,7 @@ public class MTEFluidPipe extends MetaPipeEntity implements ILocalizedMetaPipeEn
 
             if (!GTMod.proxy.gt6Pipe || mCheckConnections) checkConnections();
 
-            final boolean shouldDistribute = (oLastReceivedFrom == mLastReceivedFrom);
+            final boolean shouldDistribute = (oLastReceivedFrom == mLastReceivedFrom) && !mPumpStructurePart;
             for (int i = 0, j = aBaseMetaTileEntity.getRandomNumber(mPipeAmount); i < mPipeAmount; i++) {
                 final int index = (i + j) % mPipeAmount;
                 if (mFluids[index] != null && mFluids[index].amount <= 0) mFluids[index] = null;
@@ -722,10 +728,14 @@ public class MTEFluidPipe extends MetaPipeEntity implements ILocalizedMetaPipeEn
 
     @Override
     public boolean canConnect(ForgeDirection side, TileEntity tileEntity) {
+        final IGregTechTileEntity baseMetaTile = getBaseMetaTileEntity();
+        if (baseMetaTile != null && mPumpStructurePart
+            && baseMetaTile.getBlockAtSide(side) == GregTechAPI.sBlockCasingsIIS) {
+            return true;
+        }
         if (tileEntity == null) return false;
 
         final ForgeDirection oppositeSide = side.getOpposite();
-        final IGregTechTileEntity baseMetaTile = getBaseMetaTileEntity();
         if (baseMetaTile == null) return false;
 
         final Cover cover = baseMetaTile.getCoverAtSide(side);
