@@ -1,14 +1,106 @@
-
 name: Release tagged build
 
 on:
   push:
     tags: [ '*' ]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to build'
+        required: true
+        type: string
+      dry_run:
+        description: 'Build artifacts without publishing a release'
+        default: true
+        type: boolean
 
 permissions:
   contents: write
 
+concurrency:
+  group: fork-release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
 jobs:
   release-tags:
-    uses: GTNewHorizons/GTNH-Actions-Workflows/.github/workflows/release-tags.yml@master
-    secrets: inherit
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      VERSION: ${{ inputs.tag || github.ref_name }}
+      RELEASE_VERSION: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@v5
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Validate release tag
+        shell: bash
+        run: |
+          [[ "$RELEASE_VERSION" =~ ^v?[0-9][A-Za-z0-9._+-]*$ ]] || {
+            echo 'Expected a version tag, for example 5.09.55.38-iis.1'
+            exit 1
+          }
+          git check-ref-format "refs/tags/$RELEASE_VERSION"
+          git rev-parse --verify "refs/tags/${RELEASE_VERSION}^{commit}"
+
+      - name: Set up JDK versions
+        uses: actions/setup-java@v5
+        with:
+          distribution: zulu
+          java-version: |
+            8
+            17
+            21
+            25
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v5
+        with:
+          validate-wrappers: true
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Set up workspace
+        run: >-
+          ./gradlew --build-cache --stacktrace
+          '-Dorg.gradle.jvmargs=-Xmx4G -Dfile.encoding=UTF-8'
+          -PusesMavenPublishing=false setupCIWorkspace
+
+      - name: Build release artifacts
+        run: >-
+          ./gradlew --build-cache --stacktrace
+          '-Dorg.gradle.jvmargs=-Xmx4G -Dfile.encoding=UTF-8'
+          -PusesMavenPublishing=false assemble
+
+      - name: Save build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: gregtech-${{ env.RELEASE_VERSION }}
+          path: build/libs/*.jar
+          if-no-files-found: error
+
+      - name: Publish to this fork's GitHub Releases
+        if: ${{ github.event_name == 'push' || !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if gh release view "$RELEASE_VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_VERSION" build/libs/*.jar --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            args=("$RELEASE_VERSION" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$RELEASE_VERSION")
+            if [[ "$RELEASE_VERSION" == *-snapshot || "$RELEASE_VERSION" == *-pre || "$RELEASE_VERSION" == *-rc* ]]; then
+              args+=(--prerelease)
+            fi
+            if [[ -f ".changelogs/${RELEASE_VERSION}.md" ]]; then
+              args+=(--notes-file ".changelogs/${RELEASE_VERSION}.md")
+            else
+              args+=(--generate-notes)
+            fi
+            gh release create "${args[@]}" build/libs/*.jar
+          fi
