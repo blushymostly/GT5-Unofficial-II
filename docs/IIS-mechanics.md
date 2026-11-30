@@ -79,3 +79,26 @@ among its 47 tests:
 
 Those failures terminate the test server and are not introduced by the IIS port. Client GUI interaction and a full
 playthrough of the updated modpack have not been manually tested.
+
+## Primitive machine verification on 30 November 2026
+
+`IISPrimitiveMachinesTest` exercises the registered Mine Digger, Small Ore Miner, Well and Primitive Drill in the
+loaded server. Coverage includes survival recipes, stone excavation, supported ladders, air pockets, shaft recovery,
+full outputs, protection-event denial, small ores versus large veins, bedrock, drill wear and saved progress. The Well
+is checked against real underground deposit data for water, oil and rejected lava, with full-tank protection, NBT
+round trips and bucket/bottle collection.
+
+The Mine Digger previously stopped in air because deleting an already empty block returns false. Both forward
+excavation and recovery now skip that no-op deletion while retaining permission checks before placement.
+
+`GTUnificationConcurrencyTest` repeats cold unification lookups from eight threads. It reproduced incomplete alias
+lists during table construction, matching the concurrent NEI cache failure reported by the client. Unification-table
+reads now share the construction monitor, preventing readers from observing a partially populated or resizing map.
+
+The build's NBT-version fallback accepts lightweight tags and untagged commits and handles Git command failure
+without poisoning Gradle's configuration cache, fixing the fork's shallow-checkout Actions setup failure.
+
+Validation: all 13 new functional checks, all 369 unit tests, Checkstyle and the production assembly pass. The complete
+functional suite passes 80 of 86 tests. The six remaining failures are the four upstream cases listed above plus the
+existing flint-tool stats and APA survival-recipe checks. The registration test now accounts for the seven approved
+PA/pump registrations added since its original count of 28.

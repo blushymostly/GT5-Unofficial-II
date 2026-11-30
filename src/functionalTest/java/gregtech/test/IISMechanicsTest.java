@@ -177,7 +177,7 @@ class IISMechanicsTest {
                 machine.newMetaEntity(null)
                     .getClass());
         }
-        assertEquals(28, ids.size());
+        assertEquals(35, ids.size());
     }
 
     @Test

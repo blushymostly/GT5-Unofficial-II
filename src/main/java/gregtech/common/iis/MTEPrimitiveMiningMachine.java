@@ -208,7 +208,8 @@ public class MTEPrimitiveMiningMachine extends MTEIISMachine {
         FakePlayer player = GTUtility.getFakePlayer(tile);
         if (!storeDrops(drops, true) || !GTUtility.eraseBlockByFakePlayer(player, x, pickupY, z, true)
             || !GTUtility.setBlockByFakePlayer(player, x, pickupY, z, replacement, 0, true)) return false;
-        if (!GTUtility.eraseBlockByFakePlayer(player, x, pickupY, z, false)) return false;
+        if (!world.isAirBlock(x, pickupY, z)
+            && !GTUtility.eraseBlockByFakePlayer(player, x, pickupY, z, false)) return false;
         world.setBlock(x, pickupY, z, replacement, 0, 3);
         consume(fill);
         storeDrops(drops, false);
@@ -303,7 +304,7 @@ public class MTEPrimitiveMiningMachine extends MTEIISMachine {
             || !GTUtility.setBlockByFakePlayer(player, x, depth, z, Blocks.ladder, ladderMeta, true)) return false;
         if (buildWall && (!GTUtility.eraseBlockByFakePlayer(player, wallX, depth, wallZ, true)
             || !GTUtility.setBlockByFakePlayer(player, wallX, depth, wallZ, Blocks.cobblestone, 0, true))) return false;
-        if (!GTUtility.eraseBlockByFakePlayer(player, x, depth, z, false)) return false;
+        if (!world.isAirBlock(x, depth, z) && !GTUtility.eraseBlockByFakePlayer(player, x, depth, z, false)) return false;
         if (buildWall) {
             world.setBlock(wallX, depth, wallZ, Blocks.cobblestone, 0, 3);
             consume(fill);

@@ -47,8 +47,8 @@ public class GTOreDictUnificator {
     private static final Map<String, ItemStack> sName2StackMap = new HashMap<>();
     private static final Map<ItemStack, ItemData> sItemStack2DataMap = new Object2ObjectOpenCustomHashMap<>(
         GTItemStack.ITEMSTACK_HASH_STRATEGY2);
-    private static final Map<ItemStack, List<ItemStack>> sUnificationTable = new Object2ObjectOpenCustomHashMap<>(
-        GTItemStack.ITEMSTACK_HASH_STRATEGY2);
+    private static final Map<ItemStack, List<ItemStack>> sUnificationTable = Collections.synchronizedMap(
+        new Object2ObjectOpenCustomHashMap<>(GTItemStack.ITEMSTACK_HASH_STRATEGY2));
 
     private static final Set<ItemStack> unificationBlacklist = new ObjectOpenCustomHashSet<>(
         GTItemStack.ITEMSTACK_HASH_STRATEGY2);
@@ -311,8 +311,7 @@ public class GTOreDictUnificator {
 
     public static List<ItemStack> getNonUnifiedStacks(Object obj) {
         if (sUnificationTable.isEmpty() && !sItemStack2DataMap.isEmpty()) {
-            // use something akin to double check lock. this synchronization overhead is causing lag whenever my
-            // 5900x tries to do NEI lookup
+            // NEI readers use this same monitor, so they cannot observe the table while it is being populated.
             synchronized (sUnificationTable) {
                 if (sUnificationTable.isEmpty() && !sItemStack2DataMap.isEmpty()) {
                     for (ItemStack tGTStack0 : sItemStack2DataMap.keySet()) {

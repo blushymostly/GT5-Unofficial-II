@@ -28,7 +28,8 @@ try {
 } catch (_: Exception) {
     try {
         val verStr = providers.exec {
-            commandLine("git", "describe")
+            commandLine("git", "describe", "--tags", "--always")
+            isIgnoreExitValue = true
         }.standardOutput.asText.get()
         gtNbtVersion = parseGtVersion(verStr)
         logLevel = LogLevel.LIFECYCLE
