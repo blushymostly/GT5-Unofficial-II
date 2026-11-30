@@ -594,6 +594,8 @@ public final class IISContentPolicy {
         if (!ready || !valid(stack)) return false;
         if (!OWNED_MODS.contains(mod(stack.getItem()))) return !PACK_MODS.contains(mod(stack.getItem()));
         if (stack.getItem() instanceof MetaGeneratedTool tool) {
+            if (BANNED.contains(materialKey(MetaGeneratedTool.getPrimaryMaterial(stack)))
+                || BANNED.contains(materialKey(MetaGeneratedTool.getSecondaryMaterial(stack)))) return true;
             var stats = tool.getToolStats(stack);
             return stats != null && !TOOLS.contains(
                 stats.getClass()

@@ -51,6 +51,7 @@ Rubracium
 Sanguinite
 ShadowIron
 ShadowSteel
+Steeleaf
 Sunnarium
 Tartarite
 Terrasteel

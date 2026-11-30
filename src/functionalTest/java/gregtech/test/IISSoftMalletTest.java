@@ -44,6 +44,16 @@ class IISSoftMalletTest {
 
     private static void assertMalletRecipe(ItemStack head, Materials expected) {
         assertNotNull(head);
+        InventoryCrafting grid = malletGrid(head);
+        ItemStack result = CraftingManager.getInstance()
+            .findMatchingRecipe(grid, null);
+        assertNotNull(result, "Missing Soft Mallet recipe for " + expected);
+        assertTrue(isSoftMallet(result));
+        assertEquals(expected, MetaGeneratedTool.getPrimaryMaterial(result));
+        assertEquals(Materials.Wood, MetaGeneratedTool.getSecondaryMaterial(result));
+    }
+
+    private static InventoryCrafting malletGrid(ItemStack head) {
         InventoryCrafting grid = new InventoryCrafting(new Container() {
 
             @Override
@@ -56,12 +66,44 @@ class IISSoftMalletTest {
             grid.setInventorySlotContents(row * 3 + 1, head.copy());
         }
         grid.setInventorySlotContents(5, new ItemStack(Items.stick));
-        ItemStack result = CraftingManager.getInstance()
-            .findMatchingRecipe(grid, null);
-        assertNotNull(result, "Missing Soft Mallet recipe for " + expected);
-        assertTrue(isSoftMallet(result));
-        assertEquals(expected, MetaGeneratedTool.getPrimaryMaterial(result));
-        assertEquals(Materials.Wood, MetaGeneratedTool.getSecondaryMaterial(result));
+        return grid;
+    }
+
+    @Test
+    void woodenMalletHasOnlyOneMatchingPlankRecipe() {
+        InventoryCrafting grid = malletGrid(new ItemStack(Blocks.planks));
+        long matching = CraftingManager.getInstance()
+            .getRecipeList()
+            .stream()
+            .filter(recipe -> isSoftMallet(recipe.getRecipeOutput()) && recipe.matches(grid, null))
+            .count();
+        assertEquals(1, matching, "Duplicate Soft Mallet recipes from wooden planks");
+    }
+
+    @Test
+    void steeleafIsExcludedFromIisMaterials() {
+        assertTrue(IISContentPolicy.isDisabledMaterial(Materials.Steeleaf));
+        ItemStack ingot = GTOreDictUnificator.get(OrePrefixes.ingot, Materials.Steeleaf, 1);
+        assertNotNull(ingot);
+        assertTrue(IISProgression.isDisabled(ingot));
+    }
+
+    @Test
+    void steeleafMalletAndItsRecipesAreExcluded() {
+        ItemStack mallet = MetaGeneratedTool01.INSTANCE
+            .getToolWithStats(IDMetaTool01.SOFTMALLET.ID, 1, Materials.Steeleaf, Materials.Wood, null);
+        assertTrue(IISContentPolicy.isDisabled(mallet), "Steeleaf tool material must be excluded");
+        ItemStack handle = MetaGeneratedTool01.INSTANCE
+            .getToolWithStats(IDMetaTool01.SOFTMALLET.ID, 1, Materials.Wood, Materials.Steeleaf, null);
+        assertTrue(IISContentPolicy.isDisabled(handle), "Steeleaf handle material must be excluded");
+        assertFalse(
+            CraftingManager.getInstance()
+                .getRecipeList()
+                .stream()
+                .map(IRecipe::getRecipeOutput)
+                .anyMatch(stack -> isSoftMallet(stack)
+                    && MetaGeneratedTool.getPrimaryMaterial(stack) == Materials.Steeleaf),
+            "Steeleaf Soft Mallet crafting recipes must be removed");
     }
 
     @Test

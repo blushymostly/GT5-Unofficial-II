@@ -1259,7 +1259,8 @@ public class ProcessingToolHead implements gregtech.api.interfaces.IOreRecipeReg
                             aMaterial == Materials.Wood ? OrePrefixes.plank.get(Materials.Wood)
                                 : OrePrefixes.ingot.get(aMaterial),
                             'S', OrePrefixes.stick.get(aMaterial.mHandleMaterial) });
-                    GTModHandler.addCraftingRecipe(
+                    // Wood uses planks in both variants; register that recipe only once.
+                    if (aMaterial != Materials.Wood) GTModHandler.addCraftingRecipe(
                         MetaGeneratedTool01.INSTANCE.getToolWithStats(
                             aProducesSoftMallet ? IDMetaTool01.SOFTMALLET.ID : IDMetaTool01.HARDHAMMER.ID,
                             1,
