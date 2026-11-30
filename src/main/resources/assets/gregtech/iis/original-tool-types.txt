@@ -27,7 +27,7 @@ ToolScrewdriver
 ToolScrewdriverLV
 ToolSense
 ToolShovel
-ToolSoftHammer
+ToolSoftMallet
 ToolSolderingIron
 ToolSword
 ToolTurbineHuge
