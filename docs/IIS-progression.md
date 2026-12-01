@@ -41,6 +41,22 @@ This boundary covers GT registrations and the recipe registries listed above. It
 all newer UV-and-below chemistry, multiblocks or other mods to the old IIS versions. A full modpack playthrough and
 manual client GUI verification remain separate validation work.
 
+## NEI tool groups
+
+Tool groups use the native GTNH NEI Collapsible Items API and require NotEnoughItems 2.9.12-GTNH or newer when NEI
+is installed. Each enabled GT tool type has its own group. The material example precedes the generic template so
+the collapsed group displays a material tool; expanding retains both upstream variants. This follows the upstream
+creative variants (template and neutronium example), rather than enumerating every craftable material.
+
+`IISNEIToolGroups` filters disabled IIS tool families and materials before registering the NEI entries. Creative
+entries and crafting registrations retain their upstream behavior. Existing NEI configuration and user preset groups
+keep their native precedence; groups for other items are unchanged.
+
+Four functional checks cover the upstream variants, material-first ordering, IIS exclusions and the actual NEI
+filter parser, including the alternate tool damage state. These pass in the 90-test functional suite; five existing
+failures remain elsewhere. Client loading with NEI 2.9.12-GTNH was checked in the IIS instance, but expanding and
+collapsing groups in the GUI has not been visually verified.
+
 ## Validation on 26 November 2026
 
 The production build and all 369 unit tests pass, with no Checkstyle violations. The functional suite runs 62 tests.

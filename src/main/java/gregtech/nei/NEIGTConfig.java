@@ -3,6 +3,7 @@ package gregtech.nei;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 
 import net.minecraft.init.Items;
@@ -15,6 +16,7 @@ import com.google.common.collect.ListMultimap;
 
 import bartworks.system.material.CircuitGeneration.CircuitPartsItem;
 import codechicken.lib.config.ConfigTagParent;
+import codechicken.nei.CollapsibleItems;
 import codechicken.nei.NEIClientConfig;
 import codechicken.nei.SearchField;
 import codechicken.nei.SearchField.SearchParserProvider;
@@ -34,10 +36,12 @@ import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Mods;
 import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
 import gregtech.api.interfaces.tileentity.RecipeMapWorkable;
+import gregtech.api.items.MetaGeneratedTool;
 import gregtech.api.recipe.RecipeCategory;
 import gregtech.api.recipe.RecipeMap;
 import gregtech.api.recipe.RecipeMaps;
 import gregtech.api.util.GTModHandler;
+import gregtech.common.iis.IISNEIToolGroups;
 import gregtech.common.items.MetaGeneratedItem01;
 import gregtech.common.items.MetaGeneratedItem02;
 import gregtech.common.items.MetaGeneratedItem03;
@@ -159,6 +163,21 @@ public class NEIGTConfig implements IConfigureNEI {
 
     private void registerItemEntries() {
         API.addItemListEntry(ItemList.VOLUMETRIC_FLASK.get(1));
+        for (MetaGeneratedTool tool : MetaGeneratedTool.sInstances.values()) {
+            List<ItemStack> variants = new java.util.ArrayList<>();
+            tool.getSubItems(tool, tool.getCreativeTab(), variants);
+            var groups = IISNEIToolGroups.groupVariants(tool, variants);
+            API.setItemListEntries(
+                tool,
+                groups.values()
+                    .stream()
+                    .flatMap(List::stream)
+                    .toList());
+            for (int id : groups.keySet()) {
+                CollapsibleItems.registerGroup(IISNEIToolGroups.filterFor(tool, id))
+                    .setName(tool.getUnlocalizedName() + "." + id + ".name");
+            }
+        }
     }
 
     private void registerDumpers() {
