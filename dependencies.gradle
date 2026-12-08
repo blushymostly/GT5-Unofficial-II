@@ -176,6 +176,10 @@ dependencies {
 
 afterEvaluate {
     dependencies {
+        // Optional, unpublished local UB runtime for the ore integration functional tests.
+        if (project.hasProperty('ubTestJar')) {
+            devOnlyNonPublishable(rfg.deobf(files(project.property('ubTestJar'))))
+        }
         functionalTestImplementation(platform('org.junit:junit-bom:5.14.1'))
         functionalTestImplementation('org.junit.jupiter:junit-jupiter')
         functionalTestRuntimeOnly("org.junit.platform:junit-platform-launcher")

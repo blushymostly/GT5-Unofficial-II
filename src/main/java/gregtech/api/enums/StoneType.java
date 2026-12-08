@@ -181,6 +181,31 @@ public enum StoneType implements IStoneType {
         .setCategory(StoneCategory.Ice)
         .addAllowedDimensions(DimNames.ASTEROIDS, DimNames.KUIPERBELT, DimNames.MEHENBELT)),
 
+    UBRedGranite(StoneBuilder.undergroundBiomes("igneous", 0).setPrefix(OrePrefixes.oreRedgranite)),
+    UBBlackGranite(StoneBuilder.undergroundBiomes("igneous", 1).setPrefix(OrePrefixes.oreBlackgranite)),
+    UBRhyolite(StoneBuilder.undergroundBiomes("igneous", 2)),
+    UBAndesite(StoneBuilder.undergroundBiomes("igneous", 3)),
+    UBGabbro(StoneBuilder.undergroundBiomes("igneous", 4)),
+    UBBasalt(StoneBuilder.undergroundBiomes("igneous", 5).setPrefix(OrePrefixes.oreBasalt)),
+    UBKomatiite(StoneBuilder.undergroundBiomes("igneous", 6)),
+    UBDacite(StoneBuilder.undergroundBiomes("igneous", 7)),
+    UBGneiss(StoneBuilder.undergroundBiomes("metamorphic", 0)),
+    UBEclogite(StoneBuilder.undergroundBiomes("metamorphic", 1)),
+    UBMarble(StoneBuilder.undergroundBiomes("metamorphic", 2).setPrefix(OrePrefixes.oreMarble)),
+    UBQuartzite(StoneBuilder.undergroundBiomes("metamorphic", 3)),
+    UBBlueschist(StoneBuilder.undergroundBiomes("metamorphic", 4)),
+    UBGreenschist(StoneBuilder.undergroundBiomes("metamorphic", 5)),
+    UBSoapstone(StoneBuilder.undergroundBiomes("metamorphic", 6)),
+    UBMigmatite(StoneBuilder.undergroundBiomes("metamorphic", 7)),
+    UBLimestone(StoneBuilder.undergroundBiomes("sedimentary", 0)),
+    UBChalk(StoneBuilder.undergroundBiomes("sedimentary", 1)),
+    UBShale(StoneBuilder.undergroundBiomes("sedimentary", 2)),
+    UBSiltstone(StoneBuilder.undergroundBiomes("sedimentary", 3)),
+    UBLignite(StoneBuilder.undergroundBiomes("sedimentary", 4)),
+    UBDolomite(StoneBuilder.undergroundBiomes("sedimentary", 5)),
+    UBGreywacke(StoneBuilder.undergroundBiomes("sedimentary", 6)),
+    UBChert(StoneBuilder.undergroundBiomes("sedimentary", 7)),
+
     ;
     // spotless:on
 
@@ -362,6 +387,7 @@ public enum StoneType implements IStoneType {
 
     @Override
     public boolean isDimensionSpecific() {
+        if (isUndergroundBiomes()) return false;
         return switch (this) {
             case Stone, RedGranite, Marble, Basalt, BlackGranite -> false;
             default -> true;
@@ -379,6 +405,10 @@ public enum StoneType implements IStoneType {
     @Override
     public boolean isEnabled() {
         return builder.enabled;
+    }
+
+    public boolean isUndergroundBiomes() {
+        return builder.undergroundBiomes;
     }
 
     @Override
@@ -466,7 +496,18 @@ public enum StoneType implements IStoneType {
             () -> GTOreDictUnificator.get(OrePrefixes.dustImpure, Materials.Stone, 1));
 
         public StoneCategory category = StoneCategory.Stone;
+        public boolean undergroundBiomes;
         public HashSet<String> allowedDimensions = null;
+
+        public static StoneBuilder undergroundBiomes(String family, int meta) {
+            StoneBuilder builder = new StoneBuilder().setStoneNoCobble(Mods.UndergroundBiomes, family + "Stone", meta)
+                .setDust(Materials.Stone);
+            if (!family.equals("sedimentary")) {
+                builder.setCobble(Mods.UndergroundBiomes, family + "Cobblestone", meta);
+            }
+            builder.undergroundBiomes = true;
+            return builder;
+        }
 
         public static StoneBuilder galaxySpace(String name, int mainStone, int... extraStones) {
             return galaxySpace(name, "blocks", mainStone, extraStones);

@@ -95,8 +95,13 @@ public class GTBlockOre extends GTGenericBlock implements IBlockWithTextures, IB
 
                 if (stoneType.getPrefix()
                     .isUnifiable()) {
-                    GTOreDictUnificator
-                        .set(stoneType.getPrefix(), info.material, GTOreAdapter.INSTANCE.getStack(info, 1));
+                    // UB shares the original IIS prefixes, but must not replace GT's canonical ore stacks.
+                    GTOreDictUnificator.set(
+                        stoneType.getPrefix(),
+                        info.material,
+                        GTOreAdapter.INSTANCE.getStack(info, 1),
+                        !stoneType.isUndergroundBiomes(),
+                        false);
                 } else {
                     GTOreDictUnificator.registerOre(stoneType.getPrefix(), GTOreAdapter.INSTANCE.getStack(info, 1));
                 }

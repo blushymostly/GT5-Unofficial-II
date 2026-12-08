@@ -36,7 +36,12 @@ public class GT5TestMod {
     public void onServerStarted(FMLServerStartedEvent event) {
         MinecraftServer.getServer()
             .addChatMessage(new ChatComponentText("Running GT5 unit tests..."));
-        runTests();
+        try {
+            runTests();
+        } finally {
+            if (Boolean.getBoolean("gt.tests.stopServer")) MinecraftServer.getServer()
+                .initiateShutdown();
+        }
         MinecraftServer.getServer()
             .addChatMessage(new ChatComponentText("Running GT5 unit tests finished"));
     }
@@ -61,7 +66,9 @@ public class GT5TestMod {
             }
         }
         final LauncherDiscoveryRequest discovery = LauncherDiscoveryRequestBuilder.request()
-            .selectors(DiscoverySelectors.selectPackage("gregtech.test"))
+            .selectors(
+                System.getProperty("gt.tests.class") == null ? DiscoverySelectors.selectPackage("gregtech.test")
+                    : DiscoverySelectors.selectClass(System.getProperty("gt.tests.class")))
             .build();
         final SummaryGeneratingListener summaryGenerator = new SummaryGeneratingListener();
         final TestExecutionSummary summary;

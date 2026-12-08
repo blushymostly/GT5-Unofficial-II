@@ -1,3 +1,29 @@
+# Underground Biomes ore hosts
+gt.ore.stone.ubredgranite=Красный гранит
+gt.ore.stone.ubblackgranite=Чёрный гранит
+gt.ore.stone.ubrhyolite=Риолит
+gt.ore.stone.ubandesite=Андезит
+gt.ore.stone.ubgabbro=Габбро
+gt.ore.stone.ubbasalt=Базальт
+gt.ore.stone.ubkomatiite=Коматиит
+gt.ore.stone.ubdacite=Дацит
+gt.ore.stone.ubgneiss=Гнейс
+gt.ore.stone.ubeclogite=Эклогит
+gt.ore.stone.ubmarble=Мрамор
+gt.ore.stone.ubquartzite=Кварцит
+gt.ore.stone.ubblueschist=Голубой сланец
+gt.ore.stone.ubgreenschist=Зелёный сланец
+gt.ore.stone.ubsoapstone=Талькохлорит
+gt.ore.stone.ubmigmatite=Мигматит
+gt.ore.stone.ublimestone=Известняк
+gt.ore.stone.ubchalk=Мел
+gt.ore.stone.ubshale=Глинистый сланец
+gt.ore.stone.ubsiltstone=Алевролит
+gt.ore.stone.ublignite=Бурый уголь
+gt.ore.stone.ubdolomite=Доломит
+gt.ore.stone.ubgreywacke=Граувакка
+gt.ore.stone.ubchert=Кремень
+
 # Creative ItemGroup Tab
 itemGroup.GregTech.Casings=Корпуса
 itemGroup.GregTech.GTPP_BLOCKS=GT++: Блоки

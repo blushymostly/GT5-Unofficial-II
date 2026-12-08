@@ -24,6 +24,7 @@ import codechicken.nei.api.API;
 import gregtech.GTMod;
 import gregtech.api.GregTechAPI;
 import gregtech.api.enums.Materials;
+import gregtech.api.enums.Mods;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.StoneCategory;
 import gregtech.api.enums.StoneType;
@@ -113,7 +114,40 @@ public final class GTOreAdapter implements IOreAdapter<Materials> {
             StoneType.BlueIce,
         });
 
-        ores = new GTBlockOre[] { ores1, ores2, ores3, ores4, ores5, ores6 };
+        List<GTBlockOre> oreList = new ArrayList<>(List.of(ores1, ores2, ores3, ores4, ores5, ores6));
+        if (Mods.UndergroundBiomes.isModLoaded()) {
+            oreList.add(new GTBlockOre(8, new StoneType[] {
+                StoneType.UBRedGranite,
+                StoneType.UBBlackGranite,
+                StoneType.UBRhyolite,
+                StoneType.UBAndesite,
+                StoneType.UBGabbro,
+                StoneType.UBBasalt,
+                StoneType.UBKomatiite,
+                StoneType.UBDacite,
+            }));
+            oreList.add(new GTBlockOre(9, new StoneType[] {
+                StoneType.UBGneiss,
+                StoneType.UBEclogite,
+                StoneType.UBMarble,
+                StoneType.UBQuartzite,
+                StoneType.UBBlueschist,
+                StoneType.UBGreenschist,
+                StoneType.UBSoapstone,
+                StoneType.UBMigmatite,
+            }));
+            oreList.add(new GTBlockOre(10, new StoneType[] {
+                StoneType.UBLimestone,
+                StoneType.UBChalk,
+                StoneType.UBShale,
+                StoneType.UBSiltstone,
+                StoneType.UBLignite,
+                StoneType.UBDolomite,
+                StoneType.UBGreywacke,
+                StoneType.UBChert,
+            }));
+        }
+        ores = oreList.toArray(GTBlockOre[]::new);
         // spotless:on
 
         TileEntityReplacementManager.tileEntityTransformer("GT_TileEntity_Ores", (tag, world, chunk) -> {
