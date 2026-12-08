@@ -65,7 +65,8 @@ To test the client, copy the same UB config into `run/client/config/`, then run:
 Create a separate creative single-player world with seed `1597463007`. The client-only check encodes a
 chunk through the real chunk-packet extractor, decodes it with the client chunk reader, verifies all
 96 metadata combinations and checks host icons plus valid ore textures. The optional gallery places
-24 stone/ordinary-ore/small-ore columns near `(1008,80,1008)` for visual inspection.
+24 stone/ordinary-ore/small-ore columns near `(1008,200,1008)` for visual inspection, with a
+viewing platform near `(1015,208,1023)`.
 
 For the absence check, omit `-PubTestJar` and use a different fresh world. The standard-host check must
 execute; UB-specific checks are skipped explicitly. Never remove UB from an existing gameplay world.
@@ -87,4 +88,28 @@ execute; UB-specific checks are skipped explicitly. Never remove UB from an exis
   not erase or change the placed GT ores.
 - 369 unit tests pass. Main and functional-test Checkstyle checks pass.
 
-Client, full-modpack server and no-UB results are recorded below after their separate runs.
+- The naturally populated control is separate from the synthetic distribution test. It loads a ready
+  neighbourhood through the normal chunk provider, snapshots chunks `(71..72,71..72)`, persists the
+  control, then compares it in a new server process. The reader explicitly unloads all four live chunks,
+  checks that they are gone, reloads them through the provider, checks their population flags and calls
+  `populate` again. The ore snapshot must remain identical. The writer/reader split respects
+  Hodgepodge's protection of freshly generated terrain rather than bypassing the scheduler.
+- The dev control retains all 1,730 natural ores through restart, real unload/load and repeated population.
+- The full server pack was built from the tracked modpack sources at
+  `b89129b234c1b4fbd2e421d97955500f2aaef08e`, with the newly compiled GT jar substituted in an isolated
+  copy. It loaded the world and ran the UB suite on Java 25. The initial full-pack run passed seven
+  server checks; the expanded suite passed eight, with its client-only check explicitly skipped.
+  A second process required the persisted fixtures and retained all 1,139 natural ores in the actual
+  pack control through provider unload/load and repeated population. Different terrain/runtime mod
+  sets account for the dev/full-pack natural-control counts; each is compared against its own saved control.
+- The physical dev client passed all eight checks available in its first run, including the actual
+  chunk packet extractor/client decoder and valid host/ore textures for all 96 metadata combinations.
+  This is a dev-client check, not a complete playthrough of the exported client modpack.
+- With UB omitted and a different fresh world, GT starts and the standard-host check passes all six
+  stone/Nether/End × ordinary/small combinations. All eight UB-dependent checks skip explicitly;
+  no UB ore series are registered.
+
+The candidate has not had a full gameplay/progression playthrough. The macerator/drop matrix uses
+Iron as a representative; the distribution and natural-chunk controls also exercise the materials
+selected by the current ore mixes. No claim of testing every ore material or every dimension is made.
+The functional test jar and JUnit support libraries used for verification are not part of the GT production jar.
