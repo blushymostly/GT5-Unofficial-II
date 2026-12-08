@@ -1,3 +1,29 @@
+# Underground Biomes ore hosts
+gt.ore.stone.ubredgranite=Red Granite
+gt.ore.stone.ubblackgranite=Black Granite
+gt.ore.stone.ubrhyolite=Rhyolite
+gt.ore.stone.ubandesite=Andesite
+gt.ore.stone.ubgabbro=Gabbro
+gt.ore.stone.ubbasalt=Basalt
+gt.ore.stone.ubkomatiite=Komatiite
+gt.ore.stone.ubdacite=Dacite
+gt.ore.stone.ubgneiss=Gneiss
+gt.ore.stone.ubeclogite=Eclogite
+gt.ore.stone.ubmarble=Marble
+gt.ore.stone.ubquartzite=Quartzite
+gt.ore.stone.ubblueschist=Blueschist
+gt.ore.stone.ubgreenschist=Greenschist
+gt.ore.stone.ubsoapstone=Soapstone
+gt.ore.stone.ubmigmatite=Migmatite
+gt.ore.stone.ublimestone=Limestone
+gt.ore.stone.ubchalk=Chalk
+gt.ore.stone.ubshale=Shale
+gt.ore.stone.ubsiltstone=Siltstone
+gt.ore.stone.ublignite=Lignite
+gt.ore.stone.ubdolomite=Dolomite
+gt.ore.stone.ubgreywacke=Greywacke
+gt.ore.stone.ubchert=Chert
+
 # Creative ItemGroup Tab
 itemGroup.GregTech.Casings=Casings
 itemGroup.GregTech.GTPP_BLOCKS=GT++ Blocks

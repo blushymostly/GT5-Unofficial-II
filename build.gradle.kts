@@ -83,6 +83,15 @@ tasks.named<RunMinecraftTask>("runClient").configure {
     classpath(configurations.named(functionalTest.runtimeClasspathConfigurationName), tasks.named(functionalTest.jarTaskName))
 }
 
+tasks.named<RunMinecraftTask>("runClient25").configure {
+    dependsOn(functionalTest.jarTaskName)
+    classpath(configurations.named(functionalTest.runtimeClasspathConfigurationName), tasks.named(functionalTest.jarTaskName))
+    providers.gradleProperty("functionalTestClass").orNull?.let { testClass ->
+        jvmArgs("-Dgt.tests.class=$testClass")
+        if (providers.gradleProperty("oreGallery").isPresent) jvmArgs("-Dgt.tests.gallery=true")
+    }
+}
+
 val recipeLookupValidationProperty = "gt.recipe.lookup.validate"
 val runServer25RecipeLookupValidation = tasks.register("runServer25RecipeLookupValidation") {
     group = "verification"
@@ -93,6 +102,21 @@ val runServer25RecipeLookupValidation = tasks.register("runServer25RecipeLookupV
 tasks.named<RunMinecraftTask>("runServer25").configure {
     dependsOn(functionalTest.jarTaskName)
     classpath(configurations.named(functionalTest.runtimeClasspathConfigurationName), tasks.named(functionalTest.jarTaskName))
+    providers.gradleProperty("functionalTestClass").orNull?.let { testClass ->
+        jvmArgs("-Dgt.tests.class=$testClass", "-Dgt.tests.stopServer=true")
+        val report = file("run/server/junit-out/TEST-junit-jupiter.xml")
+        doFirst { report.delete() }
+        doLast {
+            check(report.isFile) { "Functional test server did not produce a JUnit report" }
+            val suite = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(report).documentElement
+            check(suite.getAttribute("failures").toInt() == 0 && suite.getAttribute("errors").toInt() == 0) {
+                "Functional tests failed: see $report"
+            }
+            check(suite.getAttribute("tests").toInt() > suite.getAttribute("skipped").toInt()) {
+                "No functional tests executed: see $report"
+            }
+        }
+    }
     if (gradle.startParameter.taskNames.any {
         it == runServer25RecipeLookupValidation.name || it.endsWith(":${runServer25RecipeLookupValidation.name}")
     }) {
