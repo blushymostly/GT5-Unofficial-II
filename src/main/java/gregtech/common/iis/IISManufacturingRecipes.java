@@ -1,0 +1,317 @@
+package gregtech.common.iis;
+
+import static gregtech.api.recipe.RecipeMaps.assemblerRecipes;
+import static gregtech.api.util.GTOreDictUnificator.get;
+
+import net.minecraft.init.Blocks;
+import net.minecraft.item.ItemStack;
+
+import gregtech.api.enums.GTValues;
+import gregtech.api.enums.ItemList;
+import gregtech.api.enums.Materials;
+import gregtech.api.enums.OrePrefixes;
+import gregtech.api.objects.OreDictItemStack;
+import gregtech.api.util.GTModHandler;
+import gregtech.api.util.GTUtility;
+
+/** Manufacturing recipes for the IIS pack without NewHorizonsCoreMod. */
+public final class IISManufacturingRecipes {
+
+    private static final long CRAFTING_BITS = GTModHandler.RecipeBits.NOT_REMOVABLE
+        | GTModHandler.RecipeBits.REVERSIBLE;
+
+    private IISManufacturingRecipes() {}
+
+    public static void register() {
+        drill(ItemList.OilDrill1, ItemList.Hull_MV, Materials.Steel, Materials.MV, ItemList.Electric_Motor_MV);
+        drill(ItemList.OilDrill2, ItemList.OilDrill1, Materials.Titanium, Materials.HV, ItemList.Electric_Motor_HV);
+        drill(
+            ItemList.OilDrill3,
+            ItemList.OilDrill2,
+            Materials.TungstenSteel,
+            Materials.EV,
+            ItemList.Electric_Motor_EV);
+        drill(ItemList.OreDrill1, ItemList.Hull_EV, Materials.Titanium, Materials.EV, ItemList.Electric_Motor_EV);
+        drill(
+            ItemList.OreDrill2,
+            ItemList.OreDrill1,
+            Materials.TungstenSteel,
+            Materials.IV,
+            ItemList.Electric_Motor_IV);
+        drill(ItemList.OreDrill3, ItemList.OreDrill2, Materials.Osmiridium, Materials.LuV, ItemList.Electric_Motor_LuV);
+        drill(ItemList.OreDrill4, ItemList.OreDrill3, Materials.Tritanium, Materials.ZPM, ItemList.Electric_Motor_ZPM);
+
+        coil(ItemList.Casing_Coil_Cupronickel, Materials.Cupronickel);
+        coil(ItemList.Casing_Coil_Kanthal, Materials.Kanthal);
+        coil(ItemList.Casing_Coil_Nichrome, Materials.Nichrome);
+        coil(ItemList.Casing_Coil_TungstenSteel, Materials.TungstenSteel);
+        coil(ItemList.Casing_Coil_HSSG, Materials.HSSG);
+        coil(ItemList.Casing_Coil_Naquadah, Materials.Naquadah);
+        coil(ItemList.Casing_Coil_NaquadahAlloy, Materials.NaquadahAlloy);
+        coil(ItemList.Casing_Coil_Superconductor, Materials.SuperconductorLuV);
+
+        GTModHandler.addCraftingRecipe(
+            ItemList.Casing_Firebricks.get(2),
+            CRAFTING_BITS,
+            new Object[] { "BB", "BB", 'B', ItemList.Firebrick });
+        GTModHandler.addCraftingRecipe(
+            ItemList.Casing_Pyrolyse.get(2),
+            CRAFTING_BITS,
+            new Object[] { "PhP", "PFP", "PwP", 'P', OrePrefixes.plate.get(Materials.WroughtIron), 'F',
+                OrePrefixes.frameGt.get(Materials.Iron) });
+        GTModHandler.addCraftingRecipe(
+            ItemList.Casing_Vent.get(2),
+            CRAFTING_BITS,
+            new Object[] { "PPP", "SSS", "MFV", 'P', new ItemStack(Blocks.iron_bars), 'S', ItemList.Component_Filter,
+                'M', ItemList.Electric_Motor_MV, 'F', OrePrefixes.frameGt.get(Materials.Steel), 'V',
+                OrePrefixes.rotor.get(Materials.Steel) });
+
+        registerComponents();
+        IISHistoricalRecipes.register();
+    }
+
+    private static void drill(ItemList output, ItemList controller, Materials frame, Materials circuit,
+        ItemList motor) {
+        GTModHandler.addCraftingRecipe(
+            output.get(1),
+            GTModHandler.RecipeBits.DISMANTLEABLE | CRAFTING_BITS,
+            new Object[] { "WWW", "EME", "CCC", 'M', controller, 'W', OrePrefixes.frameGt.get(frame), 'E',
+                OrePrefixes.circuit.get(circuit), 'C', motor });
+    }
+
+    private static void coil(ItemList output, Materials material) {
+        if (output != ItemList.Casing_Coil_Superconductor) {
+            GTModHandler.addCraftingRecipe(
+                output.get(1),
+                CRAFTING_BITS,
+                new Object[] { "PPP", "PwP", "PPP", 'P', OrePrefixes.wireGt02.get(material) });
+        }
+        GTValues.RA.stdBuilder()
+            .itemInputs(get(OrePrefixes.wireGt02, material, 8))
+            .circuit(8)
+            .itemOutputs(output.get(1))
+            .duration(50)
+            .eut(16)
+            .addTo(assemblerRecipes);
+    }
+
+    private static void registerComponents() {
+        motor(
+            ItemList.Electric_Motor_LV,
+            30,
+            Materials.IronMagnetic,
+            Materials.Iron,
+            OrePrefixes.wireGt01,
+            Materials.Copper,
+            Materials.Tin);
+        motor(
+            ItemList.Electric_Motor_LV,
+            30,
+            Materials.SteelMagnetic,
+            Materials.Steel,
+            OrePrefixes.wireGt01,
+            Materials.Copper,
+            Materials.Tin);
+        motor(
+            ItemList.Electric_Motor_MV,
+            30,
+            Materials.SteelMagnetic,
+            Materials.Aluminium,
+            OrePrefixes.wireGt02,
+            Materials.Copper,
+            Materials.Copper);
+        motor(
+            ItemList.Electric_Motor_HV,
+            120,
+            Materials.SteelMagnetic,
+            Materials.StainlessSteel,
+            OrePrefixes.wireGt04,
+            Materials.Copper,
+            Materials.Gold);
+        motor(
+            ItemList.Electric_Motor_EV,
+            240,
+            Materials.NeodymiumMagnetic,
+            Materials.Titanium,
+            OrePrefixes.wireGt08,
+            Materials.AnnealedCopper,
+            Materials.Aluminium);
+        motor(
+            ItemList.Electric_Motor_IV,
+            480,
+            Materials.NeodymiumMagnetic,
+            Materials.TungstenSteel,
+            OrePrefixes.wireGt16,
+            Materials.AnnealedCopper,
+            Materials.Tungsten);
+
+        components(
+            Materials.LV,
+            30,
+            ItemList.Electric_Motor_LV,
+            ItemList.Electric_Pump_LV,
+            ItemList.Conveyor_Module_LV,
+            ItemList.Electric_Piston_LV,
+            ItemList.Robot_Arm_LV,
+            ItemList.Emitter_LV,
+            ItemList.Sensor_LV,
+            Materials.Steel,
+            Materials.Tin,
+            Materials.Bronze,
+            Materials.Tin,
+            Materials.Brass,
+            Materials.Quartzite);
+        components(
+            Materials.MV,
+            30,
+            ItemList.Electric_Motor_MV,
+            ItemList.Electric_Pump_MV,
+            ItemList.Conveyor_Module_MV,
+            ItemList.Electric_Piston_MV,
+            ItemList.Robot_Arm_MV,
+            ItemList.Emitter_MV,
+            ItemList.Sensor_MV,
+            Materials.Aluminium,
+            Materials.Bronze,
+            Materials.Steel,
+            Materials.Copper,
+            Materials.Electrum,
+            Materials.NetherQuartz);
+        components(
+            Materials.HV,
+            120,
+            ItemList.Electric_Motor_HV,
+            ItemList.Electric_Pump_HV,
+            ItemList.Conveyor_Module_HV,
+            ItemList.Electric_Piston_HV,
+            ItemList.Robot_Arm_HV,
+            ItemList.Emitter_HV,
+            ItemList.Sensor_HV,
+            Materials.StainlessSteel,
+            Materials.Steel,
+            Materials.StainlessSteel,
+            Materials.Gold,
+            Materials.Chrome,
+            Materials.Emerald);
+        components(
+            Materials.EV,
+            240,
+            ItemList.Electric_Motor_EV,
+            ItemList.Electric_Pump_EV,
+            ItemList.Conveyor_Module_EV,
+            ItemList.Electric_Piston_EV,
+            ItemList.Robot_Arm_EV,
+            ItemList.Emitter_EV,
+            ItemList.Sensor_EV,
+            Materials.Titanium,
+            Materials.StainlessSteel,
+            Materials.Titanium,
+            Materials.Aluminium,
+            Materials.Platinum,
+            Materials.EnderPearl);
+        components(
+            Materials.IV,
+            480,
+            ItemList.Electric_Motor_IV,
+            ItemList.Electric_Pump_IV,
+            ItemList.Conveyor_Module_IV,
+            ItemList.Electric_Piston_IV,
+            ItemList.Robot_Arm_IV,
+            ItemList.Emitter_IV,
+            ItemList.Sensor_IV,
+            Materials.TungstenSteel,
+            Materials.TungstenSteel,
+            Materials.TungstenSteel,
+            Materials.Tungsten,
+            Materials.Osmium,
+            Materials.EnderEye);
+    }
+
+    private static void motor(ItemList output, int eut, Materials magnet, Materials shaft, OrePrefixes winding,
+        Materials windingMaterial, Materials cable) {
+        component(
+            output,
+            eut,
+            get(OrePrefixes.stick, magnet, 1),
+            get(OrePrefixes.stick, shaft, 2),
+            get(winding, windingMaterial, 4),
+            get(OrePrefixes.cableGt01, cable, 2),
+            GTUtility.getIntegratedCircuit(5));
+    }
+
+    private static void components(Materials tier, int eut, ItemList motor, ItemList pump, ItemList conveyor,
+        ItemList piston, ItemList arm, ItemList emitter, ItemList sensor, Materials body, Materials rotor,
+        Materials pipe, Materials cable, Materials rod, Materials gem) {
+        Materials[] rubberTypes = tier == Materials.IV
+            ? new Materials[] { Materials.RubberSilicone, Materials.StyreneButadieneRubber }
+            : new Materials[] { Materials.Rubber, Materials.RubberSilicone, Materials.StyreneButadieneRubber };
+        for (Materials rubber : rubberTypes) {
+            component(
+                pump,
+                eut,
+                motor.get(1),
+                get(OrePrefixes.ring, rubber, 2),
+                get(OrePrefixes.rotor, rotor, 1),
+                get(OrePrefixes.screw, rotor, 1),
+                get(OrePrefixes.cableGt01, cable, 1),
+                get(OrePrefixes.pipeMedium, pipe, 1));
+            component(
+                conveyor,
+                eut,
+                motor.get(2),
+                get(OrePrefixes.plate, rubber, 6),
+                get(OrePrefixes.cableGt01, cable, 1),
+                GTUtility.getIntegratedCircuit(5));
+        }
+        component(
+            piston,
+            eut,
+            motor.get(1),
+            get(OrePrefixes.plate, body, 3),
+            get(OrePrefixes.stick, body, 2),
+            get(OrePrefixes.cableGt01, cable, 2),
+            get(OrePrefixes.gearGtSmall, body, 1),
+            GTUtility.getIntegratedCircuit(5));
+        component(
+            arm,
+            eut,
+            motor.get(2),
+            piston.get(1),
+            get(OrePrefixes.stick, body, 2),
+            circuit(tier, 1),
+            get(OrePrefixes.cableGt01, cable, 3),
+            GTUtility.getIntegratedCircuit(5));
+        component(
+            emitter,
+            eut,
+            get(OrePrefixes.gem, gem, 1),
+            get(OrePrefixes.stick, rod, 4),
+            circuit(tier, 2),
+            get(OrePrefixes.cableGt01, cable, 2),
+            GTUtility.getIntegratedCircuit(5));
+        component(
+            sensor,
+            eut,
+            get(OrePrefixes.gem, gem, 1),
+            get(OrePrefixes.plate, body, 4),
+            get(OrePrefixes.stick, rod, 1),
+            circuit(tier, 1),
+            GTUtility.getIntegratedCircuit(5));
+    }
+
+    private static OreDictItemStack circuit(Materials tier, int amount) {
+        return new OreDictItemStack(
+            OrePrefixes.circuit.get(tier)
+                .toString(),
+            amount);
+    }
+
+    private static void component(ItemList output, int eut, Object... inputs) {
+        GTValues.RA.stdBuilder()
+            .itemInputs(inputs)
+            .itemOutputs(output.get(1))
+            .duration(80)
+            .eut(eut)
+            .addTo(assemblerRecipes);
+    }
+}

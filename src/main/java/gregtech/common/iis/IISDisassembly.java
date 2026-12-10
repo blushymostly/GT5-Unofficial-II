@@ -22,6 +22,14 @@ public final class IISDisassembly {
 
     private IISDisassembly() {}
 
+    public static int recoveryChance(int tier) {
+        return Math.min(100, 50 + tier * 10);
+    }
+
+    public static int eggChance(int tier) {
+        return tier + 1;
+    }
+
     public static void recordCrafting(ItemStack output, ItemStack[] components) {
         record(output, components, 16);
     }
@@ -88,8 +96,7 @@ public final class IISDisassembly {
         GTValues.RA.stdBuilder()
             .itemInputs(new ItemStack(Items.egg))
             .itemOutputs(ItemList.Circuit_Chip_Stemcell.get(1))
-            .outputChances(200)
-            .setNEIDesc("Success chance is machine tier + 1 percent")
+            .outputChances(eggChance(1) * 100)
             .duration(2400)
             .eut(16)
             .addTo(IISRecipeMaps.DISASSEMBLER);

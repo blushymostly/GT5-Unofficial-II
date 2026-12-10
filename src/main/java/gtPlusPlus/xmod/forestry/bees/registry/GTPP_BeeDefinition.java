@@ -25,6 +25,7 @@ import forestry.api.apiculture.IBeeGenome;
 import forestry.api.apiculture.IBeeMutationCustom;
 import forestry.api.core.EnumHumidity;
 import forestry.api.core.EnumTemperature;
+import forestry.api.genetics.AlleleManager;
 import forestry.api.genetics.IAllele;
 import forestry.apiculture.genetics.Bee;
 import forestry.apiculture.genetics.IBeeDefinition;
@@ -129,7 +130,7 @@ public enum GTPP_BeeDefinition implements IBeeDefinition {
             bee.init();
         }
         for (GTPP_BeeDefinition bee : values()) {
-            bee.registerMutations();
+            if (bee != DRAGONBLOOD) bee.registerMutations();
         }
     }
 
@@ -151,7 +152,11 @@ public enum GTPP_BeeDefinition implements IBeeDefinition {
         AlleleHelper.instance.set(template, SPECIES, species);
         setAlleles(template);
         genome = BeeManager.beeRoot.templateAsGenome(template);
-        BeeManager.beeRoot.registerTemplate(template);
+        if (this == DRAGONBLOOD) {
+            AlleleManager.alleleRegistry.blacklistAllele(species.getUID());
+        } else {
+            BeeManager.beeRoot.registerTemplate(template);
+        }
     }
 
     /**

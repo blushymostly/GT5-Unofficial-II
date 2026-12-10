@@ -652,6 +652,9 @@ public class GTMod {
                 .info("Executed 2nd pass of delayed Crafting Recipes ({}). Have another Cake.", stopwatch.stop());
         }
         gregtech.common.iis.IISProgression.registerTerminalRecipes();
+        if (!NewHorizonsCoreMod.isModLoaded()) {
+            gregtech.common.iis.IISManufacturingRecipes.register();
+        }
         gregtech.common.iis.IISDisassembly.registerRecipes();
         gregtech.common.iis.IISHighTierMachineRecipes.registerSupportingRecipes();
         gregtech.common.iis.IISContentPolicy.initialize();

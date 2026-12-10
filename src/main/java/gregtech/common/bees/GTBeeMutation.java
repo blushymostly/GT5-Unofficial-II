@@ -11,6 +11,7 @@ import forestry.api.apiculture.IBeeGenome;
 import forestry.api.apiculture.IBeeHousing;
 import forestry.api.apiculture.IBeeModifier;
 import forestry.api.core.IClimateProvider;
+import forestry.api.genetics.AlleleManager;
 import forestry.api.genetics.IAllele;
 import forestry.api.genetics.IGenome;
 import forestry.api.genetics.IMutationCondition;
@@ -23,7 +24,12 @@ public class GTBeeMutation extends BeeMutation {
     public GTBeeMutation(IAlleleBeeSpecies bee0, IAlleleBeeSpecies bee1, IAllele[] result, int chance, float split) {
         super(bee0, bee1, result, chance);
         this.split = split;
-        BeeManager.beeRoot.registerMutation(this);
+        // A non-magical species may still reference a removed magical parent.
+        if (!AlleleManager.alleleRegistry.isBlacklisted(bee0.getUID())
+            && !AlleleManager.alleleRegistry.isBlacklisted(bee1.getUID())
+            && !AlleleManager.alleleRegistry.isBlacklisted(result[0].getUID())) {
+            BeeManager.beeRoot.registerMutation(this);
+        }
     }
 
     @Override
