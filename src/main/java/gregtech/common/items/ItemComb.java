@@ -68,6 +68,7 @@ import gregtech.api.util.GTOreDictUnificator;
 import gregtech.api.util.GTRecipeBuilder;
 import gregtech.api.util.GTRecipeConstants;
 import gregtech.api.util.GTUtility;
+import gregtech.common.iis.IISCombRecipes;
 import gregtech.common.render.items.GeneratedMaterialRenderer;
 import gregtech.loaders.misc.GTBees;
 import mods.railcraft.common.items.firestone.IItemFirestoneBurning;
@@ -199,6 +200,8 @@ public class ItemComb extends Item implements IGT_ItemWithMaterialRenderer, IIte
     }
 
     public void initCombsRecipes() {
+
+        IISCombRecipes.register(this);
 
         // Organic
         addProcessGT(CombType.LIGNIE, new Materials[] { Materials.Lignite }, Voltage.LV);
@@ -962,6 +965,7 @@ public class ItemComb extends Item implements IGT_ItemWithMaterialRenderer, IIte
         if (Botania.isModLoaded()) {
             registerBotaniaItems();
         }
+        IISCombRecipes.registerMissingCentrifugeRecipes(this);
     }
 
     /**

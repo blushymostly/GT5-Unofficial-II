@@ -281,6 +281,13 @@ public enum CombType {
         this.showInList = false;
     }
 
+    public boolean isIISMagical() {
+        return switch (this) {
+            case THAUMIUMDUST, THAUMIUMSHARD, AMBER, QUICKSILVER, SALISMUNDUS, TAINTED, MITHRIL, ASTRALSILVER, THAUMINITE, SHADOWMETAL, DIVIDED, SPARKLING, DRACONIC, AWAKENEDDRACONIUM, INFUSEDAER, INFUSEDTERRA, INFUSEDIGNIS, INFUSEDAQUA, INFUSEDORDO, INFUSEDPERDITIO, NETHERSHARD, ENDERSHARD, CAELESTISRED, CAELESTISGREEN, CAELESTISBLUE, ESSENTIA, MANASTEEL, MMM, ELVEN, TERRASTEEL, GAIASPIRIT -> true;
+            default -> false;
+        };
+    }
+
     public String getLocalizedName() {
         return StatCollector.translateToLocal("comb." + name);
     }

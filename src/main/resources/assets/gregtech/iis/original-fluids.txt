@@ -27,6 +27,12 @@ creosote
 drillingfluid
 dye.chemical.
 dye.watermixed.
+dye.chemical.dyegreen
+dye.chemical.dyered
+dye.chemical.dyeyellow
+dye.watermixed.dyegreen
+dye.watermixed.dyered
+dye.watermixed.dyeyellow
 fieryblood
 fishoil
 for.honey

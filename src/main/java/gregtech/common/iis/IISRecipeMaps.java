@@ -17,6 +17,7 @@ public final class IISRecipeMaps {
         .build();
     public static final RecipeMap<RecipeMapBackend> DISASSEMBLER = RecipeMapBuilder.of("gt.recipe.iis.disassembler")
         .maxIO(1, 9, 0, 0)
+        .frontend(IISDisassemblerFrontend::new)
         .minInputs(1, 0)
         .build();
 

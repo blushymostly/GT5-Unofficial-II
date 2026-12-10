@@ -254,6 +254,16 @@ public final class IISContentPolicy {
             }
         }
         Set<String> machineNames = read("original-machine-names.txt");
+        // Keep non-magical bees for materials already approved by IIS, including gases and alloys.
+        // Their recipes must not disappear merely because the comb identity was added after the original pack.
+        if (registeredComb instanceof gregtech.common.items.ItemComb combItem) {
+            for (var type : gregtech.common.items.CombType.VALUES) {
+                if (type.isIISMagical() || !BASE.contains(materialKey(type.material))) continue;
+                String comb = key(combItem.getStackForType(type));
+                seed(comb, "bee comb for an IIS material: " + type.name());
+                COMBS.add(comb);
+            }
+        }
         Set<String> roots = new HashSet<>();
         Set<String> replacements = new HashSet<>();
         replacements.add(key(new ItemStack(bartworks.common.loaders.ItemRegistry.PUMPBLOCK)));
@@ -429,7 +439,7 @@ public final class IISContentPolicy {
                 .anyMatch(
                     group -> group.stream()
                         .anyMatch(COMBS::contains)))
-                retain(route, "processing an original IIS bee comb", new HashSet<>());
+                retain(route, "processing a retained IIS bee comb", new HashSet<>());
         }
         // Keep one viable modern route for core materials as well as the retained machine/component identities.
         for (String resource : BASE) if (resource.startsWith("material:")) roots.add(resource);

@@ -2809,8 +2809,13 @@ public enum GTBeeDefinition implements IBeeDefinition {
             bee.init();
         }
         for (GTBeeDefinition bee : values()) {
-            bee.registerMutations();
+            if (!bee.isIISMagical()) bee.registerMutations();
         }
+    }
+
+    private boolean isIISMagical() {
+        return branch == GTBranchDefinition.THAUMIC || branch == GTBranchDefinition.INFUSEDSHARD
+            || branch == GTBranchDefinition.BOTANIC;
     }
 
     static IAlleleBeeEffect getEffect(byte modid, String name) {
@@ -2886,7 +2891,12 @@ public enum GTBeeDefinition implements IBeeDefinition {
 
         genome = BeeManager.beeRoot.templateAsGenome(template);
 
-        BeeManager.beeRoot.registerTemplate(template);
+        // Keep the allele/genome for API references, but exclude magical species from obtainable bees.
+        if (isIISMagical()) {
+            AlleleManager.alleleRegistry.blacklistAllele(species.getUID());
+        } else {
+            BeeManager.beeRoot.registerTemplate(template);
+        }
     }
 
     private IBeeMutationCustom registerMutation(IAlleleBeeSpecies parent1, IAlleleBeeSpecies parent2, int chance) {

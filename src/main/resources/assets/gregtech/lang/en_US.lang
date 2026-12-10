@@ -10865,6 +10865,7 @@ gt.blockmachines.iis.disassembler.tier.8.name=UV Disassembler
 gt.recipe.iis.filter=Fluid Filter
 gt.recipe.iis.organic_replicator=Organic Replicator
 gt.recipe.iis.disassembler=Disassembler
+gt.recipe.iis.disassembler.chance_by_tier=Recovery chance by disassembler tier
 gt.metatool.01.0.name=Sword
 gt.metatool.01.0.tooltip=
 gt.metatool.01.2.name=Pickaxe

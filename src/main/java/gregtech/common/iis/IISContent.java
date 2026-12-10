@@ -128,6 +128,7 @@ public final class IISContent {
     }
 
     public static void registerRecipes() {
+        IISExtruderShapeRecipes.register();
         long bits = GTModHandler.RecipeBits.NOT_REMOVABLE | GTModHandler.RecipeBits.BUFFERED
             | GTModHandler.RecipeBits.REVERSIBLE;
         GTModHandler.addCraftingRecipe(
@@ -157,8 +158,7 @@ public final class IISContent {
             processingArray,
             bitsd,
             new Object[] { "CTC", "FMF", "CBC", 'M', ItemList.Hull_EV, 'B', ItemList.Electric_Pump_EV, 'C',
-                OrePrefixes.circuit.get(Materials.IV), 'F', ItemList.Robot_Arm_EV, 'T',
-                ItemList.Transformer_EV_HV });
+                OrePrefixes.circuit.get(Materials.IV), 'F', ItemList.Robot_Arm_EV, 'T', ItemList.Transformer_EV_HV });
         // IIS APA craft: needs PA as ingredient.
         GTModHandler.addCraftingRecipe(
             advancedProcessingArray,
@@ -190,31 +190,11 @@ public final class IISContent {
             bits,
             new Object[] { "RFR", "FPF", "RFR", 'R', OrePrefixes.ring.get(Materials.Tin), 'F',
                 new ItemStack(Items.paper), 'P', OrePrefixes.pipeMedium.get(Materials.Wood) });
-        registerPumpIntakeAssembler(
-            Materials.Bronze,
-            4,
-            ItemList.Casing_IIS_Pump_Intake_LV.get(1),
-            16);
-        registerPumpIntakeAssembler(
-            Materials.Steel,
-            8,
-            ItemList.Casing_IIS_Pump_Intake_MV.get(1),
-            64);
-        registerPumpIntakeAssembler(
-            Materials.StainlessSteel,
-            4,
-            ItemList.Casing_IIS_Pump_Intake_HV.get(1),
-            256);
-        registerPumpIntakeAssembler(
-            Materials.Titanium,
-            8,
-            ItemList.Casing_IIS_Pump_Intake_EV.get(1),
-            1024);
-        registerPumpIntakeAssembler(
-            Materials.TungstenSteel,
-            8,
-            ItemList.Casing_IIS_Pump_Intake_IV.get(1),
-            1024);
+        registerPumpIntakeAssembler(Materials.Bronze, 4, ItemList.Casing_IIS_Pump_Intake_LV.get(1), 16);
+        registerPumpIntakeAssembler(Materials.Steel, 8, ItemList.Casing_IIS_Pump_Intake_MV.get(1), 64);
+        registerPumpIntakeAssembler(Materials.StainlessSteel, 4, ItemList.Casing_IIS_Pump_Intake_HV.get(1), 256);
+        registerPumpIntakeAssembler(Materials.Titanium, 8, ItemList.Casing_IIS_Pump_Intake_EV.get(1), 1024);
+        registerPumpIntakeAssembler(Materials.TungstenSteel, 8, ItemList.Casing_IIS_Pump_Intake_IV.get(1), 1024);
 
         Materials[] circuits = { Materials.ULV, Materials.LV, Materials.MV, Materials.HV, Materials.EV, Materials.IV,
             Materials.LuV, Materials.ZPM, Materials.UV };

@@ -17,7 +17,7 @@ public class MTEDisassembler extends MTEIISMachine {
             localName,
             tier,
             new String[] { "Returns components from reversible crafting and assembler recipes",
-                "Recovery chance per component: " + Math.min(100, 50 + tier * 10) + "%",
+                "Recovery chance per component: " + IISDisassembly.recoveryChance(tier) + "%",
                 "Fluids and non-consumed tools are not recovered" },
             1,
             9,
@@ -42,13 +42,13 @@ public class MTEDisassembler extends MTEIISMachine {
             input.stackSize--;
             mEUt = (int) GTValues.VP[mTier];
             mMaxProgresstime = Math.max(1, 2400 >> mTier);
-            mOutputItems[0] = getBaseMetaTileEntity().getRandomNumber(100) < mTier + 1 ? output : null;
+            mOutputItems[0] = getBaseMetaTileEntity().getRandomNumber(100) < IISDisassembly.eggChance(mTier) ? output : null;
             return FOUND_AND_SUCCESSFULLY_USED_RECIPE;
         }
         int result = super.checkRecipe();
         if (result == FOUND_AND_SUCCESSFULLY_USED_RECIPE) {
             for (int i = 0; i < mOutputItems.length; i++) {
-                if (getBaseMetaTileEntity().getRandomNumber(100) >= Math.min(100, 50 + mTier * 10)) {
+                if (getBaseMetaTileEntity().getRandomNumber(100) >= IISDisassembly.recoveryChance(mTier)) {
                     mOutputItems[i] = null;
                 }
             }
