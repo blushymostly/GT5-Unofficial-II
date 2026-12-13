@@ -17,12 +17,14 @@ import gregtech.api.GregTechAPI;
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
+import gregtech.api.enums.Mods;
 import gregtech.api.enums.OreDictNames;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.objects.OreDictItemStack;
 import gregtech.api.recipe.RecipeMap;
 import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTRecipe;
+import gregtech.api.util.GTRecipeBuilder;
 import gregtech.api.util.GTUtility;
 
 /** Manufacturing recipes for the IIS pack without NewHorizonsCoreMod. */
@@ -30,6 +32,45 @@ public final class IISManufacturingRecipes {
 
     private static final long CRAFTING_BITS = GTModHandler.RecipeBits.NOT_REMOVABLE
         | GTModHandler.RecipeBits.REVERSIBLE;
+
+    // GTTweaker cannot set cleanroom metadata. Match GTNH by output, including SoC and batch routes.
+    private static final List<ItemList> CLEANROOM_OUTPUTS = List.of(
+        ItemList.Circuit_Microprocessor,
+        ItemList.Circuit_Processor,
+        ItemList.Circuit_Computer,
+        ItemList.Tool_DataStick,
+        ItemList.Circuit_Data,
+        ItemList.Circuit_Elite,
+        ItemList.Circuit_Nanoprocessor,
+        ItemList.Circuit_Nanocomputer,
+        ItemList.Tool_DataOrb,
+        ItemList.Circuit_Elitenanocomputer,
+        ItemList.Circuit_Master,
+        ItemList.Circuit_Quantumprocessor,
+        ItemList.Circuit_Quantumcomputer,
+        ItemList.Circuit_Masterquantumcomputer,
+        ItemList.Circuit_Quantummainframe,
+        ItemList.Circuit_Crystalprocessor,
+        ItemList.Circuit_Crystalcomputer,
+        ItemList.Circuit_Ultimatecrystalcomputer,
+        ItemList.Circuit_Crystalmainframe,
+        ItemList.Circuit_Neuroprocessor,
+        ItemList.Circuit_Wetwarecomputer,
+        ItemList.Circuit_Wetwaresupercomputer,
+        ItemList.Energy_LapotronicOrb,
+        ItemList.Energy_LapotronicOrb2);
+
+    public static void applyCircuitCleanroom(GTRecipeBuilder builder) {
+        if (Mods.NewHorizonsCoreMod.isModLoaded() || builder.getItemOutputs() == null) return;
+        ItemStack output = builder.getItemOutput(0);
+        if (output == null) return;
+        for (ItemList item : CLEANROOM_OUTPUTS) {
+            if (item.hasBeenSet() && item.isStackEqual(output, false, true)) {
+                builder.requiresCleanRoom();
+                return;
+            }
+        }
+    }
 
     private IISManufacturingRecipes() {}
 

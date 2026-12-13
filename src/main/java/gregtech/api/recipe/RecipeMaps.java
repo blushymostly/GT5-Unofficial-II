@@ -1279,6 +1279,7 @@ public final class RecipeMaps {
         .build();
     public static final RecipeMap<RecipeMapBackend> circuitAssemblerRecipes = RecipeMapBuilder
         .of("gt.recipe.circuitassembler")
+        .builderTransformer(gregtech.common.iis.IISManufacturingRecipes::applyCircuitCleanroom)
         .maxIO(6, 1, 1, 0)
         .minInputs(1, 0)
         .slotOverlays(
