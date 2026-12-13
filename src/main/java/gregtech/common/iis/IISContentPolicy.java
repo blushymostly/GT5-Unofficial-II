@@ -31,10 +31,12 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
 
+import bartworks.system.material.WerkstoffLoader;
 import gregtech.GTLoggers;
 import gregtech.api.GregTechAPI;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
+import gregtech.api.enums.OrePrefixes;
 import gregtech.api.interfaces.tileentity.RecipeMapWorkable;
 import gregtech.api.items.MetaGeneratedItemX32;
 import gregtech.api.items.MetaGeneratedTool;
@@ -44,6 +46,7 @@ import gregtech.api.util.GTRecipe;
 import gregtech.common.blocks.BlockMetal;
 import gregtech.common.blocks.GTItemOre;
 import gregtech.common.items.ItemFluidDisplay;
+import gtnhlanth.common.register.BotWerkstoffMaterialPool;
 import tectech.recipe.TecTechRecipeMaps;
 
 /** Original IIS content plus the manufacturing dependencies of explicitly retained modern replacements. */
@@ -169,8 +172,15 @@ public final class IISContentPolicy {
         return key == null ? "fluid:" + fluid.getName() : key;
     }
 
+    static boolean isHighPressurePipe(ItemStack stack) {
+        return stack.getItem() == ItemList.Hull_UHV.getItem() && stack.getItemDamage() >= 5165
+            && stack.getItemDamage() <= 5167;
+    }
+
     private static String key(ItemStack stack) {
         if (!valid(stack)) return null;
+        // The ore dictionary uses a circuit-tier alias for these pipes, which is not their actual material.
+        if (isHighPressurePipe(stack)) return itemIdentity(stack);
         if (stack.getItem() instanceof ItemFluidDisplay) return fluidKey(FluidRegistry.getFluid(stack.getItemDamage()));
         if (stack.getItem() instanceof MetaGeneratedItemX32 generated && stack.getItemDamage() < 32000) {
             var prefix = generated.getOrePrefix(stack.getItemDamage());
@@ -266,6 +276,31 @@ public final class IISContentPolicy {
         }
         Set<String> roots = new HashSet<>();
         Set<String> replacements = new HashSet<>();
+        for (int meta : new int[] { 0, 8 }) {
+            String concrete = key(new ItemStack(GregTechAPI.sBlockConcretes, 1, meta));
+            seed(concrete, "original IIS concrete");
+            roots.add(concrete);
+        }
+        for (int id = 5165; id <= 5167; id++) {
+            String pressurePipe = key(GregTechAPI.METATILEENTITIES[id].getStackForm(1));
+            seed(pressurePipe, "original IIS high-pressure pipe");
+            roots.add(pressurePipe);
+        }
+        String cleanroomGlass = key(new ItemStack(bartworks.common.loaders.ItemRegistry.bw_glasses[0]));
+        seed(cleanroomGlass, "modern cleanroom window");
+        roots.add(cleanroomGlass);
+        for (var compound : List.of(BotWerkstoffMaterialPool.TungsticAcid,
+            BotWerkstoffMaterialPool.TungstenTrioxide, WerkstoffLoader.CalciumChloride)) {
+            String dust = key(compound.get(OrePrefixes.dust));
+            seed(dust, "modern form of an original IIS tungsten intermediate");
+            roots.add(dust);
+        }
+        for (Fluid fluid : List.of(ItemList.sIndiumConcentrate, ItemList.sLeadZincSolution,
+            ItemList.sBlueVitriol, ItemList.sNickelSulfate)) {
+            String solution = fluidKey(fluid);
+            seed(solution, "original IIS ore-processing solution");
+            roots.add(solution);
+        }
         replacements.add(key(new ItemStack(bartworks.common.loaders.ItemRegistry.PUMPBLOCK)));
         for (ItemList item : ItemList.values()) {
             if (!item.hasBeenSet()) continue;

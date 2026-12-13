@@ -1,3 +1,4 @@
+
 # IIS 1.19.2b ItemList roots mapped to modern ItemList. This is a content identity list, not numeric IDs.
 AlloySmelterLuV
 AlloySmelterUV
@@ -246,6 +247,12 @@ Casing_Gearbox_TungstenSteel
 Casing_Grate
 Casing_HV
 Casing_HeatProof
+Casing_IIS_Pump_Intake_EV
+Casing_IIS_Pump_Intake_HV
+Casing_IIS_Pump_Intake_IV
+Casing_IIS_Pump_Intake_LV
+Casing_IIS_Pump_Intake_MV
+Casing_IIS_Pump_Intake_Primitive
 Casing_IV
 Casing_LV
 Casing_LuV
@@ -1297,8 +1304,8 @@ Shape_Extruder_Plate
 Shape_Extruder_Ring
 Shape_Extruder_Rod
 Shape_Extruder_Saw
-Shape_Extruder_Small_Gear
 Shape_Extruder_Shovel
+Shape_Extruder_Small_Gear
 Shape_Extruder_Sword
 Shape_Mold_Anvil
 Shape_Mold_Arrow

@@ -1,4 +1,6 @@
 # Original IIS tool implementations mapped to modern class spelling; includes the approved primitive drill.
+DetravProspector
+DetravToolElectricProspector
 ToolAxe
 ToolBranchCutter
 ToolButcheryKnife

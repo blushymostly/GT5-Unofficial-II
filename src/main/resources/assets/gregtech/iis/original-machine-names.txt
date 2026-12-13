@@ -741,6 +741,12 @@ hatch.output_bus.tier.06
 hatch.output_bus.tier.07
 hatch.output_bus.tier.08
 hatch.output_bus.tier.09
+hpmachine.alloysmelter
+hpmachine.compressor
+hpmachine.extractor
+hpmachine.furnace
+hpmachine.hammer
+hpmachine.macerator
 hull.bronze
 hull.bronze_bricked
 hull.steel

@@ -164,15 +164,12 @@ public final class IISHighTierMachineRecipes {
     }
 
     private static void registerInfrastructure() {
-        hatches(ItemList.Hull_LuV, ore(OrePrefixes.cableGt01, Materials.VanadiumGallium, 1),
-            ItemList.Hatch_Energy_LuV, ItemList.Hatch_Dynamo_LuV, ItemList.Hatch_Input_LuV,
-            ItemList.Hatch_Output_LuV, ItemList.Hatch_Output_Bus_LuV);
-        hatches(ItemList.Hull_ZPM, ore(OrePrefixes.cableGt01, Materials.Naquadah, 1),
-            ItemList.Hatch_Energy_ZPM, ItemList.Hatch_Dynamo_ZPM, ItemList.Hatch_Input_ZPM,
-            ItemList.Hatch_Output_ZPM, ItemList.Hatch_Output_Bus_ZPM);
-        hatches(ItemList.Hull_UV, ore(OrePrefixes.wireGt04, Materials.NaquadahAlloy, 1),
-            ItemList.Hatch_Energy_UV, ItemList.Hatch_Dynamo_UV, ItemList.Hatch_Input_UV,
-            ItemList.Hatch_Output_UV, ItemList.Hatch_Output_Bus_UV);
+        fluidAndItemHatches(ItemList.Hull_LuV, ItemList.Hatch_Input_LuV, ItemList.Hatch_Output_LuV,
+            ItemList.Hatch_Output_Bus_LuV);
+        fluidAndItemHatches(ItemList.Hull_ZPM, ItemList.Hatch_Input_ZPM, ItemList.Hatch_Output_ZPM,
+            ItemList.Hatch_Output_Bus_ZPM);
+        fluidAndItemHatches(ItemList.Hull_UV, ItemList.Hatch_Input_UV, ItemList.Hatch_Output_UV,
+            ItemList.Hatch_Output_Bus_UV);
         craft(ItemList.Transformer_UV_ZPM, "KBB", "CM ", "KBB", 'M', ItemList.Hull_ZPM,
             'C', OrePrefixes.wireGt04.get(Materials.NaquadahAlloy), 'B', OrePrefixes.cableGt01.get(Materials.Naquadah),
             'K', ItemList.Circuit_Chip_HPIC);
@@ -181,10 +178,7 @@ public final class IISHighTierMachineRecipes {
             'W', OrePrefixes.wireGt04.get(Materials.VanadiumGallium), 'U', OrePrefixes.stick.get(Materials.Europium));
     }
 
-    private static void hatches(ItemList hull, ItemStack cable, ItemList energy, ItemList dynamo,
-        ItemList fluidInput, ItemList fluidOutput, ItemList itemOutput) {
-        craft(energy, "CM ", 'M', hull, 'C', cable);
-        craft(dynamo, " MC", 'M', hull, 'C', cable);
+    private static void fluidAndItemHatches(ItemList hull, ItemList fluidInput, ItemList fluidOutput, ItemList itemOutput) {
         craft(fluidInput, "G", "M", 'M', hull, 'G', Ic2Items.reinforcedGlass);
         craft(fluidOutput, "M", "G", 'M', hull, 'G', Ic2Items.reinforcedGlass);
         craft(itemOutput, "M", "C", 'M', hull, 'C', OreDictNames.craftingChest);

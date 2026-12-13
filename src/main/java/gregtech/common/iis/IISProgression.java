@@ -160,6 +160,7 @@ public final class IISProgression {
         if (!hasItem(stack)) return false;
         if (DISABLED.contains(GTUtility.ItemId.createWithoutNBT(stack))) return true;
         if (IISContentPolicy.isDisabled(stack)) return true;
+        if (IISContentPolicy.isHighPressurePipe(stack)) return false;
         var data = GTOreDictUnificator.getItemData(stack);
         if (data == null || data.mMaterial == null) return false;
         Materials material = data.mMaterial.mMaterial;
