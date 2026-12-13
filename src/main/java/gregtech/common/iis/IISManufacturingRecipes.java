@@ -88,6 +88,7 @@ public final class IISManufacturingRecipes {
             .eut(16)
             .addTo(assemblerRecipes);
         registerComponents();
+        IISProductionRecipes.register();
         IISHistoricalRecipes.register();
     }
 

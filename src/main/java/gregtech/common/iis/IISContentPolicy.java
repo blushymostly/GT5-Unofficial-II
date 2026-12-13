@@ -337,6 +337,17 @@ public final class IISContentPolicy {
                 seed(key(stack), "approved modular armor assembled in the modification table");
         }
         for (var item : gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.values()) {
+            if (item.hasBeenSet() && switch (item) {
+                case Controller_SteamMaceratorMulti, Controller_SteamWasherMulti, Controller_SteamCentrifugeMulti,
+                    Controller_SteamForgeHammerMulti, Controller_SteamMixerMulti, Controller_SteamCompressorMulti,
+                    Controller_SteamAlloySmelterMulti, Controller_SteamFurnaceMulti, Hatch_Input_Steam,
+                    Hatch_Input_Bus_Steam, Hatch_Output_Bus_Steam -> true;
+                default -> false;
+            } && !IISProgression.isDisabled(item.get(1))) {
+                String steam = key(item.get(1));
+                seed(steam, "steam processing multiblock or dedicated hatch");
+                replacements.add(steam);
+            }
             if (item.hasBeenSet() && item.name()
                 .startsWith("Transformer_HA_") && !IISProgression.isDisabled(item.get(1))) {
                 seed(key(item.get(1)), "approved high-amperage transformer");

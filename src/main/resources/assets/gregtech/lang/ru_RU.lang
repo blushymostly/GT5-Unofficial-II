@@ -10855,3 +10855,4 @@ gt.shape_extruder.pellet.tooltip=Форма для производства гр
 
 gt.shape_extruder.shaft.name=Форма для экструдера (Вал)
 gt.shape_extruder.shaft.tooltip=Форма для производства валов
+gt.oreprefix.sheet_of_paper=Лист бумаги

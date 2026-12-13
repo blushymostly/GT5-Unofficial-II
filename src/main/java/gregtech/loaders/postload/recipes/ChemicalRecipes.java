@@ -2,6 +2,7 @@ package gregtech.loaders.postload.recipes;
 
 import static gregtech.api.enums.Mods.Forestry;
 import static gregtech.api.enums.Mods.GalaxySpace;
+import static gregtech.api.enums.Mods.NewHorizonsCoreMod;
 import static gregtech.api.enums.Mods.Railcraft;
 import static gregtech.api.recipe.RecipeMaps.chemicalReactorRecipes;
 import static gregtech.api.recipe.RecipeMaps.multiblockChemicalReactorRecipes;
@@ -434,34 +435,37 @@ public class ChemicalRecipes implements Runnable {
 
         // TiO2 + 2C + 4Cl = TiCl4 + 2CO
 
+        boolean originalIIS = !NewHorizonsCoreMod.isModLoaded();
+        int rutileAmount = originalIIS ? 1 : 3;
+        int chlorinationTicks = originalIIS ? 500 : 20 * SECONDS;
         GTValues.RA.stdBuilder()
             .itemInputs(
-                GTOreDictUnificator.get(OrePrefixes.dust, Materials.Rutile, 3),
+                Materials.Rutile.getDust(rutileAmount),
                 GTOreDictUnificator.get(OrePrefixes.cell, Materials.Carbon, 2))
             .itemOutputs(GTOreDictUnificator.get(OrePrefixes.cell, Materials.CarbonMonoxide, 2))
             .fluidInputs(Materials.Chlorine.getGas(4_000))
             .fluidOutputs(Materials.Titaniumtetrachloride.getFluid(1_000))
-            .duration(20 * SECONDS)
+            .duration(chlorinationTicks)
             .eut(TierEU.RECIPE_HV)
             .addTo(chemicalReactorRecipes);
 
         GTValues.RA.stdBuilder()
             .itemInputs(
-                GTOreDictUnificator.get(OrePrefixes.dust, Materials.Rutile, 3),
+                Materials.Rutile.getDust(rutileAmount),
                 GTOreDictUnificator.get(OrePrefixes.dust, Materials.Carbon, 2))
             .fluidInputs(Materials.Chlorine.getGas(4_000))
             .fluidOutputs(Materials.Titaniumtetrachloride.getFluid(1_000))
-            .duration(20 * SECONDS)
+            .duration(chlorinationTicks)
             .eut(TierEU.RECIPE_HV)
             .addTo(chemicalReactorRecipes);
 
         GTValues.RA.stdBuilder()
             .itemInputs(
-                GTOreDictUnificator.get(OrePrefixes.dust, Materials.Rutile, 3),
+                Materials.Rutile.getDust(rutileAmount),
                 GTOreDictUnificator.get(OrePrefixes.dust, Materials.Carbon, 2))
             .fluidInputs(Materials.Chlorine.getGas(4_000))
             .fluidOutputs(Materials.CarbonMonoxide.getGas(2_000), Materials.Titaniumtetrachloride.getFluid(1_000))
-            .duration(20 * SECONDS)
+            .duration(chlorinationTicks)
             .eut(TierEU.RECIPE_HV)
             .addTo(multiblockChemicalReactorRecipes);
 
@@ -475,16 +479,22 @@ public class ChemicalRecipes implements Runnable {
 
         // 4Na + 2MgCl2 = 2Mg + 4NaCl
 
-        GTValues.RA.stdBuilder()
-            .itemInputs(
-                GTOreDictUnificator.get(OrePrefixes.dust, Materials.Sodium, 4),
-                GTOreDictUnificator.get(OrePrefixes.dust, Materials.Magnesiumchloride, 6))
-            .itemOutputs(
-                GTOreDictUnificator.get(OrePrefixes.dust, Materials.Magnesium, 2),
-                GTOreDictUnificator.get(OrePrefixes.dust, Materials.Salt, 8))
-            .duration(20 * SECONDS)
-            .eut(TierEU.RECIPE_HV)
-            .addTo(UniversalChemical);
+        if (originalIIS) {
+            GTValues.RA.stdBuilder()
+                .itemInputs(Materials.Sodium.getDust(1), Materials.Magnesiumchloride.getDust(2))
+                .itemOutputs(GTOreDictUnificator.get(OrePrefixes.dustSmall, Materials.Magnesium, 6))
+                .fluidOutputs(Materials.Chlorine.getGas(3_000))
+                .duration(300)
+                .eut(240)
+                .addTo(UniversalChemical);
+        } else {
+            GTValues.RA.stdBuilder()
+                .itemInputs(Materials.Sodium.getDust(4), Materials.Magnesiumchloride.getDust(6))
+                .itemOutputs(Materials.Magnesium.getDust(2), Materials.Salt.getDust(8))
+                .duration(20 * SECONDS)
+                .eut(TierEU.RECIPE_HV)
+                .addTo(UniversalChemical);
+        }
 
         // rubber
 
