@@ -227,6 +227,7 @@ public final class IISContentPolicy {
         }
         for (String name : read("original-materials.txt"))
             seed(materialKey(materialField(name)), "original IIS material");
+        seed(materialKey(Materials.Electrotine), "GregTech dust for ProjectRed components");
         for (String name : read("original-fluids.txt"))
             seed(fluidKey(FluidRegistry.getFluid(name)), "original IIS fluid");
         for (var container : FluidContainerRegistry.getRegisteredFluidContainerData()) {

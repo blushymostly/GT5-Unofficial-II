@@ -15,7 +15,7 @@ mbdesc.addInputHatch.InputHatch=Входной шлюз/ы
 mbdesc.addOutputBus.OutputBus=Выходной люк/и
 mbdesc.addOutputHatch.OutputHatch=Выходной шлюз/ы
 mbdesc.signAndFinalize.Hold=Удерживайте
-mbdesc.signAndFinalize.todisplay=чтобы отобразить рекомендации по структуре
+mbdesc.signAndFinalize.todisplay=, чтобы отобразить рекомендации по структуре
 
 # -------- Fuel Cell: Structure Blocks
 tile.kekztech_gdcceramicelectrolyteunit_block.name=Керамический электролитный блок GDC
@@ -34,21 +34,21 @@ item.kekztech_crafting_item.15.name=GDC Керамическая пластин�
 # -------- TFFT: Structure Blocks
 tile.kekztech_tfftstoragefield_block.name=TFFT Корпус/Блок хранения жидкостей
 tile.kekztech_tfftstoragefield_block.0.name=TFFT Корпус
-tile.kekztech_tfftstoragefield_block.1.name=TFFT Блок хранения жидкостей T1
-tile.kekztech_tfftstoragefield_block.2.name=TFFT Блок хранения жидкостей T2
-tile.kekztech_tfftstoragefield_block.3.name=TFFT Блок хранения жидкостей T3
-tile.kekztech_tfftstoragefield_block.4.name=TFFT Блок хранения жидкостей T4
-tile.kekztech_tfftstoragefield_block.5.name=TFFT Блок хранения жидкостей T5
-tile.kekztech_tfftstoragefield_block.6.name=TFFT Блок хранения жидкостей T6
-tile.kekztech_tfftstoragefield_block.7.name=TFFT Блок хранения жидкостей T7
-tile.kekztech_tfftstoragefield_block.8.name=TFFT Блок хранения жидкостей T8
-tile.kekztech_tfftstoragefield_block.9.name=TFFT Блок хранения жидкостей T9
-tile.kekztech_tfftstoragefield_block.10.name=TFFT Блок хранения жидкостей T10
-tile.kekztech_tfftstoragefield_block.desc=Это не резервуар для жидкости.
-tile.kekztech_tfftstoragefield_block.hint.1=Подсказка 1 точка: TFFT Корпус
-tile.kekztech_tfftstoragefield_block.hint.2=Подсказка 2 точки: TFFT Корпус, Люк техобслуживания, TFFT Мульти I/O шлюз, Входной/Выходной шлюз, Энерговвод
-tile.kekztech_tfftstoragefield_block.hint.3=Подсказка 3 точки: EV+ тировое стекло, TFFT Мульти I/O шлюз, Входной/Выходной шлюз
-tile.kekztech_tfftstoragefield_block.hint.4=Подсказка 4 точки: EV+ тировое стекло
+tile.kekztech_tfftstoragefield_block.1.name=TFFT Блок хранения жидкостей (T1)
+tile.kekztech_tfftstoragefield_block.2.name=TFFT Блок хранения жидкостей (T2)
+tile.kekztech_tfftstoragefield_block.3.name=TFFT Блок хранения жидкостей (T3)
+tile.kekztech_tfftstoragefield_block.4.name=TFFT Блок хранения жидкостей (T4)
+tile.kekztech_tfftstoragefield_block.5.name=TFFT Блок хранения жидкостей (T5)
+tile.kekztech_tfftstoragefield_block.6.name=TFFT Блок хранения жидкостей (T6)
+tile.kekztech_tfftstoragefield_block.7.name=TFFT Блок хранения жидкостей (T7)
+tile.kekztech_tfftstoragefield_block.8.name=TFFT Блок хранения жидкостей (T8)
+tile.kekztech_tfftstoragefield_block.9.name=TFFT Блок хранения жидкостей (T9)
+tile.kekztech_tfftstoragefield_block.10.name=TFFT Блок хранения жидкостей (T10)
+tile.kekztech_tfftstoragefield_block.desc=Это не резервуар для жидкости
+tile.kekztech_tfftstoragefield_block.hint.1=Подсказка 1 точка: TFFT Корпус, Энерговвод, Люк техобслуживания
+tile.kekztech_tfftstoragefield_block.hint.2=Подсказка 2 точки: TFFT Корпус, Энерговвод, Люк техобслуживания, TFFT Мульти I/O шлюз, Входной/Выходной шлюз, Энерговвод
+tile.kekztech_tfftstoragefield_block.hint.3=Подсказка 3 точки: стекло EV+ тира, TFFT Мульти I/O шлюз, Входной/Выходной шлюз
+tile.kekztech_tfftstoragefield_block.hint.4=Подсказка 4 точки: стекло EV+ тира
 
 # -------- Lapotronic Super Capacitor: Structure Blocks
 tile.kekztech_lapotronicenergyunit_block.name=Лазуротроновый корпус/конденсатор
@@ -77,7 +77,7 @@ tc.research_name.THAUMIUMREINFORCEDJAR=Укреплённые банки из т
 tc.research_text.THAUMIUMREINFORCEDJAR=Слегка улучшенная банка
 # Lore text for the research pages
 kekztech.research_page.THAUMIUMREINFORCEDJAR.0=Вы слышали, как ваши коллеги-тауматурги говорили о преимуществах оцифрованного хранения эссенции.<BR><BR>Хранение достаточного количества эссенции для ваших продвинутых инфузий действительно было проблемой и для вас. Однако эти банки просто слишком приятны на вид, чтобы даже рассматривать идею замены их на какую-то компактную технологическую конструкцию.<BR><BR>Благодаря этому новому открытию вам удалось увеличить вместимость ваших банок в четыре раза, улучшив их с помощью толстой подкладки из таумия. Это должно дать вам немного больше времени, чтобы придумать лучшее решение.
-kekztech.research_page.THAUMIUMREINFORCEDJAR.1=Сжатие такого количества эссенции в таком маленьком пространстве вызывает некоторую нестабильность. Подбирать усиленные банки, вероятно, плохая идея...<BR><BR>Вы представляете, что вы могли бы получить еще больше из своих банок, если бы у вас был какой-то материал, который тверже алмаза или любого другого магического металла, который вы видели до сих пор.
+kekztech.research_page.THAUMIUMREINFORCEDJAR.1=Сжатие такого количества эссенции в таком маленьком пространстве вызывает некоторую нестабильность. Подбирать усиленные банки, вероятно, плохая идея...<BR><BR>Вы представляете, что вы могли бы получить ещё больше из своих банок, если бы у вас был какой-то материал, который тверже алмаза или любого другого магического металла, который вы видели до сих пор.
 
 # -------- Ichor Jar: Block
 tile.kekztech_ichorjar_block.name=Ихоровая банка
@@ -87,19 +87,19 @@ tile.kekztech_ichorjar_block.3.name=Ихоровая пустотная банк
 # -------- Ichor Jar: Research
 tc.research_name.ICHORJAR=Ихоровая банка
 tc.research_text.ICHORJAR=Гораздо улучшенная банка
-kekztech.research_page.ICHORJAR.0=Вот оно!<BR><BR>Добавив в банку всего один кусочек Ихора, вы создали нечто, способное соперничать с оцифрованным хранилищем Эссенции, не жертвуя при этом красотой защищенных банок.<BR><BR>Ихоровые банки могут вместить поразительные 4096 Эссенции и прекрасно впишутся в ваш недавно приобретенный набор достижений на основе Ихора.<BR><BR>Вы определенно не захотите тревожить эти банки. К счастью, Ихор достаточно устойчив, чтобы случайное уничтожение одной из них было маловероятным.
+kekztech.research_page.ICHORJAR.0=Вот оно!<BR><BR>Добавив в банку всего один кусочек Ихора, вы создали нечто, способное соперничать с оцифрованным хранилищем Эссенции, не жертвуя при этом красотой защищенных банок.<BR><BR>Ихоровые банки могут вместить поразительные 4096 Эссенции и прекрасно впишутся в ваш недавно приобретённый набор достижений на основе Ихора.<BR><BR>Вы определенно не захотите тревожить эти банки. К счастью, Ихор достаточно устойчив, чтобы случайное уничтожение одной из них было маловероятным.
 
 # -------- Cosmetic Blocks
 tile.kekztech_largehextile_block.name=Большая шестигранная плитка
 
 # -------- Achievements
-achievement.tile.kekztech_lapotronicenergyunit_block.2.desc=Просто посмотри рецепт в NEI
+achievement.tile.kekztech_lapotronicenergyunit_block.2.desc=Подбери этот предмет, чтобы увидеть рецепт в NEI
 achievement.tile.kekztech_lapotronicenergyunit_block.2=Лазуротроновый конденсатор (LuV)
-achievement.tile.kekztech_lapotronicenergyunit_block.3.desc=Просто посмотри рецепт в NEI
+achievement.tile.kekztech_lapotronicenergyunit_block.3.desc=Подбери этот предмет, чтобы увидеть рецепт в NEI
 achievement.tile.kekztech_lapotronicenergyunit_block.3=Лазуротроновый конденсатор (ZPM)
-achievement.tile.kekztech_lapotronicenergyunit_block.4.desc=Просто посмотри рецепт в NEI
+achievement.tile.kekztech_lapotronicenergyunit_block.4.desc=Подбери этот предмет, чтобы увидеть рецепт в NEI
 achievement.tile.kekztech_lapotronicenergyunit_block.4=Лазуротроновый конденсатор (UV)
-achievement.tile.kekztech_lapotronicenergyunit_block.5.desc=Просто посмотри рецепт в NEI
+achievement.tile.kekztech_lapotronicenergyunit_block.5.desc=Подбери этот предмет, чтобы увидеть рецепт в NEI
 achievement.tile.kekztech_lapotronicenergyunit_block.5=Совершенный конденсатор (UHV)
 achievement.tile.kekztech_lapotronicenergyunit_block.8.desc=За гранью богов
 achievement.tile.kekztech_lapotronicenergyunit_block.8=Абсолютный суперконденсатор (UEV)
@@ -118,10 +118,10 @@ gui.kekztech_lapotronicenergyunit.warning.text=Обязательно внима
 # -------- Tooltips
 tooltip.kekztech.crafting_component=Крафтовый компонент вещей KekzTech
 tooltip.kekztech.lapotronic_energy_unit.capacity=Ёмкость: §c%s§7 EU
-tooltip.kekztech.lapotronic_energy_unit.wire_less_transfer=Поддерживает до §c%s§7 EU/t беспроводной передачи за каждый блок %s§7 конденсатора.
+tooltip.kekztech.lapotronic_energy_unit.wire_less_transfer=Поддерживает до §c%s§7 EU/t беспроводной передачи на %s§7 конденсатор.
 tooltip.kekztech.lapotronic_energy_unit.capacity.none=Ёмкость: Нет
 tooltip.kekztech.tfft.capacity=Ёмкость: §9%s§7 Л
-tooltip.kekztech.tfft.capacity.per_fluid=По объему жидкости: §9%s§7 Л
+tooltip.kekztech.tfft.capacity.per_fluid=Обьём на жидкость: §9%s§7 Л
 tooltip.kekztech.tfft.power_draw=Потребление энергии: §9%d§7 EU/t
 tooltip.kekztech.wrong=НАПОМИНАЕМ: Рецепты KekzTech проверены только для работы в GTNH!\nЗамещающий предмет на случай, если что-то пошло не так.\nЕсли этот предмет появится в GTNH, вы можете сообщить об этом по адресу:\nhttps://github.com/kekzdealer/KekzTech
 
@@ -136,12 +136,12 @@ kekztech.infodata.lapotronic_super_capacitor.total_capacity=Общая ёмко�
 kekztech.infodata.lapotronic_super_capacitor.passive_loss=Пассивная потеря: %s EU/t
 kekztech.infodata.lapotronic_super_capacitor.eu_in=Ввод EU: %s EU/t
 kekztech.infodata.lapotronic_super_capacitor.eu_out=Вывод EU: %s EU/t
-kekztech.infodata.lapotronic_super_capacitor.avg_eu_in.sec=Средний ввод EU: %s (последние %d секунд)
-kekztech.infodata.lapotronic_super_capacitor.avg_eu_out.sec=Средний вывод EU: %s (последние %d секунд)
-kekztech.infodata.lapotronic_super_capacitor.avg_eu_in.min5=Средний ввод EU: %s (последние 5 минут)
-kekztech.infodata.lapotronic_super_capacitor.avg_eu_out.min5=Средний вывод EU: %s (последние 5 минут)
-kekztech.infodata.lapotronic_super_capacitor.avg_eu_in.hour1=Средний ввод EU: %s (последний 1 час)
-kekztech.infodata.lapotronic_super_capacitor.avg_eu_out.hour1=Средний вывод EU: %s (последний 1 час)
+kekztech.infodata.lapotronic_super_capacitor.avg_eu_in.sec=Ср. ввод EU: %s (последние %d секунд)
+kekztech.infodata.lapotronic_super_capacitor.avg_eu_out.sec=Ср. вывод EU: %s (последние %d секунд)
+kekztech.infodata.lapotronic_super_capacitor.avg_eu_in.min5=Ср. ввод EU: %s (последние 5 минут)
+kekztech.infodata.lapotronic_super_capacitor.avg_eu_out.min5=Ср. вывод EU: %s (последние 5 минут)
+kekztech.infodata.lapotronic_super_capacitor.avg_eu_in.hour1=Ср. ввод EU: %s (последний 1 час)
+kekztech.infodata.lapotronic_super_capacitor.avg_eu_out.hour1=Ср. вывод EU: %s (последний 1 час)
 kekztech.infodata.lapotronic_super_capacitor.time_to.full=Время до заполнения: %s
 kekztech.infodata.lapotronic_super_capacitor.time_to.sth=Время до чего-то: Бесконечные годы
 kekztech.infodata.lapotronic_super_capacitor.time_to.empty=Время до опустошения: %s
@@ -154,27 +154,27 @@ kekztech.infodata.tank.tfft.stored_fluids=§eХранимые жидкости:�
 kekztech.infodata.tank.tfft.stored_fluids.null=NULL
 kekztech.infodata.tank.tfft.used=Использованная ёмкость: %sЛ
 kekztech.infodata.tank.tfft.total=Общая ёмкость: %sЛ
-kekztech.infodata.tank.tfft.per_fluid_capacity=По объему жидкости: %sЛ
+kekztech.infodata.tank.tfft.per_fluid_capacity=Обьём на жидкость: §9%s§7 Л
 kekztech.infodata.tank.tfft.running_cost=Расход при работе: %dEU/t
 kekztech.infodata.tank.tfft.auto_voiding=Авто-уничтожение: %b
 
 kekztech.structure.glass_incompatible=§cНесовместимая конфигурация стекла
 
 kekztech.multiblock.LapotronicSuperCapacitor.machine_type=Хранилище энергии, LSC
-kekztech.multiblock.LapotronicSuperCapacitor.casing=Лазуротроновый корпус суперконденсатора
+kekztech.multiblock.LapotronicSuperCapacitor.casing=Лазуротроновый суперконденсатор
 kekztech.multiblock.LapotronicSuperCapacitor.capacitor=Лазуротроновый конденсатор
-kekztech.multiblock.LapotronicSuperCapacitor.structure_footer=Не менее 50% конденсаторов должны быть непустыми
+kekztech.multiblock.LapotronicSuperCapacitor.structure_footer=Лишь 50% или более конденсаторов должны быть не пустыми
 
 kekztech.multiblock.SOFuelCell.machine_type=Газовая турбина, SOFC
 kekztech.multiblock.SOFuelCellMK1.electrolyte_unit=Керамический электролитный блок YSZ
 kekztech.multiblock.SOFuelCellMK2.electrolyte_unit=Керамический электролитный блок GDC
 
 kekztech.multiblock.TankTFFT.machine_type=Жидкостный резервуар
-kekztech.multiblock.TankTFFT.multi_io_hatch=T.F.F.T Мульти I/O шлюз
-kekztech.multiblock.TankTFFT.any_casing_glass_adjacent=Любой блок корпуса/стекла, соприкасающийся с блоком хранения жидкости
+kekztech.multiblock.TankTFFT.multi_io_hatch=TFFT Мульти I/O шлюз
+kekztech.multiblock.TankTFFT.any_casing_glass_adjacent=Любой корпус/стекло, смежное с блоком хранения жидкостей
 kekztech.multiblock.TankTFFT.field_storage_block=Блок хранения жидкостей
-kekztech.multiblock.TankTFFT.footer1=Воздушные зазоры не допускаются
-kekztech.multiblock.TankTFFT.footer2=Разместите жидкостную шину хранения на Мульти I/O шлюзе, чтобы работать со всеми жидкостями одновременно 
+kekztech.multiblock.TankTFFT.footer1=Воздушные зазоры не допускаются, но блоки хранения жидкостей могут быть разных уровней
+kekztech.multiblock.TankTFFT.footer2=Установите жидкостную шину хранения на мульти I/O шлюз для прямого взаимодействия со всеми жидкостями
 
 # Multiblocks
 gt.blockmachines.multimachine.fuelcellmk1.name=Твердооксидная топливная ячейка Mk-I
