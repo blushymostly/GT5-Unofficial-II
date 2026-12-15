@@ -662,7 +662,11 @@ public class GTMod {
         gregtech.common.iis.IISProgression.removeDisabledRecipes();
         // GTNH CoreMod normally builds the grouped NEI view. IIS must do this after pruning disabled recipes.
         if (!NewHorizonsCoreMod.isModLoaded()) {
-            new FakeCuttingRecipes().run();
+            FakeCuttingRecipes cutterView = new FakeCuttingRecipes();
+            cutterView.run();
+            if (Mods.MineTweaker.isModLoaded()) {
+                cutterView.registerReloadHandler();
+            }
         }
         GregTechAPI.sGTCompleteLoad = null;
         GregTechAPI.sFullLoadFinished = true;
