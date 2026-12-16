@@ -1,7 +1,6 @@
 package gregtech.common.iis;
 
 import static gregtech.api.enums.Mods.Railcraft;
-import static gregtech.api.enums.Mods.TinkerConstruct;
 import static gregtech.api.recipe.RecipeMaps.extractorRecipes;
 import static gregtech.api.util.GTModHandler.getModItem;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
@@ -19,13 +18,12 @@ import gregtech.api.enums.OrePrefixes;
 import gregtech.api.util.GTModHandler;
 
 /**
- * GTNH-style GregTech Coke Oven crafts for IIS (no NewHorizonsCoreMod).
+ * IIS GregTech Coke Oven brick crafts (dreamcraft item ids for Faithful; no CoreMod/TiC).
  * <p>
- * Progression uses GT controller / casings / hatch. Brick path mirrors CoreMod:
- * wooden brick form → unfired coke oven bricks → furnace → fired bricks. The
- * knife + {@code plankWood} form craft is the primary path and does <b>not</b>
- * require Tinkers Construct. Railcraft {@code machine.alpha:7} table crafts are
- * cleared elsewhere; leftovers convert to GT bricks.
+ * Historical Ideal Industrial brick path (hammer + sand + iron rods + clay/coal/charcoal dust)
+ * is restored onto {@code dreamcraft:CokeOvenBrick}. A wooden-form mold path uses the same
+ * IIS dust materials (clay dust + sand → unfired → furnace), not bare GTNH clay-ball crafts.
+ * Wet sandy brick → furnace remains in {@code scripts/RailCraft.zs}.
  */
 final class IISCokeOvenRecipes {
 
@@ -39,27 +37,66 @@ final class IISCokeOvenRecipes {
             || IISCokeOvenItems.cokeOvenBrick == null) {
             return;
         }
-        bricks();
+        woodenBrickForm();
+        moldUnfiredBricks();
+        historicalHammerBricks();
+        casingAndExtract();
         multiblockParts();
         railcraftConversion();
     }
 
-    /**
-     * GTNH CoreMod pattern: knife + plankWood → Wooden Brick Form (no TiC);
-     * clay+sand+form → unfired ×3; smelt → fired; 2×2 fired → casing.
-     */
-    private static void bricks() {
-        woodenBrickFormCrafts();
+    /** Knife + plankWood / vanilla planks — no Tinkers Construct. */
+    private static void woodenBrickForm() {
+        GTModHandler.addCraftingRecipe(
+            IISCokeOvenItems.woodenForm(1),
+            CRAFT,
+            new Object[] { "k", "P", 'P', "plankWood" });
+        GTModHandler.addCraftingRecipe(
+            IISCokeOvenItems.woodenForm(1),
+            CRAFT,
+            new Object[] { "k", "P", 'P', new ItemStack(Blocks.planks, 1, WILDCARD) });
+    }
 
-        // Form is a durable container (WILDCARD matches any damage; returned +1).
+    /**
+     * IIS mold: clay dust + sand + wooden form → unfired ×3 (form returned damaged), then
+     * furnace → fired. Uses dustClay like the historical hammer binder, not GTNH clay balls.
+     */
+    private static void moldUnfiredBricks() {
         GTModHandler.addCraftingRecipe(
             IISCokeOvenItems.unfired(3),
             CRAFT,
-            new Object[] { "CCC", "SFS", "SSS", 'C', new ItemStack(Items.clay_ball), 'S',
+            new Object[] { "CCC", "SFS", "SSS", 'C', OrePrefixes.dust.get(Materials.Clay), 'S',
                 new ItemStack(Blocks.sand, 1, WILDCARD), 'F', IISCokeOvenItems.woodenFormAny() });
 
         GTModHandler.addSmeltingRecipe(IISCokeOvenItems.unfired(1), IISCokeOvenItems.brick(1));
+    }
 
+    /**
+     * Historical IIS table crafts (formerly Railcraft alpha:7 hammer paths), retargeted to
+     * {@code dreamcraft:CokeOvenBrick}: clay→1, coal→2, charcoal→4.
+     */
+    private static void historicalHammerBricks() {
+        ItemStack sand = new ItemStack(Blocks.sand, 1, 0);
+        Object ironRod = OrePrefixes.stick.get(Materials.Iron);
+
+        GTModHandler.addCraftingRecipe(
+            IISCokeOvenItems.brick(1),
+            CRAFT,
+            new Object[] { "SSS", "IhI", "SDS", 'S', sand, 'I', ironRod, 'D',
+                OrePrefixes.dust.get(Materials.Clay) });
+        GTModHandler.addCraftingRecipe(
+            IISCokeOvenItems.brick(2),
+            CRAFT,
+            new Object[] { "SSS", "IhI", "SDS", 'S', sand, 'I', ironRod, 'D',
+                OrePrefixes.dust.get(Materials.Coal) });
+        GTModHandler.addCraftingRecipe(
+            IISCokeOvenItems.brick(4),
+            CRAFT,
+            new Object[] { "SSS", "IhI", "SDS", 'S', sand, 'I', ironRod, 'D',
+                OrePrefixes.dust.get(Materials.Charcoal) });
+    }
+
+    private static void casingAndExtract() {
         GTModHandler.addCraftingRecipe(
             ItemList.CokeOvenCasing.get(1),
             CRAFT,
@@ -71,34 +108,6 @@ final class IISCokeOvenRecipes {
             .duration(15 * SECONDS)
             .eut(2)
             .addTo(extractorRecipes);
-    }
-
-    /**
-     * Primary (always): GT knife + any {@code plankWood}. Optional TiC blank-pattern
-     * path is additive only when TConstruct is loaded.
-     */
-    private static void woodenBrickFormCrafts() {
-        // Ore-dict planks — works with vanilla / Forestry / etc. Without TiC.
-        GTModHandler.addCraftingRecipe(
-            IISCokeOvenItems.woodenForm(1),
-            CRAFT,
-            new Object[] { "k", "P", 'P', "plankWood" });
-
-        // Explicit vanilla planks (any meta) so the form craft cannot vanish if ore-dict
-        // resolution is delayed or filtered.
-        GTModHandler.addCraftingRecipe(
-            IISCokeOvenItems.woodenForm(1),
-            CRAFT,
-            new Object[] { "k", "P", 'P', new ItemStack(Blocks.planks, 1, WILDCARD) });
-
-        if (!TinkerConstruct.isModLoaded()) return;
-        ItemStack blankPattern = getModItem(TinkerConstruct.ID, "blankPattern", 1L, 0);
-        if (blankPattern == null) return;
-        // GTNH CoreMod alternate when TiC is present (IIS ships TiC disabled).
-        GTModHandler.addCraftingRecipe(
-            IISCokeOvenItems.woodenForm(1),
-            CRAFT,
-            new Object[] { "k", "P", 'P', blankPattern });
     }
 
     private static void multiblockParts() {
