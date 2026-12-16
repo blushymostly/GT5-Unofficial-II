@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -18,13 +19,17 @@ import net.minecraft.item.crafting.IRecipe;
 import org.junit.jupiter.api.Test;
 
 import gregtech.api.enums.ItemList;
+import gregtech.api.enums.Mods;
+import gregtech.api.enums.TierEU;
 import gregtech.api.recipe.RecipeMap;
 import gregtech.api.recipe.RecipeMaps;
 import gregtech.api.util.GTRecipe;
+import gregtech.api.util.GTUtility;
 import gregtech.api.util.GTUtility.ItemId;
 import gregtech.common.iis.IISProgression;
 import gregtech.common.iis.IISRecipeMaps;
 import tectech.recipe.TecTechRecipeMaps;
+import tectech.thing.CustomItemList;
 
 class IISManufacturingRecipesTest {
 
@@ -64,8 +69,7 @@ class IISManufacturingRecipesTest {
                 "Casing_Coil_(Cupronickel|Kanthal|Nichrome|TungstenSteel|HSSG|Naquadah|NaquadahAlloy|Superconductor)");
             boolean requiresRecipe = machineOrMold || name.matches(component + "(LuV|ZPM|UV)")
                 || name.matches(
-                    "Hatch_(Input|Output)_(MV|HV|EV|IV)|Hatch_Output_Bus_(ULV|LV|MV|HV|EV|IV)"
-                        + "|Machine_(LV|MV|HV|EV|IV)_(FluidCanner|PlasmaArcFurnace)|Cover_SolarPanel(?:_(8V|LV|MV|HV|EV|IV|LuV|ZPM|UV))?"
+                    "Machine_(LV|MV|HV|EV|IV)_(FluidCanner|PlasmaArcFurnace)|Cover_SolarPanel(?:_(8V|LV|MV|HV|EV|IV|LuV|ZPM|UV))?"
                         + "|HPSteamTurbine|PlasmaTurbine|Generator_Plasma_ZPMV|Casing_Motor"
                         + "|Generator_Naquadah_Mark_(I|II|III)|FR_Casing_Hardened|Neutron_Reflector"
                         + "|IC2_Shaft(Iron|Steel)|Circuit_Parts_(Crystal_Chip_Elite|GlassFiber)|Cover_RedstoneTransmitterInternal|ControllerCircuit|ReceiverCircuit|SignalCircuit"
@@ -87,12 +91,68 @@ class IISManufacturingRecipesTest {
     }
 
     @Test
+    void itemAndFluidHatchesRequireAssemblerAndDirectionCircuit() {
+        for (String tier : new String[] { "ULV", "LV", "MV", "HV", "EV", "IV", "LuV", "ZPM", "UV", "MAX" }) {
+            boolean low = tier.equals("ULV") || tier.equals("LV");
+            for (String family : new String[] { "Input", "Output", "Input_Bus", "Output_Bus" }) {
+                ItemList hatch = ItemList.valueOf("Hatch_" + family + "_" + tier);
+                assertFalse(
+                    CraftingManager.getInstance()
+                        .getRecipeList()
+                        .stream()
+                        .anyMatch(recipe -> hatch.isStackEqual(recipe.getRecipeOutput())),
+                    hatch.name() + " table");
+
+                // The development server can run without the pack's tank and chest mods.
+                if (family.endsWith("_Bus")) {
+                    if (!low && !Mods.IronChests.isModLoaded()) continue;
+                } else {
+                    if (!tier.equals("ULV") && !Mods.BuildCraftFactory.isModLoaded()) continue;
+                    if (!low && !Mods.IronTanks.isModLoaded()) continue;
+                }
+                ItemStack circuit = GTUtility.getIntegratedCircuit(family.startsWith("Input") ? 1 : 2);
+                var routes = RecipeMaps.assemblerRecipes.getAllRecipes()
+                    .stream()
+                    .filter(r -> r.mOutputs.length > 0 && hatch.isStackEqual(r.mOutputs[0]))
+                    .toList();
+                assertFalse(routes.isEmpty(), hatch.name());
+                for (var r : routes) {
+                    assertTrue(r.mInputs.length == 3 && r.mFluidInputs.length == 1, hatch.name() + " ingredients");
+                    assertTrue(
+                        Arrays.stream(r.mInputs)
+                            .anyMatch(circuit::isItemEqual),
+                        hatch.name() + " circuit");
+                    assertTrue(r.mDuration == 480 && r.mEUt <= TierEU.RECIPE_UV, hatch.name() + " cost");
+                }
+            }
+        }
+    }
+
+    @Test
+    void highAmperageHatchesUseAssembler() {
+        for (CustomItemList hatch : CustomItemList.values()) {
+            if (!hatch.name()
+                .matches("eM_(energy|dynamo)Multi[0-9]+_(HV|EV|IV|LuV|ZPM|UV)")) continue;
+            assertTrue(hatch.hasBeenSet(), hatch.name());
+            assertTrue(
+                RecipeMaps.assemblerRecipes.getAllRecipes()
+                    .stream()
+                    .anyMatch(
+                        r -> r.mOutputs.length > 0 && hatch.isStackEqual(r.mOutputs[0], false, true)
+                            && r.mInputs.length >= 3
+                            && r.mFluidInputs.length == 1),
+                hatch.name());
+        }
+    }
+
+    @Test
     void powerHatchesFollowIisMachinePathsNotLeftoverTableCrafts() {
         List<IRecipe> crafting = CraftingManager.getInstance()
             .getRecipeList();
-        // ULV–MV: historical IIS hull+cable table crafts.
+        // ULV–MV and MAX: historical IIS hull+cable table crafts.
         for (ItemList item : new ItemList[] { ItemList.Hatch_Energy_ULV, ItemList.Hatch_Energy_LV,
-            ItemList.Hatch_Energy_MV, ItemList.Hatch_Dynamo_ULV, ItemList.Hatch_Dynamo_LV, ItemList.Hatch_Dynamo_MV }) {
+            ItemList.Hatch_Energy_MV, ItemList.Hatch_Dynamo_ULV, ItemList.Hatch_Dynamo_LV, ItemList.Hatch_Dynamo_MV,
+            ItemList.Hatch_Energy_UHV, ItemList.Hatch_Dynamo_UHV }) {
             assertTrue(
                 crafting.stream()
                     .anyMatch(recipe -> item.isStackEqual(recipe.getRecipeOutput())),
@@ -114,7 +174,8 @@ class IISManufacturingRecipesTest {
         }
         // LuV–UV: Assembly Line only (scanner/AL data must match real craft).
         for (ItemList item : new ItemList[] { ItemList.Hatch_Energy_LuV, ItemList.Hatch_Energy_ZPM,
-            ItemList.Hatch_Energy_UV, ItemList.Hatch_Dynamo_LuV, ItemList.Hatch_Dynamo_ZPM, ItemList.Hatch_Dynamo_UV }) {
+            ItemList.Hatch_Energy_UV, ItemList.Hatch_Dynamo_LuV, ItemList.Hatch_Dynamo_ZPM,
+            ItemList.Hatch_Dynamo_UV }) {
             assertFalse(
                 crafting.stream()
                     .anyMatch(recipe -> item.isStackEqual(recipe.getRecipeOutput())),

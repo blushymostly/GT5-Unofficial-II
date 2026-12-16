@@ -227,6 +227,17 @@ public class Assembler implements Runnable {
             .eut(TierEU.RECIPE_ZPM)
             .addTo(assemblerRecipes);
 
+        registerMultiAmpHatches();
+        registerConvertersAndComponents();
+    }
+
+    private static ItemList terminalTransformer() {
+        // IIS goes directly from UV to MAX and has no UHV wet transformer.
+        return gregtech.api.enums.Mods.NewHorizonsCoreMod.isModLoaded() ? ItemList.WetTransformer_UHV_UV
+            : ItemList.Transformer_MAX_UV;
+    }
+
+    static void registerMultiAmpHatches() {
         // Dynamo Hatches
         {
             // Dynamo Hatches 4A
@@ -544,7 +555,7 @@ public class Assembler implements Runnable {
                 // Dynamo UV 64A
                 GTValues.RA.stdBuilder()
                     .itemInputs(
-                        ItemList.WetTransformer_UHV_UV.get(1),
+                        terminalTransformer().get(1),
                         CustomItemList.eM_dynamoMulti16_UV.get(1),
                         GTOreDictUnificator.get(OrePrefixes.wireGt12, Materials.NaquadahAlloy, 2),
                         GTOreDictUnificator.get(OrePrefixes.plate, Materials.Osmium, 6))
@@ -618,7 +629,7 @@ public class Assembler implements Runnable {
                 // Dynamo UV 256A
                 GTValues.RA.stdBuilder()
                     .itemInputs(
-                        ItemList.WetTransformer_UHV_UV.get(4),
+                        terminalTransformer().get(4),
                         CustomItemList.eM_dynamoMulti64_UV.get(1),
                         GTOreDictUnificator.get(OrePrefixes.wireGt16, Materials.NaquadahAlloy, 2),
                         GTOreDictUnificator.get(OrePrefixes.plate, Materials.Osmium, 8))
@@ -998,7 +1009,7 @@ public class Assembler implements Runnable {
                 // Energy Hatch UV 64A
                 GTValues.RA.stdBuilder()
                     .itemInputs(
-                        ItemList.WetTransformer_UHV_UV.get(1),
+                        terminalTransformer().get(1),
                         CustomItemList.eM_energyMulti16_UV.get(1),
                         GTOreDictUnificator.get(OrePrefixes.wireGt12, Materials.NaquadahAlloy, 2),
                         GTOreDictUnificator.get(OrePrefixes.plate, Materials.Osmium, 6))
@@ -1072,6 +1083,9 @@ public class Assembler implements Runnable {
             }
         }
 
+    }
+
+    private void registerConvertersAndComponents() {
         // Buck Converter IV-UXV
         // Buck Converter IV
         GTValues.RA.stdBuilder()

@@ -65,6 +65,7 @@ public class BaseRecipeLoader {
             new ResearchStationAssemblyLine().run();
             new Godforge().run();
         } else {
+            Assembler.registerMultiAmpHatches();
             Godforge.runDevEnvironmentRecipes();
         }
         Godforge.addFakeUpgradeCostRecipes();

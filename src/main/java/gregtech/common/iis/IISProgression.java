@@ -33,7 +33,6 @@ import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTOreDictUnificator;
 import gregtech.api.util.GTRecipe;
 import gregtech.api.util.GTUtility;
-import ic2.core.Ic2Items;
 import tectech.recipe.TecTechRecipeMaps;
 
 /** Pack progression boundary. Upstream voltage indices remain intact; MAX infrastructure uses the real MAX index. */
@@ -65,8 +64,7 @@ public final class IISProgression {
     private static final Set<GTUtility.ItemId> NAMELESS = new HashSet<>();
     private static final Pattern EXTRA_TIER = Pattern.compile("(?:^|_)(?:UHV|UEV|UIV|UMV|UXV|MAXV?)(?:_|$)");
     private static final Pattern EXTRA_CONDUCTOR = Pattern.compile("Superconductor(?:UEV|UIV|UMV)(?:Base)?");
-    private static final Pattern UNTRANSLATED_MACHINE_KEY = Pattern
-        .compile("^gt\\.blockmachines\\.[\\w.-]+\\.name$");
+    private static final Pattern UNTRANSLATED_MACHINE_KEY = Pattern.compile("^gt\\.blockmachines\\.[\\w.-]+\\.name$");
     /** Registered machine metas hidden for broken NEI names (excludes unused/null slots). */
     private static int lastNamelessRegisteredHidden;
     /** Unused/null gt.blockmachines metas covered by the nameless NEI rule. */
@@ -371,22 +369,6 @@ public final class IISProgression {
             ItemList.Hatch_Energy_UHV.get(1L),
             bits,
             new Object[] { "CM ", 'M', ItemList.Hull_UHV, 'C', OrePrefixes.wireGt01.get(Materials.SuperconductorUHV) });
-        GTModHandler.addCraftingRecipe(
-            ItemList.Hatch_Input_MAX.get(1L),
-            bits,
-            new Object[] { "G", "M", 'M', ItemList.Hull_UHV, 'G', Ic2Items.reinforcedGlass });
-        GTModHandler.addCraftingRecipe(
-            ItemList.Hatch_Output_MAX.get(1L),
-            bits,
-            new Object[] { "M", "G", 'M', ItemList.Hull_UHV, 'G', Ic2Items.reinforcedGlass });
-        GTModHandler.addCraftingRecipe(
-            ItemList.Hatch_Input_Bus_MAX.get(1L),
-            bits,
-            new Object[] { "C", "M", 'M', ItemList.Hull_UHV, 'C', OreDictNames.craftingChest });
-        GTModHandler.addCraftingRecipe(
-            ItemList.Hatch_Output_Bus_MAX.get(1L),
-            bits,
-            new Object[] { "M", "C", 'M', ItemList.Hull_UHV, 'C', OreDictNames.craftingChest });
         GTModHandler.addCraftingRecipe(
             ItemList.Hatch_Muffler_MAX.get(1L),
             bits,

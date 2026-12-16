@@ -66,7 +66,7 @@ public final class IISCokeOvenItems {
     private static void registerOreDict() {
         if (cokeOvenBrick != null) OreDictionary.registerOre("brickCokeOven", brick(1));
         if (unfiredCokeOvenBrick != null) OreDictionary.registerOre("brickCokeOvenUnfired", unfired(1));
-        if (woodenBrickForm != null) OreDictionary.registerOre("formBrick", woodenForm(1));
+        if (woodenBrickForm != null) OreDictionary.registerOre("formBrick", woodenFormAny());
     }
 
     public static ItemStack brick(long amount) {

@@ -573,7 +573,8 @@ public class AssemblyLineRecipes implements Runnable {
                 .itemInputs(
                     ItemList.Hull_LuV.get(1),
                     GTOreDictUnificator.get(OrePrefixes.wireGt01, Materials.SuperconductorLuV, 2),
-                    ItemList.Circuit_Chip_UHPIC.get(2),
+                    NewHorizonsCoreMod.isModLoaded() ? ItemList.Circuit_Chip_UHPIC.get(2)
+                        : ItemList.Circuit_Chip_HPIC.get(4),
                     new Object[] { OrePrefixes.circuit.get(Materials.LuV), 2 },
                     ItemList.LuV_Coil.get(2),
                     new ItemStack[] { ItemList.Reactor_Coolant_He_3.get(1), ItemList.Reactor_Coolant_NaK_3.get(1),
@@ -594,7 +595,8 @@ public class AssemblyLineRecipes implements Runnable {
                 .itemInputs(
                     ItemList.Hull_ZPM.get(1),
                     GTOreDictUnificator.get(OrePrefixes.wireGt02, Materials.SuperconductorZPM, 2),
-                    ItemList.Circuit_Chip_NPIC.get(2),
+                    NewHorizonsCoreMod.isModLoaded() ? ItemList.Circuit_Chip_NPIC.get(2)
+                        : ItemList.Circuit_Chip_HPIC.get(8),
                     new Object[] { OrePrefixes.circuit.get(Materials.ZPM), 2 },
                     ItemList.ZPM_Coil.get(2),
                     new ItemStack[] { ItemList.Reactor_Coolant_He_6.get(1), ItemList.Reactor_Coolant_NaK_6.get(1),
@@ -615,7 +617,8 @@ public class AssemblyLineRecipes implements Runnable {
                 .itemInputs(
                     ItemList.Hull_UV.get(1),
                     GTOreDictUnificator.get(OrePrefixes.wireGt02, Materials.SuperconductorUV, 2),
-                    ItemList.Circuit_Chip_PPIC.get(2),
+                    NewHorizonsCoreMod.isModLoaded() ? ItemList.Circuit_Chip_PPIC.get(2)
+                        : ItemList.Circuit_Chip_HPIC.get(16),
                     new Object[] { OrePrefixes.circuit.get(Materials.UV), 2 },
                     ItemList.UV_Coil.get(2),
                     new ItemStack[] { ItemList.Reactor_Coolant_He_6.get(1), ItemList.Reactor_Coolant_NaK_6.get(1),
@@ -643,7 +646,8 @@ public class AssemblyLineRecipes implements Runnable {
                 .itemInputs(
                     ItemList.Hull_LuV.get(1),
                     GTOreDictUnificator.get(OrePrefixes.spring, Materials.SuperconductorLuVBase, 2),
-                    ItemList.Circuit_Chip_UHPIC.get(2),
+                    NewHorizonsCoreMod.isModLoaded() ? ItemList.Circuit_Chip_UHPIC.get(2)
+                        : ItemList.Circuit_Chip_HPIC.get(4),
                     new Object[] { OrePrefixes.circuit.get(Materials.LuV), 2 },
                     ItemList.LuV_Coil.get(2),
                     new ItemStack[] { ItemList.Reactor_Coolant_He_3.get(1), ItemList.Reactor_Coolant_NaK_3.get(1),
@@ -664,7 +668,8 @@ public class AssemblyLineRecipes implements Runnable {
                 .itemInputs(
                     ItemList.Hull_ZPM.get(1),
                     GTOreDictUnificator.get(OrePrefixes.spring, Materials.SuperconductorZPMBase, 4),
-                    ItemList.Circuit_Chip_NPIC.get(2),
+                    NewHorizonsCoreMod.isModLoaded() ? ItemList.Circuit_Chip_NPIC.get(2)
+                        : ItemList.Circuit_Chip_HPIC.get(8),
                     new Object[] { OrePrefixes.circuit.get(Materials.ZPM), 2 },
                     ItemList.ZPM_Coil.get(2),
                     new ItemStack[] { ItemList.Reactor_Coolant_He_6.get(1), ItemList.Reactor_Coolant_NaK_6.get(1),
@@ -685,7 +690,8 @@ public class AssemblyLineRecipes implements Runnable {
                 .itemInputs(
                     ItemList.Hull_UV.get(1),
                     GTOreDictUnificator.get(OrePrefixes.spring, Materials.SuperconductorUVBase, 4),
-                    ItemList.Circuit_Chip_PPIC.get(2),
+                    NewHorizonsCoreMod.isModLoaded() ? ItemList.Circuit_Chip_PPIC.get(2)
+                        : ItemList.Circuit_Chip_HPIC.get(16),
                     new Object[] { OrePrefixes.circuit.get(Materials.UV), 2 },
                     ItemList.UV_Coil.get(2),
                     new ItemStack[] { ItemList.Reactor_Coolant_He_6.get(1), ItemList.Reactor_Coolant_NaK_6.get(1),

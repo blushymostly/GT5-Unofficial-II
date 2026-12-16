@@ -75,6 +75,7 @@ ic2cropstools
 ic2nuclearcontrol
 ingameinfoxml
 ironchest
+irontank
 jabba
 journeymap
 kekztech

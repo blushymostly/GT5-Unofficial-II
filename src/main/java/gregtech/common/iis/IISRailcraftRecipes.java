@@ -216,10 +216,7 @@ final class IISRailcraftRecipes {
                 OrePrefixes.gearGt.get(Materials.Iron), 'C', carpenter, 'X', sturdy });
 
         GTValues.RA.stdBuilder()
-            .itemInputs(
-                new ItemStack(Blocks.piston, 2, 0),
-                get(OrePrefixes.gearGt, Materials.Iron, 2),
-                sturdy)
+            .itemInputs(new ItemStack(Blocks.piston, 2, 0), get(OrePrefixes.gearGt, Materials.Iron, 2), sturdy)
             .circuit(8)
             .itemOutputs(getModItem(Railcraft.ID, "machine.alpha", 1L, 8))
             .duration(20 * SECONDS)

@@ -46,10 +46,8 @@ final class IISCokeOvenRecipes {
 
     /** Knife + plankWood / vanilla planks — no Tinkers Construct. */
     private static void woodenBrickForm() {
-        GTModHandler.addCraftingRecipe(
-            IISCokeOvenItems.woodenForm(1),
-            CRAFT,
-            new Object[] { "k", "P", 'P', "plankWood" });
+        GTModHandler
+            .addCraftingRecipe(IISCokeOvenItems.woodenForm(1), CRAFT, new Object[] { "k", "P", 'P', "plankWood" });
         GTModHandler.addCraftingRecipe(
             IISCokeOvenItems.woodenForm(1),
             CRAFT,
@@ -79,8 +77,7 @@ final class IISCokeOvenRecipes {
             GTModHandler.addCraftingRecipe(
                 IISCokeOvenItems.unfired(3),
                 CRAFT,
-                new Object[] { "CCC", "SFS", "SSS", 'C', clayDust, 'S', new ItemStack(Blocks.sand), 'F',
-                    IISCokeOvenItems.woodenForm(1) });
+                new Object[] { "CCC", "SFS", "SSS", 'C', clayDust, 'S', new ItemStack(Blocks.sand), 'F', form });
         }
 
         ItemStack unfired = IISCokeOvenItems.unfired(1);
@@ -107,15 +104,13 @@ final class IISCokeOvenRecipes {
         GTModHandler.addCraftingRecipe(
             ItemList.CokeOvenController.get(1),
             CRAFT,
-            new Object[] { "BBB", "BFB", "BBB", 'B', IISCokeOvenItems.brick(1), 'F',
-                new ItemStack(Blocks.furnace) });
+            new Object[] { "BBB", "BFB", "BBB", 'B', IISCokeOvenItems.brick(1), 'F', new ItemStack(Blocks.furnace) });
 
         GTModHandler.addCraftingRecipe(
             ItemList.CokeOvenHatch.get(1),
             CRAFT,
-            new Object[] { "BHB", "BCB", "BPB", 'B', IISCokeOvenItems.brick(1), 'H',
-                new ItemStack(Blocks.hopper), 'C', new ItemStack(Blocks.chest), 'P',
-                OrePrefixes.pipeMedium.get(Materials.Bronze) });
+            new Object[] { "BHB", "BCB", "BPB", 'B', IISCokeOvenItems.brick(1), 'H', new ItemStack(Blocks.hopper), 'C',
+                new ItemStack(Blocks.chest), 'P', OrePrefixes.pipeMedium.get(Materials.Bronze) });
     }
 
     private static void railcraftConversion() {
@@ -123,9 +118,6 @@ final class IISCokeOvenRecipes {
         ItemStack rcBrick = getModItem(Railcraft.ID, "machine.alpha", 1L, 7);
         if (rcBrick == null) return;
 
-        GTModHandler.addShapelessCraftingRecipe(
-            IISCokeOvenItems.brick(4),
-            CRAFT,
-            new Object[] { rcBrick });
+        GTModHandler.addShapelessCraftingRecipe(IISCokeOvenItems.brick(4), CRAFT, new Object[] { rcBrick });
     }
 }

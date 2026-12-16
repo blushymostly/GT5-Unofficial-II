@@ -105,9 +105,7 @@ class IISProgressionTest {
     @Test
     void unusedMachineMetasAppearAsDotNameAndAreNameless() {
         ItemStack unused = new ItemStack(GregTechAPI.sBlockMachines, 1, 797);
-        assertTrue(
-            GregTechAPI.METATILEENTITIES[797] == null,
-            "Meta 797 is reserved unused in MetaTileEntityIDs");
+        assertTrue(GregTechAPI.METATILEENTITIES[797] == null, "Meta 797 is reserved unused in MetaTileEntityIDs");
         assertEquals(".name", unused.getDisplayName());
         assertTrue(IISProgression.isNamelessMachine(unused));
         assertFalse(IISProgression.isNamelessMachine(ItemList.Hull_LV.get(1)));

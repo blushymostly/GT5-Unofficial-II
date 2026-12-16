@@ -31,14 +31,12 @@ final class IISProductionRecipes {
         long duration = Math.max(titanium.getMass() / 40L, 1L) * heat;
         for (var prefix : new OrePrefixes[] { OrePrefixes.dust, OrePrefixes.dustSmall, OrePrefixes.dustTiny }) {
             int amount = (int) (GTValues.M / prefix.getMaterialAmount());
-            blast(duration, 120, heat)
-                .itemInputs(get(prefix, titanium, amount))
+            blast(duration, 120, heat).itemInputs(get(prefix, titanium, amount))
                 .itemOutputs(hotIngot)
                 .addTo(blastFurnaceRecipes);
         }
 
-        blast(800, 480, heat + 200)
-            .itemInputs(Materials.Magnesium.getDust(2))
+        blast(800, 480, heat + 200).itemInputs(Materials.Magnesium.getDust(2))
             .fluidInputs(Materials.Titaniumtetrachloride.getFluid(1_000))
             .itemOutputs(hotIngot, Materials.Magnesiumchloride.getDust(2))
             .addTo(blastFurnaceRecipes);
@@ -54,8 +52,7 @@ final class IISProductionRecipes {
     private static void ilmenite(OrePrefixes ore, OrePrefixes carbon, int amount, int duration) {
         var input = get(ore, Materials.Ilmenite, 1);
         if (input == null) return;
-        blast(duration, 500, 1_700)
-            .itemInputs(input, get(carbon, Materials.Carbon, 1))
+        blast(duration, 500, 1_700).itemInputs(input, get(carbon, Materials.Carbon, 1))
             .itemOutputs(
                 get(OrePrefixes.nugget, Materials.WroughtIron, amount),
                 get(OrePrefixes.dustTiny, Materials.Rutile, amount))
@@ -68,8 +65,7 @@ final class IISProductionRecipes {
         long duration = Math.max(aluminium.getMass() / 40L, 1L) * heat;
         for (var prefix : new OrePrefixes[] { OrePrefixes.dust, OrePrefixes.dustSmall, OrePrefixes.dustTiny }) {
             int amount = (int) (GTValues.M / prefix.getMaterialAmount());
-            blast(duration, 120, heat)
-                .itemInputs(get(prefix, aluminium, amount))
+            blast(duration, 120, heat).itemInputs(get(prefix, aluminium, amount))
                 .itemOutputs(get(OrePrefixes.ingot, aluminium, 1))
                 .addTo(blastFurnaceRecipes);
         }

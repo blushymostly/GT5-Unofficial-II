@@ -42,12 +42,11 @@ public final class IISWoodenBrickForm extends Item {
 
     @Override
     public ItemStack getContainerItem(ItemStack stack) {
+        int nextDamage = stack.getItemDamage() + 1;
+        if (nextDamage >= getMaxDamage()) return null;
         ItemStack ret = stack.copy();
         ret.stackSize = 1;
-        if (ret.getItemDamage() < getMaxDamage()) {
-            ret.setItemDamage(ret.getItemDamage() + 1);
-            return ret;
-        }
-        return null;
+        ret.setItemDamage(nextDamage);
+        return ret;
     }
 }

@@ -10,7 +10,6 @@ import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.Mods;
-import gregtech.api.enums.OreDictNames;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.metatileentity.implementations.MTEBasicMachineWithRecipe.X;
 import gregtech.api.objects.OreDictItemStack;
@@ -27,13 +26,6 @@ final class IISHistoricalRecipes {
     private IISHistoricalRecipes() {}
 
     static void register() {
-        hatches(ItemList.Hull_MV, ItemList.Hatch_Input_MV, ItemList.Hatch_Output_MV, ItemList.Hatch_Output_Bus_MV);
-        hatches(ItemList.Hull_HV, ItemList.Hatch_Input_HV, ItemList.Hatch_Output_HV, ItemList.Hatch_Output_Bus_HV);
-        hatches(ItemList.Hull_EV, ItemList.Hatch_Input_EV, ItemList.Hatch_Output_EV, ItemList.Hatch_Output_Bus_EV);
-        hatches(ItemList.Hull_IV, ItemList.Hatch_Input_IV, ItemList.Hatch_Output_IV, ItemList.Hatch_Output_Bus_IV);
-        outputBus(ItemList.Hull_ULV, ItemList.Hatch_Output_Bus_ULV);
-        outputBus(ItemList.Hull_LV, ItemList.Hatch_Output_Bus_LV);
-
         singleBlocks(1, ItemList.Machine_LV_FluidCanner, ItemList.Machine_LV_PlasmaArcFurnace);
         singleBlocks(2, ItemList.Machine_MV_FluidCanner, ItemList.Machine_MV_PlasmaArcFurnace);
         singleBlocks(3, ItemList.Machine_HV_FluidCanner, ItemList.Machine_HV_PlasmaArcFurnace);
@@ -283,17 +275,6 @@ final class IISHistoricalRecipes {
             .duration(duration)
             .eut(120)
             .addTo(RecipeMaps.extruderRecipes);
-    }
-
-    private static void hatches(ItemList hull, ItemList input, ItemList output, ItemList bus) {
-        ItemStack glass = new ItemStack(Blocks.glass);
-        craft(input, "G", "M", 'G', glass, 'M', hull);
-        craft(output, "M", "G", 'G', glass, 'M', hull);
-        outputBus(hull, bus);
-    }
-
-    private static void outputBus(ItemList hull, ItemList bus) {
-        craft(bus, "M", "C", 'M', hull, 'C', OreDictNames.craftingChest);
     }
 
     private static void singleBlocks(int tier, ItemList canner, ItemList furnace) {

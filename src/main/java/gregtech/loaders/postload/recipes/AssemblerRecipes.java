@@ -1018,7 +1018,7 @@ public class AssemblerRecipes implements Runnable {
             .itemInputs(
                 ItemList.Hull_HV.get(1L),
                 GTOreDictUnificator.get(OrePrefixes.cableGt01, Materials.Gold, 1L),
-                ItemList.Circuit_Chip_LPIC.get(2L),
+                (NewHorizonsCoreMod.isModLoaded() ? ItemList.Circuit_Chip_LPIC : ItemList.Circuit_Chip_PIC).get(2),
                 ItemList.HV_Coil.get(2L),
                 ItemList.Reactor_Coolant_He_1.get(1L),
                 ItemList.Electric_Pump_HV.get(1L))
@@ -1057,7 +1057,7 @@ public class AssemblerRecipes implements Runnable {
             .itemInputs(
                 ItemList.Hull_HV.get(1L),
                 GTOreDictUnificator.get(OrePrefixes.cableGt01, Materials.Gold, 1L),
-                ItemList.Circuit_Chip_LPIC.get(2L),
+                (NewHorizonsCoreMod.isModLoaded() ? ItemList.Circuit_Chip_LPIC : ItemList.Circuit_Chip_PIC).get(2),
                 ItemList.HV_Coil.get(2L),
                 ItemList.Reactor_Coolant_NaK_1.get(1L),
                 ItemList.Electric_Pump_HV.get(1L))
@@ -1096,7 +1096,7 @@ public class AssemblerRecipes implements Runnable {
             .itemInputs(
                 ItemList.Hull_HV.get(1L),
                 GTOreDictUnificator.get(OrePrefixes.spring, Materials.Gold, 1L),
-                ItemList.Circuit_Chip_LPIC.get(2L),
+                (NewHorizonsCoreMod.isModLoaded() ? ItemList.Circuit_Chip_LPIC : ItemList.Circuit_Chip_PIC).get(2),
                 ItemList.HV_Coil.get(2L),
                 ItemList.Reactor_Coolant_He_1.get(1L),
                 ItemList.Electric_Pump_HV.get(1L))
@@ -1135,7 +1135,7 @@ public class AssemblerRecipes implements Runnable {
             .itemInputs(
                 ItemList.Hull_HV.get(1L),
                 GTOreDictUnificator.get(OrePrefixes.spring, Materials.Gold, 1L),
-                ItemList.Circuit_Chip_LPIC.get(2L),
+                (NewHorizonsCoreMod.isModLoaded() ? ItemList.Circuit_Chip_LPIC : ItemList.Circuit_Chip_PIC).get(2),
                 ItemList.HV_Coil.get(2L),
                 ItemList.Reactor_Coolant_NaK_1.get(1L),
                 ItemList.Electric_Pump_HV.get(1L))
@@ -2268,7 +2268,10 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
             .itemInputs(
                 GTOreDictUnificator.get(OrePrefixes.stick, Materials.SamariumMagnetic, 1),
-                GTOreDictUnificator.get(OrePrefixes.wireFine, Materials.ElectrumFlux, 16))
+                GTOreDictUnificator.get(
+                    OrePrefixes.wireFine,
+                    NewHorizonsCoreMod.isModLoaded() ? Materials.ElectrumFlux : Materials.Osmium,
+                    16))
             .circuit(1)
             .itemOutputs(ItemList.UV_Coil.get(1))
             .duration(10 * SECONDS)
@@ -3442,6 +3445,11 @@ public class AssemblerRecipes implements Runnable {
             .addTo(assemblerRecipes);
     }
 
+    private static ItemStack smallBusChest() {
+        return NewHorizonsCoreMod.isModLoaded() ? getModItem(NewHorizonsCoreMod.ID, "BabyChest", 1)
+            : new ItemStack(Blocks.chest);
+    }
+
     /**
      * Adds recipes for input buses from ULV to UHV
      */
@@ -3449,7 +3457,7 @@ public class AssemblerRecipes implements Runnable {
         // ULV input bus
         {
             GTValues.RA.stdBuilder()
-                .itemInputs(ItemList.Hull_ULV.get(1), getModItem(NewHorizonsCoreMod.ID, "BabyChest", 1))
+                .itemInputs(ItemList.Hull_ULV.get(1), smallBusChest())
                 .circuit(1)
                 .itemOutputs(ItemList.Hatch_Input_Bus_ULV.get(1))
                 .fluidInputs(Materials.Glue.getFluid(1 * INGOTS))
@@ -3458,7 +3466,7 @@ public class AssemblerRecipes implements Runnable {
                 .addTo(assemblerRecipes);
 
             GTValues.RA.stdBuilder()
-                .itemInputs(ItemList.Hull_ULV.get(1), getModItem(NewHorizonsCoreMod.ID, "BabyChest", 1))
+                .itemInputs(ItemList.Hull_ULV.get(1), smallBusChest())
                 .circuit(1)
                 .itemOutputs(ItemList.Hatch_Input_Bus_ULV.get(1))
                 .fluidInputs(Materials.Polyethylene.getMolten(1 * HALF_INGOTS))
@@ -3467,7 +3475,7 @@ public class AssemblerRecipes implements Runnable {
                 .addTo(assemblerRecipes);
 
             GTValues.RA.stdBuilder()
-                .itemInputs(ItemList.Hull_ULV.get(1), getModItem(NewHorizonsCoreMod.ID, "BabyChest", 1))
+                .itemInputs(ItemList.Hull_ULV.get(1), smallBusChest())
                 .circuit(1)
                 .itemOutputs(ItemList.Hatch_Input_Bus_ULV.get(1))
                 .fluidInputs(Materials.Polytetrafluoroethylene.getMolten(1 * EIGHTH_INGOTS))
@@ -3476,7 +3484,7 @@ public class AssemblerRecipes implements Runnable {
                 .addTo(assemblerRecipes);
 
             GTValues.RA.stdBuilder()
-                .itemInputs(ItemList.Hull_ULV.get(1), getModItem(NewHorizonsCoreMod.ID, "BabyChest", 1))
+                .itemInputs(ItemList.Hull_ULV.get(1), smallBusChest())
                 .circuit(1)
                 .itemOutputs(ItemList.Hatch_Input_Bus_ULV.get(1))
                 .fluidInputs(Materials.Polybenzimidazole.getMolten(4))
@@ -3523,6 +3531,8 @@ public class AssemblerRecipes implements Runnable {
                 .eut(TierEU.RECIPE_LV)
                 .addTo(assemblerRecipes);
         }
+
+        if (!IronChests.isModLoaded()) return;
 
         // MV input bus
         {
@@ -3671,6 +3681,8 @@ public class AssemblerRecipes implements Runnable {
                 .addTo(assemblerRecipes);
         }
 
+        if (!AvaritiaAddons.isModLoaded()) return;
+
         // UHV input bus
         {
             GTValues.RA.stdBuilder()
@@ -3689,19 +3701,10 @@ public class AssemblerRecipes implements Runnable {
      */
     public void loadOutputBusesRecipes() {
 
-        /*
-         * those early exits prevents further hatches recipes from being registered, but it's probably fine, as that
-         * means we aren't in full pack
-         */
-
-        if (!NewHorizonsCoreMod.isModLoaded()) {
-            return;
-        }
-
         // ULV output bus
         {
             GTValues.RA.stdBuilder()
-                .itemInputs(ItemList.Hull_ULV.get(1), getModItem(NewHorizonsCoreMod.ID, "BabyChest", 1))
+                .itemInputs(ItemList.Hull_ULV.get(1), smallBusChest())
                 .circuit(2)
                 .itemOutputs(ItemList.Hatch_Output_Bus_ULV.get(1))
                 .fluidInputs(Materials.Glue.getFluid(1 * INGOTS))
@@ -3710,7 +3713,7 @@ public class AssemblerRecipes implements Runnable {
                 .addTo(assemblerRecipes);
 
             GTValues.RA.stdBuilder()
-                .itemInputs(ItemList.Hull_ULV.get(1), getModItem(NewHorizonsCoreMod.ID, "BabyChest", 1))
+                .itemInputs(ItemList.Hull_ULV.get(1), smallBusChest())
                 .circuit(2)
                 .itemOutputs(ItemList.Hatch_Output_Bus_ULV.get(1))
                 .fluidInputs(Materials.Polyethylene.getMolten(1 * HALF_INGOTS))
@@ -3719,7 +3722,7 @@ public class AssemblerRecipes implements Runnable {
                 .addTo(assemblerRecipes);
 
             GTValues.RA.stdBuilder()
-                .itemInputs(ItemList.Hull_ULV.get(1), getModItem(NewHorizonsCoreMod.ID, "BabyChest", 1))
+                .itemInputs(ItemList.Hull_ULV.get(1), smallBusChest())
                 .circuit(2)
                 .itemOutputs(ItemList.Hatch_Output_Bus_ULV.get(1))
                 .fluidInputs(Materials.Polytetrafluoroethylene.getMolten(1 * EIGHTH_INGOTS))
@@ -3728,7 +3731,7 @@ public class AssemblerRecipes implements Runnable {
                 .addTo(assemblerRecipes);
 
             GTValues.RA.stdBuilder()
-                .itemInputs(ItemList.Hull_ULV.get(1), getModItem(NewHorizonsCoreMod.ID, "BabyChest", 1))
+                .itemInputs(ItemList.Hull_ULV.get(1), smallBusChest())
                 .circuit(2)
                 .itemOutputs(ItemList.Hatch_Output_Bus_ULV.get(1))
                 .fluidInputs(Materials.Polybenzimidazole.getMolten(4))
@@ -4242,7 +4245,10 @@ public class AssemblerRecipes implements Runnable {
         // UV input hatch
         {
             GTValues.RA.stdBuilder()
-                .itemInputs(ItemList.Hull_UV.get(1), ItemList.Super_Tank_LV.get(1))
+                .itemInputs(
+                    ItemList.Hull_UV.get(1),
+                    NewHorizonsCoreMod.isModLoaded() ? ItemList.Super_Tank_LV.get(1)
+                        : getModItem(IronTanks.ID, "obsidianTank", 2))
                 .circuit(1)
                 .itemOutputs(ItemList.Hatch_Input_UV.get(1))
                 .fluidInputs(Materials.Polybenzimidazole.getMolten(8 * INGOTS))
@@ -4497,7 +4503,10 @@ public class AssemblerRecipes implements Runnable {
         // UV output hatch
         {
             GTValues.RA.stdBuilder()
-                .itemInputs(ItemList.Hull_UV.get(1), ItemList.Super_Tank_LV.get(1))
+                .itemInputs(
+                    ItemList.Hull_UV.get(1),
+                    NewHorizonsCoreMod.isModLoaded() ? ItemList.Super_Tank_LV.get(1)
+                        : getModItem(IronTanks.ID, "obsidianTank", 2))
                 .circuit(2)
                 .itemOutputs(ItemList.Hatch_Output_UV.get(1))
                 .fluidInputs(Materials.Polybenzimidazole.getMolten(8 * INGOTS))

@@ -135,7 +135,10 @@ public final class IISContentPolicy {
     }
 
     private static String itemIdentity(ItemStack stack) {
-        int meta = stack.getItem() instanceof gregtech.common.items.ItemIntegratedCircuit ? 0 : stack.getItemDamage();
+        // Form damage tracks durability. The wildcard recipe and every used form share the fresh form's key.
+        boolean ignoreDamage = stack.getItem() instanceof gregtech.common.items.ItemIntegratedCircuit
+            || stack.getItem() == IISCokeOvenItems.woodenBrickForm;
+        int meta = ignoreDamage ? 0 : stack.getItemDamage();
         return "item:" + Item.itemRegistry.getNameForObject(stack.getItem()) + "@" + meta;
     }
 
@@ -290,14 +293,19 @@ public final class IISContentPolicy {
         String cleanroomGlass = key(new ItemStack(bartworks.common.loaders.ItemRegistry.bw_glasses[0]));
         seed(cleanroomGlass, "modern cleanroom window");
         roots.add(cleanroomGlass);
-        for (var compound : List.of(BotWerkstoffMaterialPool.TungsticAcid,
-            BotWerkstoffMaterialPool.TungstenTrioxide, WerkstoffLoader.CalciumChloride)) {
+        for (var compound : List.of(
+            BotWerkstoffMaterialPool.TungsticAcid,
+            BotWerkstoffMaterialPool.TungstenTrioxide,
+            WerkstoffLoader.CalciumChloride)) {
             String dust = key(compound.get(OrePrefixes.dust));
             seed(dust, "modern form of an original IIS tungsten intermediate");
             roots.add(dust);
         }
-        for (Fluid fluid : List.of(ItemList.sIndiumConcentrate, ItemList.sLeadZincSolution,
-            ItemList.sBlueVitriol, ItemList.sNickelSulfate)) {
+        for (Fluid fluid : List.of(
+            ItemList.sIndiumConcentrate,
+            ItemList.sLeadZincSolution,
+            ItemList.sBlueVitriol,
+            ItemList.sNickelSulfate)) {
             String solution = fluidKey(fluid);
             seed(solution, "original IIS ore-processing solution");
             roots.add(solution);
@@ -336,6 +344,14 @@ public final class IISContentPolicy {
             if (item.name()
                 .startsWith("Mechanical_"))
                 seed(key(stack), "approved modular armor assembled in the modification table");
+            if (item == ItemList.HV_Coil || item == ItemList.EV_Coil
+                || item == ItemList.IV_Coil
+                || item == ItemList.LuV_Coil
+                || item == ItemList.ZPM_Coil
+                || item == ItemList.UV_Coil) {
+                seed(key(stack), "voltage coil for power hatches");
+                roots.add(key(stack));
+            }
             if (item == ItemList.CokeOvenCasing) {
                 seed(key(stack), "GregTech coke oven casing bricks");
                 roots.add(key(stack));
@@ -356,10 +372,7 @@ public final class IISContentPolicy {
         }
         for (var item : gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.values()) {
             if (item.hasBeenSet() && switch (item) {
-                case Controller_SteamMaceratorMulti, Controller_SteamWasherMulti, Controller_SteamCentrifugeMulti,
-                    Controller_SteamForgeHammerMulti, Controller_SteamMixerMulti, Controller_SteamCompressorMulti,
-                    Controller_SteamAlloySmelterMulti, Controller_SteamFurnaceMulti, Hatch_Input_Steam,
-                    Hatch_Input_Bus_Steam, Hatch_Output_Bus_Steam -> true;
+                case Controller_SteamMaceratorMulti, Controller_SteamWasherMulti, Controller_SteamCentrifugeMulti, Controller_SteamForgeHammerMulti, Controller_SteamMixerMulti, Controller_SteamCompressorMulti, Controller_SteamAlloySmelterMulti, Controller_SteamFurnaceMulti, Hatch_Input_Steam, Hatch_Input_Bus_Steam, Hatch_Output_Bus_Steam -> true;
                 default -> false;
             } && !IISProgression.isDisabled(item.get(1))) {
                 String steam = key(item.get(1));
