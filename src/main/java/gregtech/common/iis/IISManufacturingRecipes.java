@@ -131,6 +131,7 @@ public final class IISManufacturingRecipes {
         registerComponents();
         IISProductionRecipes.register();
         IISHistoricalRecipes.register();
+        IISRailcraftRecipes.register();
     }
 
     /** ULV through UV use the original IIS hull and single cable, except the fourfold UV wire. */
