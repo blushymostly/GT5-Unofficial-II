@@ -31,7 +31,7 @@ import gregtech.api.util.GTUtility;
  * <p>
  * Ports assembler / easy crafting paths for tanks, boilers, water tanks, steam engines,
  * rolling machine, steam oven, rock crusher, blast-furnace bricks, and coke-oven bricks
- * (hammer + rod dust crafts; OP sand + iron → 6 paths removed).
+ * (hammer + rod dust crafts; OP sand/plank + iron → 6 paths removed).
  */
 final class IISRailcraftRecipes {
 
@@ -50,21 +50,23 @@ final class IISRailcraftRecipes {
         multiblockControllers();
     }
 
+    /** Drop every table craft for {@code output} (incl. NOT_REMOVABLE) + delayed buffered sweep. */
+    private static void forceClearTableCrafts(ItemStack output) {
+        @SuppressWarnings("unchecked")
+        List<IRecipe> crafting = CraftingManager.getInstance()
+            .getRecipeList();
+        crafting.removeIf(recipe -> GTUtility.areStacksEqual(recipe.getRecipeOutput(), output, true));
+        GTModHandler.removeRecipeByOutput(output);
+        GTModHandler.removeRecipeByOutputDelayed(output);
+    }
+
     /**
      * Coke Oven Brick (alpha 7) — drop OP sand + iron/plate → 6 crafts (slime / fireclay binders)
      * and vanilla Railcraft brick+sand paths; keep GTNH-style hammer + iron-rod + dust table crafts.
      * Wet-brick mixer → furnace remains in {@code scripts/RailCraft.zs}.
      */
     private static void cokeOvenBricks() {
-        ItemStack brick = getModItem(Railcraft.ID, "machine.alpha", 1L, 7);
-        // Force-clear every table craft (incl. NOT_REMOVABLE OP variants), then delayed sweep for
-        // anything still buffered; hammer crafts below are re-added with CRAFT after that.
-        @SuppressWarnings("unchecked")
-        List<IRecipe> crafting = CraftingManager.getInstance()
-            .getRecipeList();
-        crafting.removeIf(recipe -> GTUtility.areStacksEqual(recipe.getRecipeOutput(), brick, true));
-        GTModHandler.removeRecipeByOutput(brick);
-        GTModHandler.removeRecipeByOutputDelayed(brick);
+        forceClearTableCrafts(getModItem(Railcraft.ID, "machine.alpha", 1L, 7));
 
         // Clay dust → 1
         GTModHandler.addCraftingRecipe(
@@ -103,21 +105,29 @@ final class IISRailcraftRecipes {
                 OrePrefixes.screw.get(Materials.Steel) });
     }
 
-    /** ScriptRailcraft water-tank crafts + assembler (GT5U removed its copies). */
+    /**
+     * Water Tank Siding (alpha 14) — drop OP plank + iron/plate → 6 crafts (slime / dust binders);
+     * keep GTNH-style hammer + iron-rod + resin/rubber table crafts and assembler paths.
+     */
     private static void waterTanks() {
         ItemStack tank = getModItem(Railcraft.ID, "machine.alpha", 1L, 14);
         if (tank == null) return;
 
+        forceClearTableCrafts(tank);
+
+        // Resin → 1
         GTModHandler.addCraftingRecipe(
             getModItem(Railcraft.ID, "machine.alpha", 1L, 14),
             CRAFT,
             new Object[] { "PPP", "IhI", "PSP", 'P', OrePrefixes.plank.get(Materials.Wood), 'I',
                 OrePrefixes.stick.get(Materials.Iron), 'S', ItemList.IC2_Resin.get(1L) });
+        // Rubber dust + iron rods → 2
         GTModHandler.addCraftingRecipe(
             getModItem(Railcraft.ID, "machine.alpha", 2L, 14),
             CRAFT,
             new Object[] { "PPP", "IhI", "PSP", 'P', OrePrefixes.plank.get(Materials.Wood), 'I',
                 OrePrefixes.stick.get(Materials.Iron), 'S', OrePrefixes.dust.get(Materials.Rubber) });
+        // Rubber dust + wrought-iron rods → 4
         GTModHandler.addCraftingRecipe(
             getModItem(Railcraft.ID, "machine.alpha", 4L, 14),
             CRAFT,
