@@ -1,6 +1,7 @@
 package gregtech.test;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
@@ -10,6 +11,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.FurnaceRecipes;
 
 import org.junit.jupiter.api.Test;
 
@@ -35,6 +37,22 @@ class IISContentPolicyTest {
         assertTrue(IISContentPolicy.isDisabled(RecipeMaps.flotationCellRecipes));
         assertTrue(IISProgression.isDisabled(ItemList.Circuit_OpticalProcessor.get(1)));
         assertTrue(IISProgression.isDisabled(GTOreDictUnificator.get(OrePrefixes.nanite, Materials.Carbon, 1)));
+    }
+
+    @Test
+    void rawOreRemainsProcessableInFurnaceAndMacerator() {
+        ItemStack rawIron = GTOreDictUnificator.get(OrePrefixes.rawOre, Materials.Iron, 1);
+        assertNotNull(rawIron, "rawIron");
+        assertFalse(IISProgression.isDisabled(rawIron), "rawIron disabled");
+        assertNotNull(
+            FurnaceRecipes.smelting()
+                .getSmeltingResult(rawIron),
+            "rawIron furnace");
+        assertNotNull(
+            RecipeMaps.maceratorRecipes.findRecipeQuery()
+                .items(rawIron)
+                .find(),
+            "rawIron macerator");
     }
 
     @Test
