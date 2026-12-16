@@ -84,17 +84,17 @@ public class MTEBronzeBlastFurnace extends MTEBrickedBlastFurnace {
     @Override
     public ITexture[] getTexture(IGregTechTileEntity aBaseMetaTileEntity, ForgeDirection side, ForgeDirection aFacing,
         int colorIndex, boolean aActive, boolean redstoneLevel) {
-        if (side != aFacing) {
-            return new ITexture[] { getCasingTexture() };
-        }
-        if (aActive) {
-            return new ITexture[] { getCasingTexture(),
-                TextureFactory.of(Textures.BlockIcons.MACHINE_BRONZEBLASTFURNACE_ACTIVE), TextureFactory.builder()
-                    .addIcon(Textures.BlockIcons.MACHINE_BRONZEBLASTFURNACE_ACTIVE_GLOW)
-                    .glow()
-                    .build() };
-        }
-        return new ITexture[] { getCasingTexture(), TextureFactory.of(Textures.BlockIcons.MACHINE_BRONZEBLASTFURNACE) };
+        // Same layering as brick BF: casing + extFacing door overlay (+ glow when active).
+        // Door iconset is opaque grey insert with clear outside so FTI plated bricks show.
+        return Textures.BlockIcons.createTextureWithCasing(
+            this,
+            side,
+            aFacing,
+            aActive,
+            Textures.BlockIcons.MACHINE_BRONZEBLASTFURNACE,
+            Textures.BlockIcons.VOID,
+            Textures.BlockIcons.MACHINE_BRONZEBLASTFURNACE_ACTIVE,
+            Textures.BlockIcons.MACHINE_BRONZEBLASTFURNACE_ACTIVE_GLOW);
     }
 
     @Override
