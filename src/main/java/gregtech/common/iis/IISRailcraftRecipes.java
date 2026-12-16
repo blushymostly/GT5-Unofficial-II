@@ -30,8 +30,9 @@ import gregtech.api.util.GTUtility;
  * GTNH-style simplified Railcraft multiblock crafts for IIS (no NewHorizonsCoreMod).
  * <p>
  * Ports assembler / easy crafting paths for tanks, boilers, water tanks, steam engines,
- * rolling machine, steam oven, rock crusher, blast-furnace bricks, and coke-oven bricks
- * (hammer + rod dust crafts; OP sand/plank + iron → 6 paths removed).
+ * rolling machine, steam oven, rock crusher, and blast-furnace bricks
+ * (OP sand/plank + iron → 6 paths removed). Railcraft coke-oven bricks are cleared here;
+ * GregTech coke oven progression lives in {@link IISCokeOvenRecipes}.
  */
 final class IISRailcraftRecipes {
 
@@ -43,7 +44,7 @@ final class IISRailcraftRecipes {
     static void register() {
         if (!Railcraft.isModLoaded()) return;
 
-        cokeOvenBricks();
+        clearRailcraftCokeOvenBricks();
         waterTanks();
         boilerTanks();
         steamEngines();
@@ -61,31 +62,11 @@ final class IISRailcraftRecipes {
     }
 
     /**
-     * Coke Oven Brick (alpha 7) — drop OP sand + iron/plate → 6 crafts (slime / fireclay binders)
-     * and vanilla Railcraft brick+sand paths; keep GTNH-style hammer + iron-rod + dust table crafts.
-     * Wet-brick mixer → furnace remains in {@code scripts/RailCraft.zs}.
+     * Railcraft Coke Oven Brick (alpha 7) — wipe every table craft. Progression uses the GregTech
+     * Coke Oven ({@link IISCokeOvenRecipes}); leftover RC bricks convert shapeless to GT bricks.
      */
-    private static void cokeOvenBricks() {
+    private static void clearRailcraftCokeOvenBricks() {
         forceClearTableCrafts(getModItem(Railcraft.ID, "machine.alpha", 1L, 7));
-
-        // Clay dust → 1
-        GTModHandler.addCraftingRecipe(
-            getModItem(Railcraft.ID, "machine.alpha", 1L, 7),
-            CRAFT,
-            new Object[] { "SSS", "IhI", "SDS", 'S', new ItemStack(Blocks.sand, 1, 0), 'I',
-                OrePrefixes.stick.get(Materials.Iron), 'D', OrePrefixes.dust.get(Materials.Clay) });
-        // Coal dust → 2
-        GTModHandler.addCraftingRecipe(
-            getModItem(Railcraft.ID, "machine.alpha", 2L, 7),
-            CRAFT,
-            new Object[] { "SSS", "IhI", "SDS", 'S', new ItemStack(Blocks.sand, 1, 0), 'I',
-                OrePrefixes.stick.get(Materials.Iron), 'D', OrePrefixes.dust.get(Materials.Coal) });
-        // Charcoal dust → 4
-        GTModHandler.addCraftingRecipe(
-            getModItem(Railcraft.ID, "machine.alpha", 4L, 7),
-            CRAFT,
-            new Object[] { "SSS", "IhI", "SDS", 'S', new ItemStack(Blocks.sand, 1, 0), 'I',
-                OrePrefixes.stick.get(Materials.Iron), 'D', OrePrefixes.dust.get(Materials.Charcoal) });
     }
 
     /** Low/high-pressure boiler tanks — CoreMod shaped path (assembler already in AssemblerRecipes). */

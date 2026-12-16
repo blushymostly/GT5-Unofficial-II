@@ -9833,6 +9833,8 @@ gt.blockcasings11.6.name=Fluxed Electrum Item Pipe Casing
 gt.blockcasings11.7.name=Black Plutonium Item Pipe Casing
 
 gt.blockcasings12.0.name=Coke Oven Bricks
+item.iis.coke_oven_brick.name=Coke Oven Brick
+item.iis.unfired_coke_oven_brick.name=Unfired Coke Oven Brick
 gt.blockcasings12.1.name=Nanochip Mesh Interface Casing
 gt.blockcasings12.2.name=Nanochip Reinforcement Casing
 gt.blockcasings12.3.name=Nanochip Computational Matrix Casing

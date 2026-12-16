@@ -364,6 +364,7 @@ public class GTMod {
         new LoaderGTItemData().run();
         new LoaderGTBlockFluid().run();
         gregtech.common.iis.IISContent.registerFluids();
+        gregtech.common.iis.IISContent.registerItems();
         new LoaderMetaTileEntities().run();
         gregtech.common.iis.IISContent.registerMachines();
         new LoaderMetaPipeEntities().run();

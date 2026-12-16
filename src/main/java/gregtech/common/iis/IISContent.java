@@ -38,6 +38,10 @@ public final class IISContent {
 
     private IISContent() {}
 
+    public static void registerItems() {
+        IISCokeOvenItems.register();
+    }
+
     public static void registerFluids() {
         dirtyWater = GTFluidFactory.builder("iis.dirtywater")
             .withDefaultLocalName("Dirty Water")
