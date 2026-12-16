@@ -103,6 +103,27 @@ class IISProgressionTest {
     }
 
     @Test
+    void unusedMachineMetasAppearAsDotNameAndAreNameless() {
+        ItemStack unused = new ItemStack(GregTechAPI.sBlockMachines, 1, 797);
+        assertTrue(
+            GregTechAPI.METATILEENTITIES[797] == null,
+            "Meta 797 is reserved unused in MetaTileEntityIDs");
+        assertEquals(".name", unused.getDisplayName());
+        assertTrue(IISProgression.isNamelessMachine(unused));
+        assertFalse(IISProgression.isNamelessMachine(ItemList.Hull_LV.get(1)));
+    }
+
+    @Test
+    void hideNamelessMachinesCuratesNeiMachineList() {
+        int registeredHidden = IISProgression.hideNamelessMachines();
+        assertTrue(IISProgression.lastNamelessUnusedHidden() > 0);
+        assertTrue(registeredHidden >= 0);
+        assertTrue(IISProgression.isNamelessMachine(new ItemStack(GregTechAPI.sBlockMachines, 1, 797)));
+        assertFalse(IISProgression.isNamelessMachine(ItemList.Hull_LV.get(1)));
+        assertFalse(IISProgression.isDisabled(ItemList.Hull_LV.get(1)));
+    }
+
+    @Test
     void extraTiersAndTheirComponentsAreUnavailableEvenWithNbt() {
         assertFalse(
             IISProgression.isDisabled(

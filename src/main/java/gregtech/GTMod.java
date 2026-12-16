@@ -134,6 +134,7 @@ import gregtech.loaders.postload.RecyclerBlacklistLoader;
 import gregtech.loaders.postload.ScannerHandlerLoader;
 import gregtech.loaders.postload.ScrapboxDropLoader;
 import gregtech.loaders.postload.recipes.BECRecipes;
+import gregtech.loaders.postload.recipes.FakeCuttingRecipes;
 import gregtech.loaders.preload.GTPreLoad;
 import gregtech.loaders.preload.LoaderCircuitBehaviors;
 import gregtech.loaders.preload.LoaderGTBlockFluid;
@@ -363,6 +364,7 @@ public class GTMod {
         new LoaderGTItemData().run();
         new LoaderGTBlockFluid().run();
         gregtech.common.iis.IISContent.registerFluids();
+        gregtech.common.iis.IISContent.registerItems();
         new LoaderMetaTileEntities().run();
         gregtech.common.iis.IISContent.registerMachines();
         new LoaderMetaPipeEntities().run();
@@ -659,6 +661,14 @@ public class GTMod {
         gregtech.common.iis.IISHighTierMachineRecipes.registerSupportingRecipes();
         gregtech.common.iis.IISContentPolicy.initialize();
         gregtech.common.iis.IISProgression.removeDisabledRecipes();
+        // GTNH CoreMod normally builds the grouped NEI view. IIS must do this after pruning disabled recipes.
+        if (!NewHorizonsCoreMod.isModLoaded()) {
+            FakeCuttingRecipes cutterView = new FakeCuttingRecipes();
+            cutterView.run();
+            if (Mods.MineTweaker.isModLoaded()) {
+                cutterView.registerReloadHandler();
+            }
+        }
         GregTechAPI.sGTCompleteLoad = null;
         GregTechAPI.sFullLoadFinished = true;
     }

@@ -6402,69 +6402,73 @@ public class AssemblerRecipes implements Runnable {
             .eut(TierEU.RECIPE_HV / 2)
             .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder()
-            .itemInputs(
-                new ItemStack(Blocks.piston, 1, 0),
-                ItemList.FR_Casing_Sturdy.get(1),
-                GTOreDictUnificator.get(OrePrefixes.plate, Materials.Lapis, 1))
-            .circuit(1)
-            .itemOutputs(getModItem(NewHorizonsCoreMod.ID, "EngineCore", 1L, 0))
-            .fluidInputs(Materials.SeedOil.getFluid(250))
-            .duration(5 * SECONDS)
-            .eut(TierEU.RECIPE_LV / 2)
-            .addTo(assemblerRecipes);
+        if (NewHorizonsCoreMod.isModLoaded()) {
+            GTValues.RA.stdBuilder()
+                .itemInputs(
+                    new ItemStack(Blocks.piston, 1, 0),
+                    ItemList.FR_Casing_Sturdy.get(1),
+                    GTOreDictUnificator.get(OrePrefixes.plate, Materials.Lapis, 1))
+                .circuit(1)
+                .itemOutputs(getModItem(NewHorizonsCoreMod.ID, "EngineCore", 1L, 0))
+                .fluidInputs(Materials.SeedOil.getFluid(250))
+                .duration(5 * SECONDS)
+                .eut(TierEU.RECIPE_LV / 2)
+                .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder()
-            .itemInputs(
-                new ItemStack(Blocks.piston, 1, 0),
-                ItemList.FR_Casing_Sturdy.get(1),
-                GTOreDictUnificator.get(OrePrefixes.plate, Materials.Lapis, 1))
-            .circuit(1)
-            .itemOutputs(getModItem(NewHorizonsCoreMod.ID, "EngineCore", 1L, 0))
-            .fluidInputs(Materials.Lubricant.getFluid(125))
-            .duration(5 * SECONDS)
-            .eut(TierEU.RECIPE_LV / 2)
-            .addTo(assemblerRecipes);
+            GTValues.RA.stdBuilder()
+                .itemInputs(
+                    new ItemStack(Blocks.piston, 1, 0),
+                    ItemList.FR_Casing_Sturdy.get(1),
+                    GTOreDictUnificator.get(OrePrefixes.plate, Materials.Lapis, 1))
+                .circuit(1)
+                .itemOutputs(getModItem(NewHorizonsCoreMod.ID, "EngineCore", 1L, 0))
+                .fluidInputs(Materials.Lubricant.getFluid(125))
+                .duration(5 * SECONDS)
+                .eut(TierEU.RECIPE_LV / 2)
+                .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder()
-            .itemInputs(
-                getModItem(ExtraUtilities.ID, "trashcan", 1L, 0),
-                GTOreDictUnificator.get(OrePrefixes.plate, Materials.Obsidian, 4))
-            .circuit(1)
-            .itemOutputs(getModItem(Railcraft.ID, "machine.beta", 1L, 11))
-            .duration(10 * SECONDS)
-            .eut(TierEU.RECIPE_LV / 2)
-            .addTo(assemblerRecipes);
+            GTValues.RA.stdBuilder()
+                .itemInputs(
+                    getModItem(NewHorizonsCoreMod.ID, "EngineCore", 1),
+                    GTOreDictUnificator.get(OrePrefixes.plate, Materials.AnyCopper, 10))
+                .circuit(10)
+                .itemOutputs(getModItem(Railcraft.ID, "machine.beta", 1L, 7))
+                .duration(10 * SECONDS)
+                .eut(TierEU.RECIPE_LV / 2)
+                .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder()
-            .itemInputs(
-                getModItem(NewHorizonsCoreMod.ID, "EngineCore", 1),
-                GTOreDictUnificator.get(OrePrefixes.plate, Materials.AnyCopper, 10))
-            .circuit(10)
-            .itemOutputs(getModItem(Railcraft.ID, "machine.beta", 1L, 7))
-            .duration(10 * SECONDS)
-            .eut(TierEU.RECIPE_LV / 2)
-            .addTo(assemblerRecipes);
+            GTValues.RA.stdBuilder()
+                .itemInputs(
+                    getModItem(NewHorizonsCoreMod.ID, "EngineCore", 1),
+                    GTOreDictUnificator.get(OrePrefixes.plate, Materials.Steel, 10))
+                .circuit(10)
+                .itemOutputs(getModItem(Railcraft.ID, "machine.beta", 1L, 8))
+                .duration(10 * SECONDS)
+                .eut(TierEU.RECIPE_LV / 2)
+                .addTo(assemblerRecipes);
 
-        GTValues.RA.stdBuilder()
-            .itemInputs(
-                getModItem(NewHorizonsCoreMod.ID, "EngineCore", 1),
-                GTOreDictUnificator.get(OrePrefixes.plate, Materials.Steel, 10))
-            .circuit(10)
-            .itemOutputs(getModItem(Railcraft.ID, "machine.beta", 1L, 8))
-            .duration(10 * SECONDS)
-            .eut(TierEU.RECIPE_LV / 2)
-            .addTo(assemblerRecipes);
+            GTValues.RA.stdBuilder()
+                .itemInputs(
+                    getModItem(NewHorizonsCoreMod.ID, "EngineCore", 1),
+                    GTOreDictUnificator.get(OrePrefixes.plate, Materials.Aluminium, 10))
+                .circuit(10)
+                .itemOutputs(getModItem(Railcraft.ID, "machine.beta", 1L, 9))
+                .duration(10 * SECONDS)
+                .eut(TierEU.RECIPE_LV / 2)
+                .addTo(assemblerRecipes);
+        }
 
-        GTValues.RA.stdBuilder()
-            .itemInputs(
-                getModItem(NewHorizonsCoreMod.ID, "EngineCore", 1),
-                GTOreDictUnificator.get(OrePrefixes.plate, Materials.Aluminium, 10))
-            .circuit(10)
-            .itemOutputs(getModItem(Railcraft.ID, "machine.beta", 1L, 9))
-            .duration(10 * SECONDS)
-            .eut(TierEU.RECIPE_LV / 2)
-            .addTo(assemblerRecipes);
+        if (ExtraUtilities.isModLoaded()) {
+            GTValues.RA.stdBuilder()
+                .itemInputs(
+                    getModItem(ExtraUtilities.ID, "trashcan", 1L, 0),
+                    GTOreDictUnificator.get(OrePrefixes.plate, Materials.Obsidian, 4))
+                .circuit(1)
+                .itemOutputs(getModItem(Railcraft.ID, "machine.beta", 1L, 11))
+                .duration(10 * SECONDS)
+                .eut(TierEU.RECIPE_LV / 2)
+                .addTo(assemblerRecipes);
+        }
 
         GTValues.RA.stdBuilder()
             .itemInputs(
@@ -6528,7 +6532,7 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
             .itemInputs(
                 GTOreDictUnificator.get(OrePrefixes.pipeLarge, Materials.Steel, 2),
-                getModItem(NewHorizonsCoreMod.ID, "SteelBars", 2))
+                railcraftMetalBars(Materials.Steel, "SteelBars", 2))
             .circuit(22)
             .itemOutputs(getModItem(Railcraft.ID, "machine.beta", 1L, 15))
             .duration(20 * SECONDS)
@@ -6556,7 +6560,7 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
             .itemInputs(
                 GTOreDictUnificator.get(OrePrefixes.pipeLarge, Materials.Polyethylene, 2),
-                getModItem(NewHorizonsCoreMod.ID, "AluminiumBars", 2))
+                railcraftMetalBars(Materials.Aluminium, "AluminiumBars", 2))
             .circuit(22)
             .itemOutputs(getModItem(Railcraft.ID, "machine.zeta", 1L, 2))
             .duration(40 * SECONDS)
@@ -6584,7 +6588,7 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
             .itemInputs(
                 GTOreDictUnificator.get(OrePrefixes.pipeLarge, Materials.StainlessSteel, 2),
-                getModItem(NewHorizonsCoreMod.ID, "StainlessSteelBars", 2))
+                railcraftMetalBars(Materials.StainlessSteel, "StainlessSteelBars", 2))
             .circuit(22)
             .itemOutputs(getModItem(Railcraft.ID, "machine.zeta", 1L, 5))
             .duration(20 * SECONDS)
@@ -6612,7 +6616,7 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
             .itemInputs(
                 GTOreDictUnificator.get(OrePrefixes.pipeLarge, Materials.Titanium, 2),
-                getModItem(NewHorizonsCoreMod.ID, "TitaniumBars", 2))
+                railcraftMetalBars(Materials.Titanium, "TitaniumBars", 2))
             .circuit(22)
             .itemOutputs(getModItem(Railcraft.ID, "machine.zeta", 1L, 8))
             .duration(40 * SECONDS)
@@ -6640,7 +6644,7 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
             .itemInputs(
                 GTOreDictUnificator.get(OrePrefixes.pipeLarge, Materials.TungstenSteel, 2),
-                getModItem(NewHorizonsCoreMod.ID, "TungstenSteelBars", 2))
+                railcraftMetalBars(Materials.TungstenSteel, "TungstenSteelBars", 2))
             .circuit(22)
             .itemOutputs(getModItem(Railcraft.ID, "machine.zeta", 1L, 11))
             .duration(20 * SECONDS)
@@ -6668,7 +6672,7 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
             .itemInputs(
                 GTOreDictUnificator.get(OrePrefixes.pipeLarge, Materials.NiobiumTitanium, 2),
-                getModItem(NewHorizonsCoreMod.ID, "ChromeBars", 2))
+                railcraftMetalBars(Materials.Chrome, "ChromeBars", 2))
             .circuit(22)
             .itemOutputs(getModItem(Railcraft.ID, "machine.zeta", 1L, 14))
             .duration(40 * SECONDS)
@@ -6696,7 +6700,7 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
             .itemInputs(
                 GTOreDictUnificator.get(OrePrefixes.pipeLarge, Materials.Enderium, 2),
-                getModItem(NewHorizonsCoreMod.ID, "IridiumBars", 2))
+                railcraftMetalBars(Materials.Iridium, "IridiumBars", 2))
             .circuit(22)
             .itemOutputs(getModItem(Railcraft.ID, "machine.eta", 1L, 2))
             .duration(20 * SECONDS)
@@ -6724,7 +6728,7 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
             .itemInputs(
                 GTOreDictUnificator.get(OrePrefixes.pipeLarge, Materials.Naquadah, 2),
-                getModItem(NewHorizonsCoreMod.ID, "OsmiumBars", 2))
+                railcraftMetalBars(Materials.Osmium, "OsmiumBars", 2))
             .circuit(22)
             .itemOutputs(getModItem(Railcraft.ID, "machine.eta", 1L, 5))
             .duration(40 * SECONDS)
@@ -6752,7 +6756,7 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
             .itemInputs(
                 GTOreDictUnificator.get(OrePrefixes.pipeLarge, Materials.Neutronium, 2),
-                getModItem(NewHorizonsCoreMod.ID, "NeutroniumBars", 2))
+                railcraftMetalBars(Materials.Neutronium, "NeutroniumBars", 2))
             .circuit(22)
             .itemOutputs(getModItem(Railcraft.ID, "machine.eta", 1L, 8))
             .duration(20 * SECONDS)
@@ -6776,6 +6780,19 @@ public class AssemblerRecipes implements Runnable {
             .duration(20 * SECONDS)
             .eut(TierEU.RECIPE_MV / 2)
             .addTo(assemblerRecipes);
+    }
+
+    /**
+     * CoreMod metal bars when present; otherwise sticks of the same material (IIS has no
+     * NewHorizonsCoreMod bar blocks).
+     */
+    private static ItemStack railcraftMetalBars(Materials material, String coreModName, long amount) {
+        if (NewHorizonsCoreMod.isModLoaded()) {
+            ItemStack bars = getModItem(NewHorizonsCoreMod.ID, coreModName, amount);
+            if (bars != null) return bars;
+        }
+        // 3 sticks craft 4 iron bars; request slightly more sticks than bar count.
+        return GTOreDictUnificator.get(OrePrefixes.stick, material, Math.max(amount * 3 / 2, amount));
     }
 
     public void withBartWorks() {

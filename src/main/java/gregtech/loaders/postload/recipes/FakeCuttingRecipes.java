@@ -18,9 +18,19 @@ import gregtech.api.recipe.RecipeMetadataKey;
 import gregtech.api.util.GTRecipe;
 import gregtech.api.util.GTRecipeBuilder;
 import gregtech.api.util.GTUtility;
+import minetweaker.MineTweakerImplementationAPI;
 
 // Called from coremod after it finishes adding its recipes
 public class FakeCuttingRecipes implements Runnable {
+
+    // IIS scripts run after FML load complete and can change the recipe set on every world join.
+    public void registerReloadHandler() {
+        MineTweakerImplementationAPI.onPostReload(event -> {
+            cutterFakeRecipes.getBackend()
+                .clearRecipes();
+            run();
+        });
+    }
 
     @Override
     public void run() {

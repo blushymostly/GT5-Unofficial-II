@@ -1,10 +1,10 @@
-ggfab.waila.advassline.slice=Срез #%s: %s с / %s с
-ggfab.waila.advassline.slice.small=Срез #%s: %s тик(ов) / %s тик(ов)
-ggfab.waila.advassline.slice.idle=Срез #%s: Бездействует
-ggfab.waila.advassline.slice.stuck=Срез #%s: §4ЗАСТРЯЛ
-ggfab.gui.advassline.slice.idle=Срез #%s: Бездействует
-ggfab.gui.advassline.slice.stuck=Срез #%s: §4ЗАСТРЯЛ
-ggfab.gui.advassline.slice.unknown=Срез #%s: ?
+ggfab.waila.advassline.slice=Секция #%s: %s с / %s с
+ggfab.waila.advassline.slice.small=Секция #%s: %s тик(ов) / %s тик(ов)
+ggfab.waila.advassline.slice.idle=Секция #%s: Бездействует
+ggfab.waila.advassline.slice.stuck=Секция #%s: §4ЗАСТРЯЛ
+ggfab.gui.advassline.slice.idle=Секция #%s: Бездействует
+ggfab.gui.advassline.slice.stuck=Секция #%s: §4ЗАСТРЯЛ
+ggfab.gui.advassline.slice.unknown=Секция #%s: ?
 ggfab.gui.advassline.shutdown=§4Последняя причина нештатного выключения:
 ggfab.gui.advassline.shutdown_clear=§6Очистить
 ggfab.gui.advassline.shutdown.input_buses=§4Слишком мало входных люков для поддержки текущего рецепта
@@ -26,22 +26,22 @@ ggfab.info.linked_input_bus.no_channel=§6Канал пока не указан!
 ggfab.info.biome=Биом:
 
 ggfab.tooltip.linked_input_bus.change_freq_warn=Если переключить канал, пока он последний, то все оставшиеся предметы выпадут!
-ggfab.tooltip.linked_input_bus.private=Приватный канал не передается другим пользователям.
+ggfab.tooltip.linked_input_bus.private=Приватные каналы не передается другим пользователям.
 ggfab.tooltip.linked_input_bus.private.1=Если переключить канал, пока он последний, то все оставшиеся предметы выпадут!
 
 # Advanced Assembly Line tooltip
 ggfab.tt.advassline.machine_type=Сборочная линия, AAL
-ggfab.tt.advassline.structure.controller=Первый срез, 3-й слой
-ggfab.tt.advassline.structure.data_access_location=Любой корпус решётчатой машины НЕ на первом срезе
+ggfab.tt.advassline.structure.controller=Первая секция, слой 3
+ggfab.tt.advassline.structure.data_access_location=Любой вентиляционный корпус механизма, кроме первого слоя
 ggfab.tt.advassline.structure.energy_location=Любой корпус 4-го слоя
 ggfab.tt.advassline.structure.layer1_side_casing=Любой боковой корпус 1-го слоя
-ggfab.tt.advassline.structure.input_bus_location=Снизу по центру каждого среза
-ggfab.tt.advassline.structure.output_bus_location=Любой корпус 1-го слоя на последнем срезе
-ggfab.tt.advassline.structure.layer4=§f4-й слой: §7Пусто, Корпус машины из прочной стали, Пусто
-ggfab.tt.advassline.structure.layer3=§f3-й слой: §7Корпус решётчатой машины, Корпус машины-сборщика, Корпус решётчатой машины
-ggfab.tt.advassline.structure.layer2=§f2-й слой: §7Любое тированное стекло, Корпус сборочной линии, Любое тированное стекло
-ggfab.tt.advassline.structure.layer1=§f1-й слой: §7Корпус машины из прочной стали, Входной люк, Корпус машины из прочной стали
-ggfab.tt.advassline.structure.footer=Всего до 16 срезов, каждый добавляет 1 предмет в рецепте
+ggfab.tt.advassline.structure.input_bus_location=Нижний центр каждого слоя
+ggfab.tt.advassline.structure.output_bus_location=Любой корпус 1-го слоя на последнем секции
+ggfab.tt.advassline.structure.layer4=§fСлой 4: §7Пусто, прочный стальной корпус, пусто
+ggfab.tt.advassline.structure.layer3=§fСлой 3: §7Вентиляционный корпус, корпус сборочной машины, вентиляционный корпус
+ggfab.tt.advassline.structure.layer2=§fСлой 2: §7Стекло любого тира, корпус сборочной линии, стекло любого тира
+ggfab.tt.advassline.structure.layer1=§fСлой 1: §7Прочный стальной корпус, входной люк, прочный стальной корпус
+ggfab.tt.advassline.structure.footer=До 16 секций всего, каждая дополнительная секция позволяет добавить ещё 1 предмет в рецепты
 
 # Multiblocks
 gt.blockmachines.ggfab.machine.adv_assline.name=Продвинутая сборочная линия

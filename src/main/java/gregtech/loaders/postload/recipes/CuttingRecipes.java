@@ -300,37 +300,10 @@ public class CuttingRecipes implements Runnable {
             .eut(4)
             .addTo(cutterRecipes);
 
-        // From ProcessingCrop - cropLemon
-        GTValues.RA.stdBuilder()
-            .itemInputs(new OreDictItemStack("cropLemon", 1), ItemList.Shape_Slicer_Flat.get(0))
-            .itemOutputs(ItemList.Food_Sliced_Lemon.get(4L))
-            .duration(3 * SECONDS + 4 * TICKS)
-            .eut(4)
-            .addTo(cutterRecipes);
-
-        // From ProcessingCrop - cropTomato
-        GTValues.RA.stdBuilder()
-            .itemInputs(new OreDictItemStack("cropTomato", 1), ItemList.Shape_Slicer_Flat.get(0))
-            .itemOutputs(ItemList.Food_Sliced_Tomato.get(4L))
-            .duration(3 * SECONDS + 4 * TICKS)
-            .eut(4)
-            .addTo(cutterRecipes);
-
-        // From ProcessingCrop - cropCucumber
-        GTValues.RA.stdBuilder()
-            .itemInputs(new OreDictItemStack("cropCucumber", 1), ItemList.Shape_Slicer_Flat.get(0))
-            .itemOutputs(ItemList.Food_Sliced_Cucumber.get(4L))
-            .duration(3 * SECONDS + 4 * TICKS)
-            .eut(4)
-            .addTo(cutterRecipes);
-
-        // From ProcessingCrop - cropOnion
-        GTValues.RA.stdBuilder()
-            .itemInputs(new OreDictItemStack("cropOnion", 1), ItemList.Shape_Slicer_Flat.get(0))
-            .itemOutputs(ItemList.Food_Sliced_Onion.get(4L))
-            .duration(3 * SECONDS + 4 * TICKS)
-            .eut(4)
-            .addTo(cutterRecipes);
+        sliceCrop("cropLemon", ItemList.Food_Sliced_Lemon);
+        sliceCrop("cropTomato", ItemList.Food_Sliced_Tomato);
+        sliceCrop("cropCucumber", ItemList.Food_Sliced_Cucumber);
+        sliceCrop("cropOnion", ItemList.Food_Sliced_Onion);
 
         // From ProcessingStone - Concrete cutter
         GTValues.RA.stdBuilder()
@@ -598,5 +571,17 @@ public class CuttingRecipes implements Runnable {
             .metadata(GTRecipeConstants.CLEANROOM, cleanroomRequired)
             .addTo(cutterRecipes);
 
+    }
+
+    private static void sliceCrop(String crop, ItemList output) {
+        // An empty OreDictItemStack would leave just the non-consumable slicer in the recipe.
+        if (OreDictionary.getOres(crop, false)
+            .isEmpty()) return;
+        GTValues.RA.stdBuilder()
+            .itemInputs(new OreDictItemStack(crop, 1), ItemList.Shape_Slicer_Flat.get(0))
+            .itemOutputs(output.get(4L))
+            .duration(3 * SECONDS + 4 * TICKS)
+            .eut(4)
+            .addTo(cutterRecipes);
     }
 }

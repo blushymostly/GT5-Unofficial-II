@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
 
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.item.crafting.FurnaceRecipes;
@@ -24,6 +25,7 @@ import gregtech.api.enums.OreDictNames;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.VoltageIndex;
 import gregtech.api.interfaces.IItemContainer;
+import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
 import gregtech.api.metatileentity.implementations.MTECable;
 import gregtech.api.metatileentity.implementations.MTETieredMachineBlock;
 import gregtech.api.recipe.RecipeMap;
@@ -59,8 +61,17 @@ public final class IISProgression {
             "MTEItemDistributor"));
     private static final Set<Integer> TERMINAL_IDS = new HashSet<>();
     private static final Set<GTUtility.ItemId> DISABLED = new HashSet<>();
+    /** Registered machines with broken NEI names and no manufacturing route. */
+    private static final Set<GTUtility.ItemId> NAMELESS = new HashSet<>();
     private static final Pattern EXTRA_TIER = Pattern.compile("(?:^|_)(?:UHV|UEV|UIV|UMV|UXV|MAXV?)(?:_|$)");
     private static final Pattern EXTRA_CONDUCTOR = Pattern.compile("Superconductor(?:UEV|UIV|UMV)(?:Base)?");
+    private static final Pattern UNTRANSLATED_MACHINE_KEY = Pattern
+        .compile("^gt\\.blockmachines\\.[\\w.-]+\\.name$");
+    /** Registered machine metas hidden for broken NEI names (excludes unused/null slots). */
+    private static int lastNamelessRegisteredHidden;
+    /** Unused/null gt.blockmachines metas covered by the nameless NEI rule. */
+    private static int lastNamelessUnusedHidden;
+    private static boolean namelessHideRuleInstalled;
 
     private IISProgression() {}
 
@@ -160,6 +171,7 @@ public final class IISProgression {
         if (!hasItem(stack)) return false;
         if (DISABLED.contains(GTUtility.ItemId.createWithoutNBT(stack))) return true;
         if (IISContentPolicy.isDisabled(stack)) return true;
+        if (IISContentPolicy.isHighPressurePipe(stack)) return false;
         var data = GTOreDictUnificator.getItemData(stack);
         if (data == null || data.mMaterial == null) return false;
         Materials material = data.mMaterial.mMaterial;
@@ -477,5 +489,120 @@ public final class IISProgression {
     public static void hideDisabledItems() {
         collectDisabledItems();
         for (var id : DISABLED) codechicken.nei.api.API.hideItem(id.getItemStack());
+        hideNamelessMachines();
+    }
+
+    /**
+     * Hide {@code gt.blockmachines} metas that show as literal {@code .name} (unused/null MTE) or as raw untranslated
+     * keys, matching the disabled-item NEI hide path. Real craftable machines stay visible even if localization is
+     * temporarily broken.
+     *
+     * @return registered metas hidden for broken names (unused/null slots are counted separately)
+     */
+    public static int hideNamelessMachines() {
+        Item machineItem = machineItem();
+        NAMELESS.clear();
+        if (machineItem == null) {
+            lastNamelessRegisteredHidden = 0;
+            lastNamelessUnusedHidden = 0;
+            return 0;
+        }
+
+        Set<GTUtility.ItemId> craftable = collectCraftableMachines(machineItem);
+        List<ItemStack> kept = new ArrayList<>();
+        int registeredHidden = 0;
+        int unusedHidden = 0;
+
+        for (int id = 1; id < GregTechAPI.METATILEENTITIES.length; id++) {
+            IMetaTileEntity machine = GregTechAPI.METATILEENTITIES[id];
+            ItemStack stack = new ItemStack(machineItem, 1, id);
+            if (machine == null) {
+                unusedHidden++;
+                continue;
+            }
+            if (isDisabled(stack)) continue;
+            GTUtility.ItemId identity = GTUtility.ItemId.createWithoutNBT(stack);
+            if (isBrokenMachineName(machine) && !craftable.contains(identity)) {
+                registeredHidden++;
+                NAMELESS.add(identity);
+                codechicken.nei.api.API.hideItem(stack);
+                continue;
+            }
+            kept.add(stack);
+        }
+
+        codechicken.nei.api.API.setItemListEntries(machineItem, kept);
+        // One rule covers unused/null metas (literal ".name") and cached broken uncraftable names.
+        if (!namelessHideRuleInstalled) {
+            codechicken.nei.api.ItemInfo.hiddenItemsRules.filters.add(IISProgression::isNamelessMachine);
+            namelessHideRuleInstalled = true;
+        }
+        codechicken.nei.LayoutManager.markItemsDirty();
+
+        lastNamelessRegisteredHidden = registeredHidden;
+        lastNamelessUnusedHidden = unusedHidden;
+        return registeredHidden;
+    }
+
+    public static int lastNamelessRegisteredHidden() {
+        return lastNamelessRegisteredHidden;
+    }
+
+    public static int lastNamelessUnusedHidden() {
+        return lastNamelessUnusedHidden;
+    }
+
+    /** True for unused machine metas and uncraftable machines whose NEI name is {@code .name} / an untranslated key. */
+    public static boolean isNamelessMachine(ItemStack stack) {
+        if (!hasItem(stack)) return false;
+        Item machineItem = machineItem();
+        if (machineItem == null || stack.getItem() != machineItem) return false;
+
+        int meta = stack.getItemDamage();
+        if (meta < 0 || meta >= GregTechAPI.METATILEENTITIES.length) return true;
+        if (GregTechAPI.METATILEENTITIES[meta] == null) return true;
+        return NAMELESS.contains(GTUtility.ItemId.createWithoutNBT(stack));
+    }
+
+    private static Item machineItem() {
+        return GregTechAPI.sBlockMachines == null ? null : Item.getItemFromBlock(GregTechAPI.sBlockMachines);
+    }
+
+    private static boolean isBrokenMachineName(IMetaTileEntity machine) {
+        String local = machine.getLocalName();
+        if (!GTUtility.isStringValid(local) || ".name".equals(local)) return true;
+        String key = machine.getLocalNameKey();
+        if (local.equals(key)) return true;
+        return UNTRANSLATED_MACHINE_KEY.matcher(local)
+            .matches();
+    }
+
+    private static Set<GTUtility.ItemId> collectCraftableMachines(Item machineItem) {
+        Set<GTUtility.ItemId> craftable = new HashSet<>();
+        for (IRecipe recipe : CraftingManager.getInstance()
+            .getRecipeList()) {
+            addMachineIdentity(craftable, machineItem, recipe.getRecipeOutput());
+        }
+        for (RecipeMap<?> map : RecipeMap.ALL_RECIPE_MAPS.values()) {
+            for (GTRecipe recipe : map.getAllRecipes()) {
+                if (recipe.mOutputs == null) continue;
+                for (ItemStack output : recipe.mOutputs) addMachineIdentity(craftable, machineItem, output);
+            }
+        }
+        for (var recipe : GTRecipe.RecipeAssemblyLine.sAssemblylineRecipes) {
+            addMachineIdentity(craftable, machineItem, recipe.mOutput);
+        }
+        for (var recipe : TecTechRecipeMaps.researchableALRecipeList) {
+            addMachineIdentity(craftable, machineItem, recipe.mOutput);
+        }
+        FurnaceRecipes.smelting()
+            .getSmeltingList()
+            .values()
+            .forEach(output -> addMachineIdentity(craftable, machineItem, (ItemStack) output));
+        return craftable;
+    }
+
+    private static void addMachineIdentity(Set<GTUtility.ItemId> identities, Item machineItem, ItemStack stack) {
+        if (hasItem(stack) && stack.getItem() == machineItem) addIdentity(identities, stack);
     }
 }

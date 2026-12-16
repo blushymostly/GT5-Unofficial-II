@@ -3,15 +3,25 @@ package gregtech.common.iis;
 import static gregtech.api.recipe.RecipeMaps.assemblerRecipes;
 import static gregtech.api.util.GTOreDictUnificator.get;
 
+import java.util.List;
+
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.CraftingManager;
+import net.minecraft.item.crafting.IRecipe;
 
+import detrav.enums.IDDetraveMetaGeneratedTool01;
+import detrav.items.DetravMetaGeneratedTool01;
+import gregtech.api.GregTechAPI;
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
+import gregtech.api.enums.Mods;
+import gregtech.api.enums.OreDictNames;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.objects.OreDictItemStack;
 import gregtech.api.util.GTModHandler;
+import gregtech.api.util.GTRecipeBuilder;
 import gregtech.api.util.GTUtility;
 
 /** Manufacturing recipes for the IIS pack without NewHorizonsCoreMod. */
@@ -20,9 +30,52 @@ public final class IISManufacturingRecipes {
     private static final long CRAFTING_BITS = GTModHandler.RecipeBits.NOT_REMOVABLE
         | GTModHandler.RecipeBits.REVERSIBLE;
 
+    // GTTweaker cannot set cleanroom metadata. Match GTNH by output, including SoC and batch routes.
+    private static final List<ItemList> CLEANROOM_OUTPUTS = List.of(
+        ItemList.Circuit_Microprocessor,
+        ItemList.Circuit_Processor,
+        ItemList.Circuit_Computer,
+        ItemList.Tool_DataStick,
+        ItemList.Circuit_Data,
+        ItemList.Circuit_Elite,
+        ItemList.Circuit_Nanoprocessor,
+        ItemList.Circuit_Nanocomputer,
+        ItemList.Tool_DataOrb,
+        ItemList.Circuit_Elitenanocomputer,
+        ItemList.Circuit_Master,
+        ItemList.Circuit_Quantumprocessor,
+        ItemList.Circuit_Quantumcomputer,
+        ItemList.Circuit_Masterquantumcomputer,
+        ItemList.Circuit_Quantummainframe,
+        ItemList.Circuit_Crystalprocessor,
+        ItemList.Circuit_Crystalcomputer,
+        ItemList.Circuit_Ultimatecrystalcomputer,
+        ItemList.Circuit_Crystalmainframe,
+        ItemList.Circuit_Neuroprocessor,
+        ItemList.Circuit_Wetwarecomputer,
+        ItemList.Circuit_Wetwaresupercomputer,
+        ItemList.Energy_LapotronicOrb,
+        ItemList.Energy_LapotronicOrb2);
+
+    public static void applyCircuitCleanroom(GTRecipeBuilder builder) {
+        if (Mods.NewHorizonsCoreMod.isModLoaded() || builder.getItemOutputs() == null) return;
+        ItemStack output = builder.getItemOutput(0);
+        if (output == null) return;
+        for (ItemList item : CLEANROOM_OUTPUTS) {
+            if (item.hasBeenSet() && item.isStackEqual(output, false, true)) {
+                builder.requiresCleanRoom();
+                return;
+            }
+        }
+    }
+
     private IISManufacturingRecipes() {}
 
     public static void register() {
+        registerPowerHatches();
+        registerHighPressureMachines();
+        registerHighPressurePipes();
+        registerElectricProspectors();
         drill(ItemList.OilDrill1, ItemList.Hull_MV, Materials.Steel, Materials.MV, ItemList.Electric_Motor_MV);
         drill(ItemList.OilDrill2, ItemList.OilDrill1, Materials.Titanium, Materials.HV, ItemList.Electric_Motor_HV);
         drill(
@@ -66,8 +119,114 @@ public final class IISManufacturingRecipes {
                 'M', ItemList.Electric_Motor_MV, 'F', OrePrefixes.frameGt.get(Materials.Steel), 'V',
                 OrePrefixes.rotor.get(Materials.Steel) });
 
+        GTValues.RA.stdBuilder()
+            .itemInputs(Materials.WroughtIron.getPlates(6), get(OrePrefixes.frameGt, Materials.Iron, 1))
+            .itemOutputs(ItemList.Casing_Pyrolyse.get(2))
+            .duration(50)
+            .eut(16)
+            .addTo(assemblerRecipes);
         registerComponents();
+        IISProductionRecipes.register();
         IISHistoricalRecipes.register();
+        IISRailcraftRecipes.register();
+        IISCokeOvenRecipes.register();
+    }
+
+    /**
+     * ULV–MV keep original IIS hull+cable table crafts. HV–IV stay on assembler and LuV–UV on Assembly Line
+     * (stock GTNH paths); do not replace those with leftover table recipes that disagree with scanner/AL data.
+     * UHV/MAX energy and dynamo hatches stay on {@link IISProgression#registerTerminalRecipes()}.
+     */
+    private static void registerPowerHatches() {
+        Materials[] tableConductors = { Materials.Lead, Materials.Tin, Materials.Copper };
+        for (int tier = 0; tier < tableConductors.length; tier++) {
+            String suffix = GTValues.VN[tier];
+            ItemList hull = ItemList.valueOf("Hull_" + suffix);
+            ItemList energy = ItemList.valueOf("Hatch_Energy_" + suffix);
+            ItemList dynamo = ItemList.valueOf("Hatch_Dynamo_" + suffix);
+            Object conductor = OrePrefixes.cableGt01.get(tableConductors[tier]);
+            removePowerHatchCraftingRecipes(energy.get(1), dynamo.get(1));
+            craft(energy, "CM ", 'M', hull, 'C', conductor);
+            craft(dynamo, " MC", 'M', hull, 'C', conductor);
+        }
+        // Drop any leftover table crafts for HV–UV so NEI/scanner AL and assembler recipes are the real path.
+        for (int tier = 3; tier <= 8; tier++) {
+            String suffix = GTValues.VN[tier];
+            removePowerHatchCraftingRecipes(
+                ItemList.valueOf("Hatch_Energy_" + suffix)
+                    .get(1),
+                ItemList.valueOf("Hatch_Dynamo_" + suffix)
+                    .get(1));
+        }
+    }
+
+    private static void removePowerHatchCraftingRecipes(ItemStack energy, ItemStack dynamo) {
+        List<IRecipe> crafting = CraftingManager.getInstance()
+            .getRecipeList();
+        crafting.removeIf(recipe -> isHatch(recipe.getRecipeOutput(), energy, dynamo));
+    }
+
+    private static boolean isHatch(ItemStack stack, ItemStack energy, ItemStack dynamo) {
+        return stack != null && (GTUtility.areStacksEqual(stack, energy, true)
+            || GTUtility.areStacksEqual(stack, dynamo, true));
+    }
+
+    private static void registerHighPressureMachines() {
+        Object steelPipe = OrePrefixes.pipeSmall.get(Materials.Steel);
+        craft(ItemList.Hull_HP_Bricks, "PPP", "PhP", "BBB", 'P', OrePrefixes.plate.get(Materials.Steel),
+            'B', new ItemStack(Blocks.brick_block));
+        craft(ItemList.Machine_HP_Furnace, "XXX", "XMX", "XFX", 'M', ItemList.Hull_HP_Bricks,
+            'X', steelPipe, 'F', OreDictNames.craftingFurnace);
+        craft(ItemList.Machine_HP_Macerator, "DXD", "XMX", "PXP", 'M', ItemList.Hull_HP,
+            'X', steelPipe, 'P', OreDictNames.craftingPiston, 'D', OrePrefixes.gem.get(Materials.Diamond));
+        craft(ItemList.Machine_HP_Extractor, "XXX", "PMG", "XXX", 'M', ItemList.Hull_HP,
+            'X', steelPipe, 'P', OreDictNames.craftingPiston, 'G', new ItemStack(Blocks.glass));
+        craft(ItemList.Machine_HP_Hammer, "XPX", "XMX", "XAX", 'M', ItemList.Hull_HP,
+            'X', steelPipe, 'P', OreDictNames.craftingPiston, 'A', OreDictNames.craftingAnvil);
+        craft(ItemList.Machine_HP_Compressor, "XXX", "PMP", "XXX", 'M', ItemList.Hull_HP,
+            'X', steelPipe, 'P', OreDictNames.craftingPiston);
+        craft(ItemList.Machine_HP_AlloySmelter, "XXX", "FMF", "XXX", 'M', ItemList.Hull_HP_Bricks,
+            'X', steelPipe, 'F', OreDictNames.craftingFurnace);
+    }
+
+    private static void registerHighPressurePipes() {
+        highPressurePipe(OrePrefixes.pipeSmall, 5165, ItemList.Electric_Pump_EV.get(1), 300, 96);
+        highPressurePipe(OrePrefixes.pipeMedium, 5166, ItemList.Electric_Pump_IV.get(1), 400, 148);
+        highPressurePipe(OrePrefixes.pipeLarge, 5167, ItemList.Electric_Pump_IV.get(2), 600, 256);
+    }
+
+    private static void highPressurePipe(OrePrefixes prefix, int machineId, ItemStack pumps, int ticks, int voltage) {
+        GTValues.RA.stdBuilder()
+            .itemInputs(get(prefix, Materials.TungstenSteel, 1), pumps)
+            .itemOutputs(GregTechAPI.METATILEENTITIES[machineId].getStackForm(1))
+            .duration(ticks)
+            .eut(voltage)
+            .addTo(assemblerRecipes);
+    }
+
+    private static void registerElectricProspectors() {
+        electricProspector(IDDetraveMetaGeneratedTool01.ElectricProspectorScannerLuV, 6, 102_400_000L,
+            Materials.Iridium, Materials.LuV, ItemList.Sensor_LuV, ItemList.Energy_LapotronicOrb);
+        electricProspector(IDDetraveMetaGeneratedTool01.ElectricProspectorScannerZPM, 7, 409_600_000L,
+            Materials.Neutronium, Materials.ZPM, ItemList.Sensor_ZPM, ItemList.Energy_LapotronicOrb2);
+        electricProspector(IDDetraveMetaGeneratedTool01.ElectricProspectorScannerUV, 8, 1_638_400_000L,
+            Materials.Neutronium, Materials.UV, ItemList.Sensor_UV, ItemList.Energy_LapotronicOrb2);
+    }
+
+    private static void electricProspector(IDDetraveMetaGeneratedTool01 type, int tier, long capacity,
+        Materials body, Materials circuit, ItemList sensor, ItemList battery) {
+        ItemStack output = DetravMetaGeneratedTool01.INSTANCE.getToolWithStats(
+            type.ID, 1, body, Materials.TungstenSteel, new long[] { capacity, GTValues.V[tier], tier, -1L });
+        GTModHandler.addCraftingRecipe(
+            output,
+            CRAFTING_BITS,
+            new Object[] { "SCS", "PHP", " B ", 'S', sensor, 'C', OrePrefixes.circuit.get(circuit),
+                'P', OrePrefixes.plate.get(body), 'H', OrePrefixes.toolHeadDrill.get(Materials.StainlessSteel),
+                'B', battery });
+    }
+
+    private static void craft(ItemList output, Object... recipe) {
+        GTModHandler.addCraftingRecipe(output.get(1), CRAFTING_BITS, recipe);
     }
 
     private static void drill(ItemList output, ItemList controller, Materials frame, Materials circuit,

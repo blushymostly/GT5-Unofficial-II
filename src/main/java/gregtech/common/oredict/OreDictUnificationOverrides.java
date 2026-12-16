@@ -5,11 +5,9 @@ import static gregtech.api.enums.Mods.Avaritia;
 import static gregtech.api.enums.Mods.BartWorks;
 import static gregtech.api.enums.Mods.Botania;
 import static gregtech.api.enums.Mods.DraconicEvolution;
-import static gregtech.api.enums.Mods.EnderIO;
 import static gregtech.api.enums.Mods.GregTech;
 import static gregtech.api.enums.Mods.HardcoreEnderExpansion;
 import static gregtech.api.enums.Mods.MagicBees;
-import static gregtech.api.enums.Mods.ProjectRedCore;
 import static gregtech.api.enums.Mods.RandomThings;
 import static gregtech.api.enums.Mods.Thaumcraft;
 import static gregtech.api.enums.Mods.Translocator;
@@ -26,11 +24,9 @@ public final class OreDictUnificationOverrides {
     private static boolean unificationComplete = false;
 
     static {
-        add(GregTech.ID, "dustAlumina");
-        add(EnderIO.ID, "ingotDarkSteel");
+        add(GregTech.ID, "dustAlumina", "ingotAluminium", "ingotDarkSteel", "dustElectrotine", "gemFirestone");
         add(DraconicEvolution.ID, "dustDraconium");
         add(Thaumcraft.ID, "ingotThaumium", "ingotVoid", "nuggetThaumium", "nuggetVoid");
-        add(ProjectRedCore.ID, "dustElectrotine");
         add(Translocator.ID, "nuggetDiamond");
         add(HardcoreEnderExpansion.ID, "ingotHeeEndium");
         add(Avaritia.ID, "ingotCosmicNeutronium", "ingotInfinity");

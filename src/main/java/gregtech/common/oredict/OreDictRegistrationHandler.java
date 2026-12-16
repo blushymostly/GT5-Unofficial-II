@@ -206,6 +206,7 @@ public final class OreDictRegistrationHandler {
             case "shardOrder" -> GTOreDictUnificator.registerOre(OrePrefixes.gem, Materials.InfusedOrder, stack);
             case "shardEntropy" -> GTOreDictUnificator.registerOre(OrePrefixes.gem, Materials.InfusedEntropy, stack);
             case "itemRubber" -> GTOreDictUnificator.registerOre(OrePrefixes.ingot, Materials.Rubber, stack);
+            case "ingotAluminum" -> GTOreDictUnificator.registerOre(OrePrefixes.ingot, Materials.Aluminium, stack);
             case "compressedAluminum" -> GTOreDictUnificator
                 .registerOre(OrePrefixes.compressed, Materials.Aluminium, stack);
             default -> {
