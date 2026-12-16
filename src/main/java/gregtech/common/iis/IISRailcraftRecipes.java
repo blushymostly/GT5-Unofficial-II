@@ -1,6 +1,7 @@
 package gregtech.common.iis;
 
 import static gregtech.api.enums.Mods.Forestry;
+import static gregtech.api.enums.Mods.NotEnoughItems;
 import static gregtech.api.enums.Mods.Railcraft;
 import static gregtech.api.recipe.RecipeMaps.assemblerRecipes;
 import static gregtech.api.util.GTModHandler.getModItem;
@@ -62,11 +63,16 @@ final class IISRailcraftRecipes {
     }
 
     /**
-     * Railcraft Coke Oven Brick (alpha 7) — wipe every table craft. Progression uses the GregTech
-     * Coke Oven ({@link IISCokeOvenRecipes}); leftover RC bricks convert shapeless to GT bricks.
+     * Railcraft Coke Oven Brick (alpha 7) — wipe every table craft and hide from NEI. Progression
+     * uses the GregTech Coke Oven ({@link IISCokeOvenRecipes}); leftover RC bricks convert
+     * shapeless to GT bricks.
      */
     private static void clearRailcraftCokeOvenBricks() {
-        forceClearTableCrafts(getModItem(Railcraft.ID, "machine.alpha", 1L, 7));
+        ItemStack rcBrick = getModItem(Railcraft.ID, "machine.alpha", 1L, 7);
+        forceClearTableCrafts(rcBrick);
+        if (rcBrick != null && NotEnoughItems.isModLoaded()) {
+            codechicken.nei.api.API.hideItem(rcBrick);
+        }
     }
 
     /** Low/high-pressure boiler tanks — CoreMod shaped path (assembler already in AssemblerRecipes). */

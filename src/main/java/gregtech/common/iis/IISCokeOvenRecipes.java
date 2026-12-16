@@ -1,5 +1,7 @@
 package gregtech.common.iis;
 
+import static gregtech.api.enums.Mods.Railcraft;
+import static gregtech.api.enums.Mods.TinkerConstruct;
 import static gregtech.api.recipe.RecipeMaps.extractorRecipes;
 import static gregtech.api.util.GTModHandler.getModItem;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
@@ -18,8 +20,9 @@ import gregtech.api.util.GTModHandler;
 /**
  * GTNH-style GregTech Coke Oven crafts for IIS (no NewHorizonsCoreMod).
  * <p>
- * Progression uses GT controller / casings / hatch. Railcraft coke-oven bricks
- * ({@code machine.alpha:7}) are cleared as a build path and only convert into GT bricks.
+ * Progression uses GT controller / casings / hatch. Brick path mirrors CoreMod:
+ * wooden brick form → unfired coke oven bricks → furnace → fired bricks. Railcraft
+ * {@code machine.alpha:7} table crafts are cleared elsewhere; leftovers convert to GT bricks.
  */
 final class IISCokeOvenRecipes {
 
@@ -34,13 +37,33 @@ final class IISCokeOvenRecipes {
         railcraftConversion();
     }
 
-    /** Unfired clay+sand bricks → smelted GT coke oven bricks. Stick stands in for CoreMod wooden form. */
+    /**
+     * GTNH CoreMod pattern: knife + wood → Wooden Brick Form; clay+sand+form → unfired ×3;
+     * smelt unfired → fired; 2×2 fired → casing.
+     */
     private static void bricks() {
+        // Knife + plank (IIS has no TiC blank pattern by default; TiC path added when present).
+        GTModHandler.addCraftingRecipe(
+            IISCokeOvenItems.woodenForm(1),
+            CRAFT,
+            new Object[] { "k", "P", 'P', OrePrefixes.plank.get(Materials.Wood) });
+
+        if (TinkerConstruct.isModLoaded()) {
+            ItemStack blankPattern = getModItem(TinkerConstruct.ID, "blankPattern", 1L, 0);
+            if (blankPattern != null) {
+                // GTNH CoreMod path when TiC is present.
+                GTModHandler.addCraftingRecipe(
+                    IISCokeOvenItems.woodenForm(1),
+                    CRAFT,
+                    new Object[] { "k", "P", 'P', blankPattern });
+            }
+        }
+
         GTModHandler.addCraftingRecipe(
             IISCokeOvenItems.unfired(3),
             CRAFT,
             new Object[] { "CCC", "SFS", "SSS", 'C', new ItemStack(Items.clay_ball), 'S',
-                new ItemStack(Blocks.sand), 'F', new ItemStack(Items.stick) });
+                new ItemStack(Blocks.sand), 'F', IISCokeOvenItems.woodenFormAny() });
 
         GTModHandler.addSmeltingRecipe(IISCokeOvenItems.unfired(1), IISCokeOvenItems.brick(1));
 
@@ -76,7 +99,7 @@ final class IISCokeOvenRecipes {
     /** Deprecated Railcraft coke-oven brick → 4 GT bricks (one-way migration). */
     private static void railcraftConversion() {
         if (!Mods.Railcraft.isModLoaded()) return;
-        ItemStack rcBrick = getModItem(Mods.Railcraft.ID, "machine.alpha", 1L, 7);
+        ItemStack rcBrick = getModItem(Railcraft.ID, "machine.alpha", 1L, 7);
         if (rcBrick == null) return;
 
         GTModHandler.addShapelessCraftingRecipe(

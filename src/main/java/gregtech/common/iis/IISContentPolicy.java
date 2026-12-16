@@ -348,6 +348,11 @@ public final class IISContentPolicy {
             seed(unfired, "GregTech unfired coke oven brick");
             roots.add(brick);
             roots.add(unfired);
+            if (IISCokeOvenItems.woodenBrickForm != null) {
+                String form = key(IISCokeOvenItems.woodenForm(1));
+                seed(form, "GregTech wooden brick form for coke oven bricks");
+                roots.add(form);
+            }
         }
         for (var item : gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.values()) {
             if (item.hasBeenSet() && switch (item) {
