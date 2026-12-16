@@ -3,13 +3,12 @@ package gregtech.common.iis;
 import static gregtech.api.recipe.RecipeMaps.assemblerRecipes;
 import static gregtech.api.util.GTOreDictUnificator.get;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.init.Blocks;
+import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.item.crafting.IRecipe;
-import net.minecraft.item.ItemStack;
 
 import detrav.enums.IDDetraveMetaGeneratedTool01;
 import detrav.items.DetravMetaGeneratedTool01;
@@ -21,9 +20,7 @@ import gregtech.api.enums.Mods;
 import gregtech.api.enums.OreDictNames;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.objects.OreDictItemStack;
-import gregtech.api.recipe.RecipeMap;
 import gregtech.api.util.GTModHandler;
-import gregtech.api.util.GTRecipe;
 import gregtech.api.util.GTRecipeBuilder;
 import gregtech.api.util.GTUtility;
 
@@ -134,35 +131,38 @@ public final class IISManufacturingRecipes {
         IISRailcraftRecipes.register();
     }
 
-    /** ULV through UV use the original IIS hull and single cable, except the fourfold UV wire. */
+    /**
+     * ULV–MV keep original IIS hull+cable table crafts. HV–IV stay on assembler and LuV–UV on Assembly Line
+     * (stock GTNH paths); do not replace those with leftover table recipes that disagree with scanner/AL data.
+     * UHV/MAX energy and dynamo hatches stay on {@link IISProgression#registerTerminalRecipes()}.
+     */
     private static void registerPowerHatches() {
-        Materials[] conductors = { Materials.Lead, Materials.Tin, Materials.Copper, Materials.Gold,
-            Materials.Aluminium, Materials.Tungsten, Materials.VanadiumGallium, Materials.Naquadah,
-            Materials.NaquadahAlloy };
-        for (int tier = 0; tier < conductors.length; tier++) {
+        Materials[] tableConductors = { Materials.Lead, Materials.Tin, Materials.Copper };
+        for (int tier = 0; tier < tableConductors.length; tier++) {
             String suffix = GTValues.VN[tier];
             ItemList hull = ItemList.valueOf("Hull_" + suffix);
             ItemList energy = ItemList.valueOf("Hatch_Energy_" + suffix);
             ItemList dynamo = ItemList.valueOf("Hatch_Dynamo_" + suffix);
-            OrePrefixes prefix = tier == 8 ? OrePrefixes.wireGt04 : OrePrefixes.cableGt01;
-            Object conductor = prefix.get(conductors[tier]);
-            removePowerHatchRecipes(energy.get(1), dynamo.get(1));
+            Object conductor = OrePrefixes.cableGt01.get(tableConductors[tier]);
+            removePowerHatchCraftingRecipes(energy.get(1), dynamo.get(1));
             craft(energy, "CM ", 'M', hull, 'C', conductor);
             craft(dynamo, " MC", 'M', hull, 'C', conductor);
         }
+        // Drop any leftover table crafts for HV–UV so NEI/scanner AL and assembler recipes are the real path.
+        for (int tier = 3; tier <= 8; tier++) {
+            String suffix = GTValues.VN[tier];
+            removePowerHatchCraftingRecipes(
+                ItemList.valueOf("Hatch_Energy_" + suffix)
+                    .get(1),
+                ItemList.valueOf("Hatch_Dynamo_" + suffix)
+                    .get(1));
+        }
     }
 
-    private static void removePowerHatchRecipes(ItemStack energy, ItemStack dynamo) {
-        List<IRecipe> crafting = CraftingManager.getInstance().getRecipeList();
+    private static void removePowerHatchCraftingRecipes(ItemStack energy, ItemStack dynamo) {
+        List<IRecipe> crafting = CraftingManager.getInstance()
+            .getRecipeList();
         crafting.removeIf(recipe -> isHatch(recipe.getRecipeOutput(), energy, dynamo));
-        for (var map : RecipeMap.ALL_RECIPE_MAPS.values()) {
-            var removed = new ArrayList<GTRecipe>();
-            for (GTRecipe recipe : map.getAllRecipes()) {
-                if (!recipe.mFakeRecipe && recipe.mOutputs.length == 1
-                    && isHatch(recipe.mOutputs[0], energy, dynamo)) removed.add(recipe);
-            }
-            if (!removed.isEmpty()) map.getBackend().removeRecipes(removed);
-        }
     }
 
     private static boolean isHatch(ItemStack stack, ItemStack energy, ItemStack dynamo) {
