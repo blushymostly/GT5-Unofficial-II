@@ -15,6 +15,8 @@ public final class IISWoodenBrickForm extends Item {
         setMaxDamage(MAX_DURABILITY);
         setMaxStackSize(1);
         setNoRepair();
+        // Vanilla/Forge crafting returns the form via container-item hooks.
+        setContainerItem(this);
     }
 
     @Override

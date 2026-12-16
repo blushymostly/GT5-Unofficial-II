@@ -5,6 +5,7 @@ import static gregtech.api.enums.Mods.TinkerConstruct;
 import static gregtech.api.recipe.RecipeMaps.extractorRecipes;
 import static gregtech.api.util.GTModHandler.getModItem;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
+import static gregtech.api.util.GTRecipeBuilder.WILDCARD;
 
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -21,8 +22,10 @@ import gregtech.api.util.GTModHandler;
  * GTNH-style GregTech Coke Oven crafts for IIS (no NewHorizonsCoreMod).
  * <p>
  * Progression uses GT controller / casings / hatch. Brick path mirrors CoreMod:
- * wooden brick form → unfired coke oven bricks → furnace → fired bricks. Railcraft
- * {@code machine.alpha:7} table crafts are cleared elsewhere; leftovers convert to GT bricks.
+ * wooden brick form → unfired coke oven bricks → furnace → fired bricks. The
+ * knife + {@code plankWood} form craft is the primary path and does <b>not</b>
+ * require Tinkers Construct. Railcraft {@code machine.alpha:7} table crafts are
+ * cleared elsewhere; leftovers convert to GT bricks.
  */
 final class IISCokeOvenRecipes {
 
@@ -32,42 +35,31 @@ final class IISCokeOvenRecipes {
     private IISCokeOvenRecipes() {}
 
     static void register() {
+        if (IISCokeOvenItems.woodenBrickForm == null || IISCokeOvenItems.unfiredCokeOvenBrick == null
+            || IISCokeOvenItems.cokeOvenBrick == null) {
+            return;
+        }
         bricks();
         multiblockParts();
         railcraftConversion();
     }
 
     /**
-     * GTNH CoreMod pattern: knife + wood → Wooden Brick Form; clay+sand+form → unfired ×3;
-     * smelt unfired → fired; 2×2 fired → casing.
+     * GTNH CoreMod pattern: knife + plankWood → Wooden Brick Form (no TiC);
+     * clay+sand+form → unfired ×3; smelt → fired; 2×2 fired → casing.
      */
     private static void bricks() {
-        // Knife + plank (IIS has no TiC blank pattern by default; TiC path added when present).
-        GTModHandler.addCraftingRecipe(
-            IISCokeOvenItems.woodenForm(1),
-            CRAFT,
-            new Object[] { "k", "P", 'P', OrePrefixes.plank.get(Materials.Wood) });
+        woodenBrickFormCrafts();
 
-        if (TinkerConstruct.isModLoaded()) {
-            ItemStack blankPattern = getModItem(TinkerConstruct.ID, "blankPattern", 1L, 0);
-            if (blankPattern != null) {
-                // GTNH CoreMod path when TiC is present.
-                GTModHandler.addCraftingRecipe(
-                    IISCokeOvenItems.woodenForm(1),
-                    CRAFT,
-                    new Object[] { "k", "P", 'P', blankPattern });
-            }
-        }
-
+        // Form is a durable container (WILDCARD matches any damage; returned +1).
         GTModHandler.addCraftingRecipe(
             IISCokeOvenItems.unfired(3),
             CRAFT,
             new Object[] { "CCC", "SFS", "SSS", 'C', new ItemStack(Items.clay_ball), 'S',
-                new ItemStack(Blocks.sand), 'F', IISCokeOvenItems.woodenFormAny() });
+                new ItemStack(Blocks.sand, 1, WILDCARD), 'F', IISCokeOvenItems.woodenFormAny() });
 
         GTModHandler.addSmeltingRecipe(IISCokeOvenItems.unfired(1), IISCokeOvenItems.brick(1));
 
-        // 4 bricks → casing block used by the multiblock shell
         GTModHandler.addCraftingRecipe(
             ItemList.CokeOvenCasing.get(1),
             CRAFT,
@@ -79,6 +71,34 @@ final class IISCokeOvenRecipes {
             .duration(15 * SECONDS)
             .eut(2)
             .addTo(extractorRecipes);
+    }
+
+    /**
+     * Primary (always): GT knife + any {@code plankWood}. Optional TiC blank-pattern
+     * path is additive only when TConstruct is loaded.
+     */
+    private static void woodenBrickFormCrafts() {
+        // Ore-dict planks — works with vanilla / Forestry / etc. Without TiC.
+        GTModHandler.addCraftingRecipe(
+            IISCokeOvenItems.woodenForm(1),
+            CRAFT,
+            new Object[] { "k", "P", 'P', "plankWood" });
+
+        // Explicit vanilla planks (any meta) so the form craft cannot vanish if ore-dict
+        // resolution is delayed or filtered.
+        GTModHandler.addCraftingRecipe(
+            IISCokeOvenItems.woodenForm(1),
+            CRAFT,
+            new Object[] { "k", "P", 'P', new ItemStack(Blocks.planks, 1, WILDCARD) });
+
+        if (!TinkerConstruct.isModLoaded()) return;
+        ItemStack blankPattern = getModItem(TinkerConstruct.ID, "blankPattern", 1L, 0);
+        if (blankPattern == null) return;
+        // GTNH CoreMod alternate when TiC is present (IIS ships TiC disabled).
+        GTModHandler.addCraftingRecipe(
+            IISCokeOvenItems.woodenForm(1),
+            CRAFT,
+            new Object[] { "k", "P", 'P', blankPattern });
     }
 
     private static void multiblockParts() {
