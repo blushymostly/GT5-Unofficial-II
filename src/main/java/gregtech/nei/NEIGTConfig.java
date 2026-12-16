@@ -230,7 +230,9 @@ public class NEIGTConfig implements IConfigureNEI {
     }
 
     private void hideItems() {
-        API.addItemFilter(() -> stack -> !gregtech.common.iis.IISProgression.isDisabled(stack));
+        API.addItemFilter(
+            () -> stack -> !gregtech.common.iis.IISProgression.isDisabled(stack)
+                && !gregtech.common.iis.IISProgression.isNamelessMachine(stack));
         gregtech.common.iis.IISProgression.hideDisabledItems();
         GTOreAdapter.INSTANCE.hideOres();
     }
