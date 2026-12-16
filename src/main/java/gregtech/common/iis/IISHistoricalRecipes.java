@@ -154,6 +154,7 @@ final class IISHistoricalRecipes {
             railcraftCircuit(ItemList.SignalCircuit, "yellow");
         }
         IISMechanicalArmorRecipes.register();
+        IISQuantumSuitRecipes.register();
         GTModHandler.addShapelessCraftingRecipe(
             ItemList.Cover_RedstoneTransmitterInternal.get(1),
             new Object[] { ItemList.Cover_RedstoneTransmitter });
