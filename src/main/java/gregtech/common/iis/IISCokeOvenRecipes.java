@@ -9,21 +9,20 @@ import static gregtech.api.util.GTRecipeBuilder.WILDCARD;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.oredict.OreDictionary;
 
+import cpw.mods.fml.common.registry.GameRegistry;
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.Mods;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.util.GTModHandler;
+import gregtech.api.util.GTOreDictUnificator;
 
 /**
- * IIS GregTech Coke Oven brick crafts (dreamcraft item ids for Faithful; no CoreMod/TiC).
- * <p>
- * Historical Ideal Industrial brick path (hammer + sand + iron rods + clay/coal/charcoal dust)
- * is restored onto {@code dreamcraft:CokeOvenBrick}. A wooden-form mold path uses the same
- * IIS dust materials (clay dust + sand → unfired → furnace), not bare GTNH clay-ball crafts.
- * Wet sandy brick → furnace remains in {@code scripts/RailCraft.zs}.
+ * IIS GregTech Coke Oven brick crafts. Items are {@code gregtech:CokeOvenBrick} etc. (MT-safe);
+ * textures remain dreamcraft for Faithful. Historical hammer paths + clay-dust mold (no TiC).
  */
 final class IISCokeOvenRecipes {
 
@@ -58,22 +57,44 @@ final class IISCokeOvenRecipes {
     }
 
     /**
-     * IIS mold: clay dust + sand + wooden form → unfired ×3 (form returned damaged), then
-     * furnace → fired. Uses dustClay like the historical hammer binder, not GTNH clay balls.
+     * Clay dust (IIS) or clay balls + sand + wooden form → unfired ×3; furnace → fired.
+     * Furnace registered via both GT helper and {@link GameRegistry#addSmelting} so NEI/MT see it.
      */
     private static void moldUnfiredBricks() {
+        ItemStack form = IISCokeOvenItems.woodenFormAny();
+        ItemStack sand = new ItemStack(Blocks.sand, 1, OreDictionary.WILDCARD_VALUE);
+
+        // Primary IIS: dustClay (same binder family as hammer crafts).
         GTModHandler.addCraftingRecipe(
             IISCokeOvenItems.unfired(3),
             CRAFT,
-            new Object[] { "CCC", "SFS", "SSS", 'C', OrePrefixes.dust.get(Materials.Clay), 'S',
-                new ItemStack(Blocks.sand, 1, WILDCARD), 'F', IISCokeOvenItems.woodenFormAny() });
+            new Object[] { "CCC", "SFS", "SSS", 'C', "dustClay", 'S', sand, 'F', form });
 
-        GTModHandler.addSmeltingRecipe(IISCokeOvenItems.unfired(1), IISCokeOvenItems.brick(1));
+        // Fallback: vanilla clay balls if dustClay is filtered at craft time.
+        GTModHandler.addCraftingRecipe(
+            IISCokeOvenItems.unfired(3),
+            CRAFT,
+            new Object[] { "CCC", "SFS", "SSS", 'C', new ItemStack(Items.clay_ball), 'S', sand, 'F', form });
+
+        // Explicit ItemData path when ore-dict resolve is delayed.
+        ItemStack clayDust = GTOreDictUnificator.get(OrePrefixes.dust, Materials.Clay, 1L);
+        if (clayDust != null) {
+            GTModHandler.addCraftingRecipe(
+                IISCokeOvenItems.unfired(3),
+                CRAFT,
+                new Object[] { "CCC", "SFS", "SSS", 'C', clayDust, 'S', new ItemStack(Blocks.sand), 'F',
+                    IISCokeOvenItems.woodenForm(1) });
+        }
+
+        ItemStack unfired = IISCokeOvenItems.unfired(1);
+        ItemStack fired = IISCokeOvenItems.brick(1);
+        GTModHandler.addSmeltingRecipe(unfired, fired);
+        // Belt-and-suspenders for NEI furnace handler / other mods wiping GT furnace map.
+        GameRegistry.addSmelting(unfired, fired.copy(), 0.1F);
     }
 
     /**
-     * Historical IIS table crafts (formerly Railcraft alpha:7 hammer paths), retargeted to
-     * {@code dreamcraft:CokeOvenBrick}: clay→1, coal→2, charcoal→4.
+     * Historical IIS table crafts: clay→1, coal→2, charcoal→4 fired bricks.
      */
     private static void historicalHammerBricks() {
         ItemStack sand = new ItemStack(Blocks.sand, 1, 0);
@@ -82,18 +103,15 @@ final class IISCokeOvenRecipes {
         GTModHandler.addCraftingRecipe(
             IISCokeOvenItems.brick(1),
             CRAFT,
-            new Object[] { "SSS", "IhI", "SDS", 'S', sand, 'I', ironRod, 'D',
-                OrePrefixes.dust.get(Materials.Clay) });
+            new Object[] { "SSS", "IhI", "SDS", 'S', sand, 'I', ironRod, 'D', "dustClay" });
         GTModHandler.addCraftingRecipe(
             IISCokeOvenItems.brick(2),
             CRAFT,
-            new Object[] { "SSS", "IhI", "SDS", 'S', sand, 'I', ironRod, 'D',
-                OrePrefixes.dust.get(Materials.Coal) });
+            new Object[] { "SSS", "IhI", "SDS", 'S', sand, 'I', ironRod, 'D', "dustCoal" });
         GTModHandler.addCraftingRecipe(
             IISCokeOvenItems.brick(4),
             CRAFT,
-            new Object[] { "SSS", "IhI", "SDS", 'S', sand, 'I', ironRod, 'D',
-                OrePrefixes.dust.get(Materials.Charcoal) });
+            new Object[] { "SSS", "IhI", "SDS", 'S', sand, 'I', ironRod, 'D', "dustCharcoal" });
     }
 
     private static void casingAndExtract() {
@@ -125,7 +143,6 @@ final class IISCokeOvenRecipes {
                 OrePrefixes.pipeMedium.get(Materials.Bronze) });
     }
 
-    /** Deprecated Railcraft coke-oven brick → 4 GT bricks (one-way migration). */
     private static void railcraftConversion() {
         if (!Mods.Railcraft.isModLoaded()) return;
         ItemStack rcBrick = getModItem(Railcraft.ID, "machine.alpha", 1L, 7);
