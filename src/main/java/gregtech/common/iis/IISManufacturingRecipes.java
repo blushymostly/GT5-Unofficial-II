@@ -100,7 +100,8 @@ public final class IISManufacturingRecipes {
         coil(ItemList.Casing_Coil_Cupronickel, Materials.Cupronickel);
         coil(ItemList.Casing_Coil_Kanthal, Materials.Kanthal);
         coil(ItemList.Casing_Coil_Nichrome, Materials.Nichrome);
-        coil(ItemList.Casing_Coil_TungstenSteel, Materials.TungstenSteel);
+        // ItemList keeps the legacy TungstenSteel id; display/lang/recycling use TPV-Alloy (GTNH #1622).
+        coil(ItemList.Casing_Coil_TungstenSteel, Materials.TPV);
         coil(ItemList.Casing_Coil_HSSG, Materials.HSSG);
         coil(ItemList.Casing_Coil_Naquadah, Materials.Naquadah);
         coil(ItemList.Casing_Coil_NaquadahAlloy, Materials.NaquadahAlloy);
