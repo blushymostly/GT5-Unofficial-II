@@ -4,7 +4,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
 /**
- * GTNH CoreMod {@code WoodenBrickForm} stand-in for IIS (no dreamcraft dependency).
+ * GTNH CoreMod {@code dreamcraft:WoodenBrickForm} stand-in for IIS.
  * Durable crafting container: returned with +1 damage until broken.
  */
 public final class IISWoodenBrickForm extends Item {

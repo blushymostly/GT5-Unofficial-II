@@ -11,9 +11,16 @@ import gregtech.api.enums.Mods;
 import gregtech.api.util.GTLanguageManager;
 
 /**
- * Minimal GTNH CoreMod coke-oven brick / wooden form items for IIS (no dreamcraft dependency).
+ * GTNH CoreMod coke-oven brick / wooden form items for IIS.
+ * <p>
+ * Registry and texture names match NewHorizonsCoreMod ({@code dreamcraft:CokeOvenBrick},
+ * {@code dreamcraft:itemCokeOvenBrick}, …) so GTNH Faithful / FTI packs map automatically.
+ * When CoreMod is present, bind to its items instead of registering duplicates.
  */
 public final class IISCokeOvenItems {
+
+    /** Same as {@link Mods.ModIDs#NEW_HORIZONS_CORE_MOD}. */
+    public static final String DREAMCRAFT = Mods.ModIDs.NEW_HORIZONS_CORE_MOD;
 
     public static Item cokeOvenBrick;
     public static Item unfiredCokeOvenBrick;
@@ -22,26 +29,33 @@ public final class IISCokeOvenItems {
     private IISCokeOvenItems() {}
 
     public static void register() {
-        cokeOvenBrick = new Item().setUnlocalizedName("iis.coke_oven_brick")
-            .setTextureName("gregtech:iis_coke_oven_brick")
+        if (Mods.NewHorizonsCoreMod.isModLoaded()) {
+            cokeOvenBrick = GameRegistry.findItem(DREAMCRAFT, "CokeOvenBrick");
+            unfiredCokeOvenBrick = GameRegistry.findItem(DREAMCRAFT, "UnfiredCokeOvenBrick");
+            woodenBrickForm = GameRegistry.findItem(DREAMCRAFT, "WoodenBrickForm");
+            return;
+        }
+
+        // NHItemList: unlocalizedName = name; texture = dreamcraft:item{name}; registerItem(item, name).
+        cokeOvenBrick = new Item().setUnlocalizedName("CokeOvenBrick")
+            .setTextureName(DREAMCRAFT + ":itemCokeOvenBrick")
             .setCreativeTab(GregTechAPI.TAB_GREGTECH)
             .setMaxStackSize(64);
-        unfiredCokeOvenBrick = new Item().setUnlocalizedName("iis.unfired_coke_oven_brick")
-            .setTextureName("gregtech:iis_unfired_coke_oven_brick")
+        unfiredCokeOvenBrick = new Item().setUnlocalizedName("UnfiredCokeOvenBrick")
+            .setTextureName(DREAMCRAFT + ":itemUnfiredCokeOvenBrick")
             .setCreativeTab(GregTechAPI.TAB_GREGTECH)
             .setMaxStackSize(64);
-        woodenBrickForm = new IISWoodenBrickForm().setUnlocalizedName("iis.wooden_brick_form")
-            .setTextureName("gregtech:iis_wooden_brick_form")
+        woodenBrickForm = new IISWoodenBrickForm().setUnlocalizedName("WoodenBrickForm")
+            .setTextureName(DREAMCRAFT + ":itemWoodenBrickForm")
             .setCreativeTab(GregTechAPI.TAB_GREGTECH);
 
-        GameRegistry.registerItem(cokeOvenBrick, "iis_coke_oven_brick", Mods.GregTech.ID);
-        GameRegistry.registerItem(unfiredCokeOvenBrick, "iis_unfired_coke_oven_brick", Mods.GregTech.ID);
-        GameRegistry.registerItem(woodenBrickForm, "iis_wooden_brick_form", Mods.GregTech.ID);
+        GameRegistry.registerItem(cokeOvenBrick, "CokeOvenBrick", DREAMCRAFT);
+        GameRegistry.registerItem(unfiredCokeOvenBrick, "UnfiredCokeOvenBrick", DREAMCRAFT);
+        GameRegistry.registerItem(woodenBrickForm, "WoodenBrickForm", DREAMCRAFT);
 
-        GTLanguageManager.addStringLocalization("item.iis.coke_oven_brick.name", "Coke Oven Brick");
-        GTLanguageManager
-            .addStringLocalization("item.iis.unfired_coke_oven_brick.name", "Unfired Coke Oven Brick");
-        GTLanguageManager.addStringLocalization("item.iis.wooden_brick_form.name", "Wooden Brick Form");
+        GTLanguageManager.addStringLocalization("item.CokeOvenBrick.name", "Coke Oven Brick");
+        GTLanguageManager.addStringLocalization("item.UnfiredCokeOvenBrick.name", "Unfired Coke Oven Brick");
+        GTLanguageManager.addStringLocalization("item.WoodenBrickForm.name", "Wooden Form (Brick)");
     }
 
     public static ItemStack brick(long amount) {

@@ -37,6 +37,7 @@ craftingtweaks
 custommainmenu
 customoregen
 detravscannermod
+dreamcraft
 duradisplay
 embeddium
 endercore

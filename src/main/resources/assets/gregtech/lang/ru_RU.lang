@@ -9158,9 +9158,9 @@ gt.blockcasings11.6.name=Предметный полый корпус из по�
 gt.blockcasings11.7.name=Предметный полый корпус из чёрного плутония
 
 gt.blockcasings12.0.name=Кирпичи коксовой печи
-item.iis.coke_oven_brick.name=Кирпич коксовой печи
-item.iis.unfired_coke_oven_brick.name=Необожжённый кирпич коксовой печи
-item.iis.wooden_brick_form.name=Деревянная форма для кирпичей
+item.CokeOvenBrick.name=Кирпич коксовой печи
+item.UnfiredCokeOvenBrick.name=Необожжённый кирпич коксовой печи
+item.WoodenBrickForm.name=Деревянная форма (кирпич)
 gt.blockcasings12.1.name=Сетчатый интерфейсный корпус наночипов
 gt.blockcasings12.2.name=Укреплённый корпус наночипов
 gt.blockcasings12.3.name=Вычислительный матричный корпус наночипов
