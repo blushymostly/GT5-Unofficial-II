@@ -147,9 +147,8 @@ public final class IISManufacturingRecipes {
      * UHV/MAX ordinary hatches stay on {@link IISProgression#registerTerminalRecipes()}.
      */
     private static void registerPowerHatches() {
-        Materials[] conductors = { Materials.Lead, Materials.Tin, Materials.Copper, Materials.Gold,
-            Materials.Aluminium, Materials.Tungsten, Materials.VanadiumGallium, Materials.Naquadah,
-            Materials.NaquadahAlloy };
+        Materials[] conductors = { Materials.Lead, Materials.Tin, Materials.Copper, Materials.Gold, Materials.Aluminium,
+            Materials.Tungsten, Materials.VanadiumGallium, Materials.Naquadah, Materials.NaquadahAlloy };
         for (int tier = 0; tier < conductors.length; tier++) {
             String suffix = GTValues.VN[tier];
             ItemList hull = ItemList.valueOf("Hull_" + suffix);
@@ -181,8 +180,7 @@ public final class IISManufacturingRecipes {
         }
         GTRecipe.RecipeAssemblyLine.sAssemblylineRecipes
             .removeIf(recipe -> isOrdinaryHatch(recipe.mOutput, energy, dynamo));
-        TecTechRecipeMaps.researchableALRecipeList
-            .removeIf(recipe -> isOrdinaryHatch(recipe.mOutput, energy, dynamo));
+        TecTechRecipeMaps.researchableALRecipeList.removeIf(recipe -> isOrdinaryHatch(recipe.mOutput, energy, dynamo));
     }
 
     private static boolean isOrdinaryHatch(ItemStack stack, ItemStack energy, ItemStack dynamo) {

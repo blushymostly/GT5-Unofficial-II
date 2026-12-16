@@ -165,13 +165,11 @@ final class IISProductionRecipes {
     }
 
     private static void registerKanthal() {
-        blast(60 * SECONDS, (int) TierEU.RECIPE_HV, 1_800)
-            .itemInputs(get(OrePrefixes.dust, Materials.Kanthal, 1))
+        blast(60 * SECONDS, (int) TierEU.RECIPE_HV, 1_800).itemInputs(get(OrePrefixes.dust, Materials.Kanthal, 1))
             .circuit(1)
             .itemOutputs(get(OrePrefixes.ingotHot, Materials.Kanthal, 1))
             .addTo(blastFurnaceRecipes);
-        blast(45 * SECONDS, (int) TierEU.RECIPE_HV, 1_800)
-            .itemInputs(get(OrePrefixes.dust, Materials.Kanthal, 1))
+        blast(45 * SECONDS, (int) TierEU.RECIPE_HV, 1_800).itemInputs(get(OrePrefixes.dust, Materials.Kanthal, 1))
             .circuit(11)
             .fluidInputs(Materials.Oxygen.getGas(1_000))
             .itemOutputs(get(OrePrefixes.ingotHot, Materials.Kanthal, 1))
@@ -186,8 +184,7 @@ final class IISProductionRecipes {
                 get(OrePrefixes.dust, Materials.AnyCopper, 3))
             .circuit(2)
             .itemOutputs(
-                GTOreDictUnificator
-                    .getDust(Materials.YttriumBariumCuprate, 13L * OrePrefixes.dust.getMaterialAmount()))
+                GTOreDictUnificator.getDust(Materials.YttriumBariumCuprate, 13L * OrePrefixes.dust.getMaterialAmount()))
             .fluidInputs(Materials.Oxygen.getGas(7_000))
             .duration(600)
             .eut(TierEU.RECIPE_EV)
@@ -201,7 +198,8 @@ final class IISProductionRecipes {
                 get(OrePrefixes.dust, Materials.Trinium, 1),
                 get(OrePrefixes.dust, Materials.Carbon, 1))
             .circuit(2)
-            .itemOutputs(GTOreDictUnificator.getDust(Materials.NaquadahAlloy, 4L * OrePrefixes.dust.getMaterialAmount()))
+            .itemOutputs(
+                GTOreDictUnificator.getDust(Materials.NaquadahAlloy, 4L * OrePrefixes.dust.getMaterialAmount()))
             .duration(400)
             .eut(TierEU.RECIPE_IV)
             .addTo(mixerRecipes);
