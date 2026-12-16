@@ -42,7 +42,8 @@ public class MTEDisassembler extends MTEIISMachine {
             input.stackSize--;
             mEUt = (int) GTValues.VP[mTier];
             mMaxProgresstime = Math.max(1, 2400 >> mTier);
-            mOutputItems[0] = getBaseMetaTileEntity().getRandomNumber(100) < IISDisassembly.eggChance(mTier) ? output : null;
+            mOutputItems[0] = getBaseMetaTileEntity().getRandomNumber(100) < IISDisassembly.eggChance(mTier) ? output
+                : null;
             return FOUND_AND_SUCCESSFULLY_USED_RECIPE;
         }
         int result = super.checkRecipe();

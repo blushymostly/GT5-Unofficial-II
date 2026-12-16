@@ -47,8 +47,8 @@ public class GTOreDictUnificator {
     private static final Map<String, ItemStack> sName2StackMap = new HashMap<>();
     private static final Map<ItemStack, ItemData> sItemStack2DataMap = new Object2ObjectOpenCustomHashMap<>(
         GTItemStack.ITEMSTACK_HASH_STRATEGY2);
-    private static final Map<ItemStack, List<ItemStack>> sUnificationTable = Collections.synchronizedMap(
-        new Object2ObjectOpenCustomHashMap<>(GTItemStack.ITEMSTACK_HASH_STRATEGY2));
+    private static final Map<ItemStack, List<ItemStack>> sUnificationTable = Collections
+        .synchronizedMap(new Object2ObjectOpenCustomHashMap<>(GTItemStack.ITEMSTACK_HASH_STRATEGY2));
 
     private static final Set<ItemStack> unificationBlacklist = new ObjectOpenCustomHashSet<>(
         GTItemStack.ITEMSTACK_HASH_STRATEGY2);

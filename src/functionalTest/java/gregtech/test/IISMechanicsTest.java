@@ -50,8 +50,12 @@ class IISMechanicsTest {
         assertEquals(1, EnchantmentHelper.getEnchantmentLevel(Enchantment.fireAspect.effectId, sword));
         ItemStack pickaxe = MetaGeneratedTool01.INSTANCE
             .getToolWithStats(IDMetaTool01.PICKAXE.ID, 1, Materials.Flint, Materials.Wood, null);
-        assertTrue(pickaxe.getItem().canHarvestBlock(Blocks.stone, pickaxe));
-        assertFalse(pickaxe.getItem().canHarvestBlock(Blocks.diamond_ore, pickaxe));
+        assertTrue(
+            pickaxe.getItem()
+                .canHarvestBlock(Blocks.stone, pickaxe));
+        assertFalse(
+            pickaxe.getItem()
+                .canHarvestBlock(Blocks.diamond_ore, pickaxe));
     }
 
     private static void assertFlintRecipe(IDMetaTool01 expected, String... pattern) {
@@ -68,7 +72,8 @@ class IISMechanicsTest {
             if (ingredient == 'F') grid.setInventorySlotContents(slot, new ItemStack(Items.flint));
             if (ingredient == 'S') grid.setInventorySlotContents(slot, new ItemStack(Items.stick));
         }
-        ItemStack result = CraftingManager.getInstance().findMatchingRecipe(grid, null);
+        ItemStack result = CraftingManager.getInstance()
+            .findMatchingRecipe(grid, null);
         assertNotNull(result, expected.name());
         assertEquals(MetaGeneratedTool01.INSTANCE, result.getItem());
         assertEquals(expected.ID, result.getItemDamage());

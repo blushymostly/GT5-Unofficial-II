@@ -30,7 +30,8 @@ class IISLocalizationTest {
                 }
             }
             for (OrePrefixes prefix : OrePrefixes.VALUES) {
-                if (!prefix.getName().startsWith("toolHead") && prefix != OrePrefixes.handleMallet) continue;
+                if (!prefix.getName()
+                    .startsWith("toolHead") && prefix != OrePrefixes.handleMallet) continue;
                 String key = prefix.getOreprefixKey();
                 String template = translations.get(key);
                 assertTrue(template != null && template.contains("%s"), locale + ": missing material name for " + key);

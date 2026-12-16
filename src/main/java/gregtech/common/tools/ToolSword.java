@@ -45,8 +45,8 @@ public class ToolSword extends GTTool {
 
     @Override
     public boolean isMinableBlock(Block aBlock, int aMetaData) {
-        return GTToolHarvestHelper.isAppropriateTool(aBlock, aMetaData, "sword") || GTToolHarvestHelper
-            .isAppropriateMaterial(
+        return GTToolHarvestHelper.isAppropriateTool(aBlock, aMetaData, "sword")
+            || GTToolHarvestHelper.isAppropriateMaterial(
                 aBlock,
                 Material.leaves,
                 Material.gourd,
