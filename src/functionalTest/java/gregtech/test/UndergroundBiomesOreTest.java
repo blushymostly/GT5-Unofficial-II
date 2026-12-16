@@ -158,18 +158,20 @@ class UndergroundBiomesOreTest {
                 assertNotNull(canonical);
                 assertSame(StoneType.Stone, canonical.stoneType);
             }
-            for (StoneType stone : new StoneType[] { StoneType.RedGranite, StoneType.BlackGranite,
-                StoneType.Marble, StoneType.Basalt }) {
+            for (StoneType stone : new StoneType[] { StoneType.RedGranite, StoneType.BlackGranite, StoneType.Marble,
+                StoneType.Basalt }) {
                 try (var info = reference.clone()) {
                     info.stoneType = stone;
                     info.isSmall = false;
                     info.isNatural = false;
                     if (GTOreAdapter.INSTANCE.getBlock(info) == null) continue;
                     var recipe = RecipeMaps.maceratorRecipes.findRecipeQuery()
-                        .items(GTOreAdapter.INSTANCE.getStack(info, 1)).find();
+                        .items(GTOreAdapter.INSTANCE.getStack(info, 1))
+                        .find();
                     assertNotNull(recipe);
                     assertTrue(GTUtility.areStacksEqual(stone.getDust(true, 1), recipe.mOutputs[2]), stone.name());
-                    try (var canonical = OreManager.getOreInfo(GTOreDictUnificator.get(stone.getPrefix(), Materials.Iron, 1))) {
+                    try (var canonical = OreManager
+                        .getOreInfo(GTOreDictUnificator.get(stone.getPrefix(), Materials.Iron, 1))) {
                         assertNotNull(canonical);
                         assertSame(stone, canonical.stoneType);
                     }
@@ -525,7 +527,8 @@ class UndergroundBiomesOreTest {
     @Test
     void naturallyPopulatedChunksKeepTheirOresAfterProviderReloadAndRestart() throws Exception {
         org.junit.jupiter.api.Assumptions.assumeTrue(cpw.mods.fml.common.Loader.isModLoaded("UndergroundBiomes"));
-        World world = MinecraftServer.getServer().worldServerForDimension(0);
+        World world = MinecraftServer.getServer()
+            .worldServerForDimension(0);
         ChunkProviderServer provider = (ChunkProviderServer) world.getChunkProvider();
         for (int x = 70; x <= 74; x++) for (int z = 70; z <= 74; z++) provider.loadChunk(x, z);
         for (int x = 71; x <= 72; x++) for (int z = 71; z <= 72; z++) {
@@ -534,9 +537,17 @@ class UndergroundBiomesOreTest {
         }
         Map<String, String> before = naturalOreSnapshot(world);
         assertFalse(before.isEmpty(), "The naturally populated control must contain ores");
-        assertTrue(before.values().stream().anyMatch(s -> s.contains(":UB")), "Must contain naturally generated UB ores");
-        var baseline = new File(world.getSaveHandler().getWorldDirectory(), "ub-natural-chunks.txt").toPath();
-        if (Boolean.getBoolean("gt.tests.verifyPersisted")) assertTrue(Files.exists(baseline), "Run the natural chunk writer first");
+        assertTrue(
+            before.values()
+                .stream()
+                .anyMatch(s -> s.contains(":UB")),
+            "Must contain naturally generated UB ores");
+        var baseline = new File(
+            world.getSaveHandler()
+                .getWorldDirectory(),
+            "ub-natural-chunks.txt").toPath();
+        if (Boolean.getBoolean("gt.tests.verifyPersisted"))
+            assertTrue(Files.exists(baseline), "Run the natural chunk writer first");
         if (!Files.exists(baseline)) {
             // Hodgepodge protects freshly generated chunks until its scheduler has completed population.
             // Persist the natural control first; a new server process then exercises the normal reload path.
@@ -544,7 +555,8 @@ class UndergroundBiomesOreTest {
             provider.saveExtraData();
             ThreadedFileIOBase.threadedIOInstance.waitForFinish();
             Files.writeString(baseline, before.toString());
-            System.out.println("UB natural chunks: writer phase complete, restart to exercise provider reload; ores=" + before.size());
+            System.out.println(
+                "UB natural chunks: writer phase complete, restart to exercise provider reload; ores=" + before.size());
             return;
         }
         assertEquals(Files.readString(baseline), before.toString(), "Restart changed natural ores");
@@ -552,7 +564,8 @@ class UndergroundBiomesOreTest {
         for (int i = 0; i < 64; i++) {
             provider.unloadQueuedChunks();
             if (!provider.chunkExists(71, 71) && !provider.chunkExists(71, 72)
-                && !provider.chunkExists(72, 71) && !provider.chunkExists(72, 72)) break;
+                && !provider.chunkExists(72, 71)
+                && !provider.chunkExists(72, 72)) break;
         }
         for (int x = 71; x <= 72; x++) for (int z = 71; z <= 72; z++) {
             assertFalse(provider.chunkExists(x, z), "Must actually unload each live chunk");
@@ -564,14 +577,16 @@ class UndergroundBiomesOreTest {
         }
         assertEquals(before, naturalOreSnapshot(world), "Reload/populate duplicated or changed ores");
         Files.writeString(baseline, before.toString());
-        System.out.println("UB natural chunks: seed=" + world.getSeed() + ", chunks=71..72,71..72, ores=" + before.size());
+        System.out
+            .println("UB natural chunks: seed=" + world.getSeed() + ", chunks=71..72,71..72, ores=" + before.size());
     }
 
     private static Map<String, String> naturalOreSnapshot(World world) {
         Map<String, String> result = new TreeMap<>();
         for (int x = 1136; x < 1168; x++) for (int z = 1136; z < 1168; z++) for (int y = 1; y < 128; y++) {
             try (var info = OreManager.getOreInfo(world, x, y, z)) {
-                if (info != null && info.isNatural) result.put(x + ":" + y + ":" + z,
+                if (info != null && info.isNatural) result.put(
+                    x + ":" + y + ":" + z,
                     info.material.getInternalName() + ":" + info.stoneType + ":" + info.isSmall);
             }
         }

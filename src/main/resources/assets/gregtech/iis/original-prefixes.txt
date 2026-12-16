@@ -183,6 +183,7 @@ plating
 powder
 projred
 raw
+rawOre
 reactor
 record
 reduced

@@ -101,8 +101,8 @@ class IISSoftMalletTest {
                 .getRecipeList()
                 .stream()
                 .map(IRecipe::getRecipeOutput)
-                .anyMatch(stack -> isSoftMallet(stack)
-                    && MetaGeneratedTool.getPrimaryMaterial(stack) == Materials.Steeleaf),
+                .anyMatch(
+                    stack -> isSoftMallet(stack) && MetaGeneratedTool.getPrimaryMaterial(stack) == Materials.Steeleaf),
             "Steeleaf Soft Mallet crafting recipes must be removed");
     }
 

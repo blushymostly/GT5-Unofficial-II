@@ -1256,8 +1256,7 @@ public class OrePrefixes {
         .build();
 
     /** consisting out of 3 Ingots. */
-    public static final OrePrefixes toolHeadAxe = new OrePrefixBuilder("toolHeadAxe")
-        .withDefaultLocalName("Axe Heads")
+    public static final OrePrefixes toolHeadAxe = new OrePrefixBuilder("toolHeadAxe").withDefaultLocalName("Axe Heads")
         .withSuffix(" Axe Head")
         .unifiable()
         .materialBased()
@@ -1268,8 +1267,7 @@ public class OrePrefixes {
         .build();
 
     /** consisting out of 2 Ingots. */
-    public static final OrePrefixes toolHeadHoe = new OrePrefixBuilder("toolHeadHoe")
-        .withDefaultLocalName("Hoe Heads")
+    public static final OrePrefixes toolHeadHoe = new OrePrefixBuilder("toolHeadHoe").withDefaultLocalName("Hoe Heads")
         .withSuffix(" Hoe Head")
         .unifiable()
         .materialBased()

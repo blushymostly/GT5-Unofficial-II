@@ -61,12 +61,8 @@ public class ProcessingToolHead implements gregtech.api.interfaces.IOreRecipeReg
 
             case "toolHeadSword" -> {
                 GTModHandler.addShapelessCraftingRecipe(
-                    MetaGeneratedTool01.INSTANCE.getToolWithStats(
-                        IDMetaTool01.SWORD.ID,
-                        1,
-                        aMaterial,
-                        aMaterial.mHandleMaterial,
-                        null),
+                    MetaGeneratedTool01.INSTANCE
+                        .getToolWithStats(IDMetaTool01.SWORD.ID, 1, aMaterial, aMaterial.mHandleMaterial, null),
                     new Object[] { aOreDictName, OrePrefixes.stick.get(aMaterial.mHandleMaterial) });
                 if (aSpecialRecipeReq1) GTModHandler.addCraftingRecipe(
                     GTOreDictUnificator.get(OrePrefixes.toolHeadSword, aMaterial, 1L),
@@ -79,12 +75,8 @@ public class ProcessingToolHead implements gregtech.api.interfaces.IOreRecipeReg
             }
             case "toolHeadPickaxe" -> {
                 GTModHandler.addShapelessCraftingRecipe(
-                    MetaGeneratedTool01.INSTANCE.getToolWithStats(
-                        IDMetaTool01.PICKAXE.ID,
-                        1,
-                        aMaterial,
-                        aMaterial.mHandleMaterial,
-                        null),
+                    MetaGeneratedTool01.INSTANCE
+                        .getToolWithStats(IDMetaTool01.PICKAXE.ID, 1, aMaterial, aMaterial.mHandleMaterial, null),
                     new Object[] { aOreDictName, OrePrefixes.stick.get(aMaterial.mHandleMaterial) });
                 if (aSpecialRecipeReq1) GTModHandler.addCraftingRecipe(
                     GTOreDictUnificator.get(OrePrefixes.toolHeadPickaxe, aMaterial, 1L),
@@ -98,12 +90,8 @@ public class ProcessingToolHead implements gregtech.api.interfaces.IOreRecipeReg
             }
             case "toolHeadShovel" -> {
                 GTModHandler.addShapelessCraftingRecipe(
-                    MetaGeneratedTool01.INSTANCE.getToolWithStats(
-                        IDMetaTool01.SHOVEL.ID,
-                        1,
-                        aMaterial,
-                        aMaterial.mHandleMaterial,
-                        null),
+                    MetaGeneratedTool01.INSTANCE
+                        .getToolWithStats(IDMetaTool01.SHOVEL.ID, 1, aMaterial, aMaterial.mHandleMaterial, null),
                     new Object[] { aOreDictName, OrePrefixes.stick.get(aMaterial.mHandleMaterial) });
                 if (aSpecialRecipeReq1) GTModHandler.addCraftingRecipe(
                     GTOreDictUnificator.get(OrePrefixes.toolHeadShovel, aMaterial, 1L),
@@ -116,12 +104,8 @@ public class ProcessingToolHead implements gregtech.api.interfaces.IOreRecipeReg
             }
             case "toolHeadAxe" -> {
                 GTModHandler.addShapelessCraftingRecipe(
-                    MetaGeneratedTool01.INSTANCE.getToolWithStats(
-                        IDMetaTool01.AXE.ID,
-                        1,
-                        aMaterial,
-                        aMaterial.mHandleMaterial,
-                        null),
+                    MetaGeneratedTool01.INSTANCE
+                        .getToolWithStats(IDMetaTool01.AXE.ID, 1, aMaterial, aMaterial.mHandleMaterial, null),
                     new Object[] { aOreDictName, OrePrefixes.stick.get(aMaterial.mHandleMaterial) });
                 if (aSpecialRecipeReq1) GTModHandler.addCraftingRecipe(
                     GTOreDictUnificator.get(OrePrefixes.toolHeadAxe, aMaterial, 1L),
@@ -135,12 +119,8 @@ public class ProcessingToolHead implements gregtech.api.interfaces.IOreRecipeReg
             }
             case "toolHeadHoe" -> {
                 GTModHandler.addShapelessCraftingRecipe(
-                    MetaGeneratedTool01.INSTANCE.getToolWithStats(
-                        IDMetaTool01.HOE.ID,
-                        1,
-                        aMaterial,
-                        aMaterial.mHandleMaterial,
-                        null),
+                    MetaGeneratedTool01.INSTANCE
+                        .getToolWithStats(IDMetaTool01.HOE.ID, 1, aMaterial, aMaterial.mHandleMaterial, null),
                     new Object[] { aOreDictName, OrePrefixes.stick.get(aMaterial.mHandleMaterial) });
                 if (aSpecialRecipeReq1) GTModHandler.addCraftingRecipe(
                     GTOreDictUnificator.get(OrePrefixes.toolHeadHoe, aMaterial, 1L),
@@ -154,12 +134,8 @@ public class ProcessingToolHead implements gregtech.api.interfaces.IOreRecipeReg
             }
             case "toolHeadSense" -> {
                 GTModHandler.addShapelessCraftingRecipe(
-                    MetaGeneratedTool01.INSTANCE.getToolWithStats(
-                        IDMetaTool01.SENSE.ID,
-                        1,
-                        aMaterial,
-                        aMaterial.mHandleMaterial,
-                        null),
+                    MetaGeneratedTool01.INSTANCE
+                        .getToolWithStats(IDMetaTool01.SENSE.ID, 1, aMaterial, aMaterial.mHandleMaterial, null),
                     new Object[] { aOreDictName, OrePrefixes.stick.get(aMaterial.mHandleMaterial) });
                 if (aSpecialRecipeReq1) GTModHandler.addCraftingRecipe(
                     GTOreDictUnificator.get(OrePrefixes.toolHeadSense, aMaterial, 1L),
@@ -173,12 +149,8 @@ public class ProcessingToolHead implements gregtech.api.interfaces.IOreRecipeReg
             }
             case "toolHeadPlow" -> {
                 GTModHandler.addShapelessCraftingRecipe(
-                    MetaGeneratedTool01.INSTANCE.getToolWithStats(
-                        IDMetaTool01.PLOW.ID,
-                        1,
-                        aMaterial,
-                        aMaterial.mHandleMaterial,
-                        null),
+                    MetaGeneratedTool01.INSTANCE
+                        .getToolWithStats(IDMetaTool01.PLOW.ID, 1, aMaterial, aMaterial.mHandleMaterial, null),
                     new Object[] { aOreDictName, OrePrefixes.stick.get(aMaterial.mHandleMaterial) });
                 if (aSpecialRecipeReq1) GTModHandler.addCraftingRecipe(
                     GTOreDictUnificator.get(OrePrefixes.toolHeadPlow, aMaterial, 1L),

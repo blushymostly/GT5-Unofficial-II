@@ -27,8 +27,14 @@ public class ToolShovel extends GTTool {
 
     @Override
     public boolean isMinableBlock(Block aBlock, int aMetaData) {
-        return GTToolHarvestHelper.isAppropriateTool(aBlock, aMetaData, "shovel") || GTToolHarvestHelper
-            .isAppropriateMaterial(aBlock, Material.sand, Material.grass, Material.ground, Material.snow, Material.clay);
+        return GTToolHarvestHelper.isAppropriateTool(aBlock, aMetaData, "shovel")
+            || GTToolHarvestHelper.isAppropriateMaterial(
+                aBlock,
+                Material.sand,
+                Material.grass,
+                Material.ground,
+                Material.snow,
+                Material.clay);
     }
 
     @Override
