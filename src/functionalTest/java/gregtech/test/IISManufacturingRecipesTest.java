@@ -146,44 +146,37 @@ class IISManufacturingRecipesTest {
     }
 
     @Test
-    void powerHatchesFollowIisMachinePathsNotLeftoverTableCrafts() {
+    void ordinaryPowerHatchesUseIisHullCableTableCraftsOnly() {
         List<IRecipe> crafting = CraftingManager.getInstance()
             .getRecipeList();
-        // ULV–MV and MAX: historical IIS hull+cable table crafts.
-        for (ItemList item : new ItemList[] { ItemList.Hatch_Energy_ULV, ItemList.Hatch_Energy_LV,
-            ItemList.Hatch_Energy_MV, ItemList.Hatch_Dynamo_ULV, ItemList.Hatch_Dynamo_LV, ItemList.Hatch_Dynamo_MV,
-            ItemList.Hatch_Energy_UHV, ItemList.Hatch_Dynamo_UHV }) {
+        // ULV–UHV ordinary Energy/Dynamo: IIS hull+cable (or UHV Superconductor wire) table crafts.
+        ItemList[] ordinary = { ItemList.Hatch_Energy_ULV, ItemList.Hatch_Energy_LV, ItemList.Hatch_Energy_MV,
+            ItemList.Hatch_Energy_HV, ItemList.Hatch_Energy_EV, ItemList.Hatch_Energy_IV, ItemList.Hatch_Energy_LuV,
+            ItemList.Hatch_Energy_ZPM, ItemList.Hatch_Energy_UV, ItemList.Hatch_Energy_UHV, ItemList.Hatch_Dynamo_ULV,
+            ItemList.Hatch_Dynamo_LV, ItemList.Hatch_Dynamo_MV, ItemList.Hatch_Dynamo_HV, ItemList.Hatch_Dynamo_EV,
+            ItemList.Hatch_Dynamo_IV, ItemList.Hatch_Dynamo_LuV, ItemList.Hatch_Dynamo_ZPM, ItemList.Hatch_Dynamo_UV,
+            ItemList.Hatch_Dynamo_UHV };
+        for (ItemList item : ordinary) {
             assertTrue(
                 crafting.stream()
                     .anyMatch(recipe -> item.isStackEqual(recipe.getRecipeOutput())),
                 item.name() + " table");
         }
-        // HV–IV: assembler only (no leftover table crafts).
+        // HV–UV must not remain on stock assembler or Assembly Line / scanner lists.
         for (ItemList item : new ItemList[] { ItemList.Hatch_Energy_HV, ItemList.Hatch_Energy_EV,
-            ItemList.Hatch_Energy_IV, ItemList.Hatch_Dynamo_HV, ItemList.Hatch_Dynamo_EV, ItemList.Hatch_Dynamo_IV }) {
+            ItemList.Hatch_Energy_IV, ItemList.Hatch_Energy_LuV, ItemList.Hatch_Energy_ZPM, ItemList.Hatch_Energy_UV,
+            ItemList.Hatch_Dynamo_HV, ItemList.Hatch_Dynamo_EV, ItemList.Hatch_Dynamo_IV, ItemList.Hatch_Dynamo_LuV,
+            ItemList.Hatch_Dynamo_ZPM, ItemList.Hatch_Dynamo_UV }) {
             assertFalse(
-                crafting.stream()
-                    .anyMatch(recipe -> item.isStackEqual(recipe.getRecipeOutput())),
-                item.name() + " must not be table-craftable");
-            assertTrue(
                 RecipeMaps.assemblerRecipes.getAllRecipes()
                     .stream()
                     .anyMatch(
                         recipe -> recipe.mOutputs.length > 0 && item.isStackEqual(recipe.mOutputs[0], false, true)),
-                item.name() + " assembler");
-        }
-        // LuV–UV: Assembly Line only (scanner/AL data must match real craft).
-        for (ItemList item : new ItemList[] { ItemList.Hatch_Energy_LuV, ItemList.Hatch_Energy_ZPM,
-            ItemList.Hatch_Energy_UV, ItemList.Hatch_Dynamo_LuV, ItemList.Hatch_Dynamo_ZPM,
-            ItemList.Hatch_Dynamo_UV }) {
+                item.name() + " must not be assembler");
             assertFalse(
-                crafting.stream()
-                    .anyMatch(recipe -> item.isStackEqual(recipe.getRecipeOutput())),
-                item.name() + " must not be table-craftable");
-            assertTrue(
                 GTRecipe.RecipeAssemblyLine.sAssemblylineRecipes.stream()
                     .anyMatch(recipe -> item.isStackEqual(recipe.mOutput)),
-                item.name() + " assembly line");
+                item.name() + " must not be assembly line / scanner");
         }
     }
 
