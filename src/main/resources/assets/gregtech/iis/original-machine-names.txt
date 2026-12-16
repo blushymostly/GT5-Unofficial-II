@@ -658,6 +658,7 @@ creative.generator
 fusioncomputer.tier.06
 fusioncomputer.tier.07
 fusioncomputer.tier.08
+hatch.cokeoven
 hatch.dataaccess
 hatch.dataaccess.adv
 hatch.dynamo.tier.00
@@ -783,6 +784,7 @@ multimachine.brickedblastfurnace
 multimachine.charcoalpile
 multimachine.chemicalreactor
 multimachine.cleanroom
+multimachine.cokeoven
 multimachine.concretebackfiller1
 multimachine.concretebackfiller3
 multimachine.cracker

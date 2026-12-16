@@ -336,6 +336,18 @@ public final class IISContentPolicy {
             if (item.name()
                 .startsWith("Mechanical_"))
                 seed(key(stack), "approved modular armor assembled in the modification table");
+            if (item == ItemList.CokeOvenCasing) {
+                seed(key(stack), "GregTech coke oven casing bricks");
+                roots.add(key(stack));
+            }
+        }
+        if (IISCokeOvenItems.cokeOvenBrick != null) {
+            String brick = key(IISCokeOvenItems.brick(1));
+            String unfired = key(IISCokeOvenItems.unfired(1));
+            seed(brick, "GregTech coke oven brick item");
+            seed(unfired, "GregTech unfired coke oven brick");
+            roots.add(brick);
+            roots.add(unfired);
         }
         for (var item : gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList.values()) {
             if (item.hasBeenSet() && switch (item) {
@@ -387,6 +399,15 @@ public final class IISContentPolicy {
                     .equals("MTEWaterPump")) {
                 seed(key, "explicitly retained modern water pump");
                 replacements.add(key);
+            }
+            if (machine.getClass()
+                .getSimpleName()
+                .equals("MTECokeOven")
+                || machine.getClass()
+                    .getSimpleName()
+                    .equals("MTEHatchCokeOven")) {
+                seed(key, "GregTech coke oven progression (replaces Railcraft)");
+                roots.add(key);
             }
             if (machine instanceof RecipeMapWorkable workable) {
                 for (RecipeMap<?> map : workable.getAvailableRecipeMaps()) {
