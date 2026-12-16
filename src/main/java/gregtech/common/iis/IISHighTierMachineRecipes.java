@@ -824,6 +824,55 @@ public final class IISHighTierMachineRecipes {
             .duration(600)
             .eut(6000)
             .addTo(AssemblyLine);
+
+        // Ideal IIS Osmium fine-wire ZPM/UV field gens (stock UV uses banned UHV circuits / ElectrumFlux path).
+        GTValues.RA.stdBuilder()
+            .metadata(RESEARCH_ITEM, ItemList.Field_Generator_LuV.get(1))
+            .metadata(SCANNING, new Scanning(144000, TierEU.RECIPE_IV))
+            .itemInputs(
+                GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.HSSE, 1),
+                GTOreDictUnificator.get(OrePrefixes.plate, Materials.HSSE, 6),
+                ItemList.QuantumStar.get(2),
+                ItemList.Emitter_ZPM.get(4),
+                new Object[] { OrePrefixes.circuit.get(Materials.ZPM), 8 },
+                osmiumWire,
+                osmiumWire,
+                osmiumWire,
+                osmiumWire,
+                osmiumWire,
+                osmiumWire,
+                osmiumWire,
+                osmiumWire,
+                GTOreDictUnificator.get(OrePrefixes.cableGt01, Materials.VanadiumGallium, 8))
+            .fluidInputs(Materials.SolderingAlloy.getMolten(1152))
+            .itemOutputs(ItemList.Field_Generator_ZPM.get(1))
+            .duration(600)
+            .eut(24000)
+            .addTo(AssemblyLine);
+
+        GTValues.RA.stdBuilder()
+            .metadata(RESEARCH_ITEM, ItemList.Field_Generator_ZPM.get(1))
+            .metadata(SCANNING, new Scanning(144000, TierEU.RECIPE_LuV))
+            .itemInputs(
+                GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Neutronium, 1),
+                GTOreDictUnificator.get(OrePrefixes.plate, Materials.Neutronium, 6),
+                ItemList.Gravistar.get(2),
+                ItemList.Emitter_UV.get(4),
+                new Object[] { OrePrefixes.circuit.get(Materials.UV), 8 },
+                osmiumWire,
+                osmiumWire,
+                osmiumWire,
+                osmiumWire,
+                osmiumWire,
+                osmiumWire,
+                osmiumWire,
+                osmiumWire,
+                GTOreDictUnificator.get(OrePrefixes.cableGt01, Materials.NaquadahAlloy, 8))
+            .fluidInputs(Materials.SolderingAlloy.getMolten(2304))
+            .itemOutputs(ItemList.Field_Generator_UV.get(1))
+            .duration(600)
+            .eut(100000)
+            .addTo(AssemblyLine);
     }
 
     private static void fieldGenerator(ItemList output, ItemStack core, OrePrefixes wire, Materials circuitTier,

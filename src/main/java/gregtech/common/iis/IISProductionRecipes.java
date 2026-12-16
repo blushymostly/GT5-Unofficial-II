@@ -1,16 +1,28 @@
 package gregtech.common.iis;
 
 import static gregtech.api.recipe.RecipeMaps.blastFurnaceRecipes;
+import static gregtech.api.recipe.RecipeMaps.mixerRecipes;
 import static gregtech.api.recipe.RecipeMaps.vacuumFreezerRecipes;
 import static gregtech.api.util.GTOreDictUnificator.get;
+import static gregtech.api.util.GTRecipeBuilder.MINUTES;
+import static gregtech.api.util.GTRecipeBuilder.SECONDS;
+import static gregtech.api.util.GTRecipeConstants.ADDITIVE_AMOUNT;
+import static gregtech.api.util.GTRecipeConstants.BlastFurnaceWithGas;
 import static gregtech.api.util.GTRecipeConstants.COIL_HEAT;
+import static gregtech.api.util.GTRecipeConstants.NO_GAS;
+import static gregtech.api.util.GTRecipeConstants.NO_GAS_CIRCUIT_CONFIG;
 
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
+import gregtech.api.util.GTOreDictUnificator;
 import gregtech.api.util.GTRecipeBuilder;
 
+/**
+ * CoreMod-era dust→ingot production routes for IIS without NewHorizonsCoreMod.
+ * Ordinary hatch crafts stay in {@link IISManufacturingRecipes#registerPowerHatches()}.
+ */
 final class IISProductionRecipes {
 
     private IISProductionRecipes() {}
@@ -18,6 +30,51 @@ final class IISProductionRecipes {
     static void register() {
         registerAluminium();
         registerTitanium();
+        registerStainlessSteel();
+        registerKanthal();
+        registerYttriumBariumCuprate();
+        registerNaquadahAlloy();
+        // Gas EBF (CoreMod BlastFurnaceWithGas circuit 11). NO_GAS also registers air circuit 1.
+        gasEbf(Materials.Nichrome, 60 * SECONDS, TierEU.RECIPE_EV, 2_700, true);
+        gasEbf(Materials.Tungsten, 8 * MINUTES + 20 * SECONDS, TierEU.RECIPE_EV, 3_000, true);
+        gasEbf(Materials.TPV, 2 * MINUTES + 5 * SECONDS, TierEU.RECIPE_EV, 3_000, true);
+        gasEbf(Materials.TungstenCarbide, 1 * MINUTES + 40 * SECONDS, TierEU.RECIPE_EV, 2_460, true);
+        gasEbf(Materials.TungstenSteel, 2 * MINUTES + 5 * SECONDS, TierEU.RECIPE_EV, 4_000, true);
+        gasEbf(Materials.HSSG, 1 * MINUTES + 30 * SECONDS, TierEU.RECIPE_EV, 4_200, true);
+        gasEbf(Materials.HSSE, 2 * MINUTES + 5 * SECONDS, TierEU.RECIPE_EV, 5_000, true);
+        gasEbf(Materials.HSSS, 2 * MINUTES + 30 * SECONDS, TierEU.RECIPE_EV, 5_000, true);
+        gasEbf(Materials.Osmium, 50 * SECONDS, TierEU.RECIPE_LuV, 4_500, true);
+        gasEbf(Materials.Iridium, 50 * SECONDS, TierEU.RECIPE_IV, 4_500, true);
+        gasEbf(Materials.Osmiridium, 1 * MINUTES + 15 * SECONDS, TierEU.RECIPE_LuV, 4_500, false);
+        gasEbf(Materials.VanadiumGallium, 3 * MINUTES + 20 * SECONDS, TierEU.RECIPE_HV, 4_500, true);
+        gasEbf(Materials.NiobiumTitanium, 3 * MINUTES + 20 * SECONDS, TierEU.RECIPE_HV, 4_500, true);
+        gasEbf(Materials.Naquadah, 30 * SECONDS, TierEU.RECIPE_IV, 5_000, false);
+        gasEbf(Materials.NaquadahEnriched, 60 * SECONDS, TierEU.RECIPE_IV, 5_350, false);
+        gasEbf(Materials.NaquadahAlloy, 60 * SECONDS, TierEU.RECIPE_ZPM / 2, 7_200, false);
+        gasEbf(Materials.Naquadria, 30 * SECONDS, TierEU.RECIPE_ZPM, 9_000, false);
+        gasEbf(Materials.Trinium, 70 * SECONDS, TierEU.RECIPE_LuV, 7_200, false);
+        gasEbf(Materials.Tritanium, 6 * MINUTES, TierEU.RECIPE_ZPM, 9_900, true);
+
+        // Vacuum freezer for hot→cold where auto VF is disabled. Skip Naquadah (GoodGenerator).
+        freezer(Materials.Nichrome);
+        freezer(Materials.Tungsten);
+        freezer(Materials.TPV);
+        freezer(Materials.TungstenCarbide);
+        freezer(Materials.TungstenSteel);
+        freezer(Materials.HSSG);
+        freezer(Materials.HSSE);
+        freezer(Materials.HSSS);
+        freezer(Materials.Osmium);
+        freezer(Materials.Iridium);
+        freezer(Materials.Osmiridium);
+        freezer(Materials.VanadiumGallium);
+        freezer(Materials.NiobiumTitanium);
+        freezer(Materials.NaquadahAlloy);
+        freezer(Materials.NaquadahEnriched);
+        freezer(Materials.Naquadria);
+        freezer(Materials.Trinium);
+        freezer(Materials.Tritanium);
+        freezer(Materials.YttriumBariumCuprate);
     }
 
     private static void registerTitanium() {
@@ -41,12 +98,7 @@ final class IISProductionRecipes {
             .itemOutputs(hotIngot, Materials.Magnesiumchloride.getDust(2))
             .addTo(blastFurnaceRecipes);
 
-        GTValues.RA.stdBuilder()
-            .itemInputs(hotIngot)
-            .itemOutputs(get(OrePrefixes.ingot, titanium, 1))
-            .duration(titanium.getMass() * 3)
-            .eut(TierEU.RECIPE_MV)
-            .addTo(vacuumFreezerRecipes);
+        freezer(titanium);
     }
 
     private static void ilmenite(OrePrefixes ore, OrePrefixes carbon, int amount, int duration) {
@@ -80,6 +132,114 @@ final class IISProductionRecipes {
                 recipe.addTo(blastFurnaceRecipes);
             }
         }
+    }
+
+    /** CoreMod mixer circuit 2 + air/oxygen EBF. */
+    private static void registerStainlessSteel() {
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                get(OrePrefixes.dust, Materials.Iron, 6),
+                get(OrePrefixes.dust, Materials.Nickel, 1),
+                get(OrePrefixes.dust, Materials.Manganese, 1),
+                get(OrePrefixes.dust, Materials.Chrome, 1))
+            .circuit(2)
+            .itemOutputs(get(OrePrefixes.dust, Materials.StainlessSteel, 9))
+            .duration(45 * SECONDS)
+            .eut(TierEU.RECIPE_MV)
+            .addTo(mixerRecipes);
+
+        for (var prefix : new OrePrefixes[] { OrePrefixes.dust, OrePrefixes.dustSmall, OrePrefixes.dustTiny }) {
+            int amount = (int) (GTValues.M / prefix.getMaterialAmount());
+            var input = get(prefix, Materials.StainlessSteel, amount);
+            if (input == null) continue;
+            blast(1 * MINUTES + 25 * SECONDS, (int) TierEU.RECIPE_HV, 1_700).itemInputs(input)
+                .circuit(1)
+                .itemOutputs(get(OrePrefixes.ingot, Materials.StainlessSteel, 1))
+                .addTo(blastFurnaceRecipes);
+            blast(60 * SECONDS, (int) TierEU.RECIPE_HV, 1_700).itemInputs(input)
+                .circuit(11)
+                .fluidInputs(Materials.Oxygen.getGas(1_000L * amount))
+                .itemOutputs(get(OrePrefixes.ingot, Materials.StainlessSteel, 1))
+                .addTo(blastFurnaceRecipes);
+        }
+    }
+
+    private static void registerKanthal() {
+        blast(60 * SECONDS, (int) TierEU.RECIPE_HV, 1_800)
+            .itemInputs(get(OrePrefixes.dust, Materials.Kanthal, 1))
+            .circuit(1)
+            .itemOutputs(get(OrePrefixes.ingotHot, Materials.Kanthal, 1))
+            .addTo(blastFurnaceRecipes);
+        blast(45 * SECONDS, (int) TierEU.RECIPE_HV, 1_800)
+            .itemInputs(get(OrePrefixes.dust, Materials.Kanthal, 1))
+            .circuit(11)
+            .fluidInputs(Materials.Oxygen.getGas(1_000))
+            .itemOutputs(get(OrePrefixes.ingotHot, Materials.Kanthal, 1))
+            .addTo(blastFurnaceRecipes);
+    }
+
+    private static void registerYttriumBariumCuprate() {
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                get(OrePrefixes.dust, Materials.Yttrium, 1),
+                get(OrePrefixes.dust, Materials.Barium, 2),
+                get(OrePrefixes.dust, Materials.AnyCopper, 3))
+            .circuit(2)
+            .itemOutputs(
+                GTOreDictUnificator
+                    .getDust(Materials.YttriumBariumCuprate, 13L * OrePrefixes.dust.getMaterialAmount()))
+            .fluidInputs(Materials.Oxygen.getGas(7_000))
+            .duration(600)
+            .eut(TierEU.RECIPE_EV)
+            .addTo(mixerRecipes);
+    }
+
+    private static void registerNaquadahAlloy() {
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                get(OrePrefixes.dust, Materials.Naquadah, 2),
+                get(OrePrefixes.dust, Materials.Trinium, 1),
+                get(OrePrefixes.dust, Materials.Carbon, 1))
+            .circuit(2)
+            .itemOutputs(GTOreDictUnificator.getDust(Materials.NaquadahAlloy, 4L * OrePrefixes.dust.getMaterialAmount()))
+            .duration(400)
+            .eut(TierEU.RECIPE_IV)
+            .addTo(mixerRecipes);
+    }
+
+    private static void gasEbf(Materials material, int duration, long eut, int heat, boolean noGas) {
+        var hot = get(OrePrefixes.ingotHot, material, 1);
+        if (hot == null) return;
+        for (var prefix : new OrePrefixes[] { OrePrefixes.dust, OrePrefixes.dustSmall, OrePrefixes.dustTiny }) {
+            int amount = (int) (GTValues.M / prefix.getMaterialAmount());
+            var input = get(prefix, material, amount);
+            if (input == null) continue;
+            var builder = GTValues.RA.stdBuilder()
+                .itemInputs(input)
+                .circuit(11)
+                .itemOutputs(hot)
+                .duration(duration)
+                .eut(eut)
+                .metadata(COIL_HEAT, heat)
+                .metadata(ADDITIVE_AMOUNT, 1_000);
+            if (noGas) {
+                builder.metadata(NO_GAS, true)
+                    .metadata(NO_GAS_CIRCUIT_CONFIG, 1);
+            }
+            builder.addTo(BlastFurnaceWithGas);
+        }
+    }
+
+    private static void freezer(Materials material) {
+        var hot = get(OrePrefixes.ingotHot, material, 1);
+        var cold = get(OrePrefixes.ingot, material, 1);
+        if (hot == null || cold == null) return;
+        GTValues.RA.stdBuilder()
+            .itemInputs(hot)
+            .itemOutputs(cold)
+            .duration(Math.max(material.getMass() * 3L, 1L))
+            .eut(TierEU.RECIPE_MV)
+            .addTo(vacuumFreezerRecipes);
     }
 
     private static GTRecipeBuilder blast(long duration, int eut, int heat) {

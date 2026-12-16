@@ -82,6 +82,87 @@ class IISContentPolicyTest {
     }
 
     @Test
+    void coreModProductionRoutesRemainForProgressionAlloys() {
+        assertFalse(IISContentPolicy.isDisabledMaterial(Materials.StainlessSteel));
+        assertFalse(IISContentPolicy.isDisabledMaterial(Materials.NaquadahAlloy));
+        assertFalse(IISContentPolicy.isDisabledMaterial(Materials.Trinium));
+        assertFalse(IISContentPolicy.isDisabledMaterial(Materials.Osmium));
+        assertFalse(IISContentPolicy.isDisabledMaterial(Materials.Iridium));
+        assertFalse(IISContentPolicy.isDisabledMaterial(Materials.TungstenSteel));
+        assertFalse(IISContentPolicy.isDisabledMaterial(Materials.TPV));
+
+        ItemStack stainlessCasing = GTOreDictUnificator.get(OrePrefixes.itemCasing, Materials.StainlessSteel, 1);
+        assertNotNull(stainlessCasing, "stainless itemCasing");
+        assertFalse(IISProgression.isDisabled(stainlessCasing), "stainless itemCasing disabled");
+
+        ItemStack stainlessDust = GTOreDictUnificator.get(OrePrefixes.dust, Materials.StainlessSteel, 1);
+        assertNotNull(
+            RecipeMaps.mixerRecipes.findRecipeQuery()
+                .items(
+                    GTOreDictUnificator.get(OrePrefixes.dust, Materials.Iron, 6),
+                    GTOreDictUnificator.get(OrePrefixes.dust, Materials.Nickel, 1),
+                    GTOreDictUnificator.get(OrePrefixes.dust, Materials.Manganese, 1),
+                    GTOreDictUnificator.get(OrePrefixes.dust, Materials.Chrome, 1),
+                    gregtech.api.util.GTUtility.getIntegratedCircuit(2))
+                .find(),
+            "stainless mixer circuit 2");
+        assertNotNull(
+            RecipeMaps.blastFurnaceRecipes.findRecipeQuery()
+                .items(stainlessDust, gregtech.api.util.GTUtility.getIntegratedCircuit(1))
+                .find(),
+            "stainless EBF air");
+        assertNotNull(
+            RecipeMaps.blastFurnaceRecipes.findRecipeQuery()
+                .items(stainlessDust, gregtech.api.util.GTUtility.getIntegratedCircuit(11))
+                .fluids(Materials.Oxygen.getGas(1_000))
+                .find(),
+            "stainless EBF oxygen");
+
+        ItemStack alloyDust = GTOreDictUnificator.get(OrePrefixes.dust, Materials.NaquadahAlloy, 1);
+        assertNotNull(
+            RecipeMaps.mixerRecipes.findRecipeQuery()
+                .items(
+                    GTOreDictUnificator.get(OrePrefixes.dust, Materials.Naquadah, 2),
+                    GTOreDictUnificator.get(OrePrefixes.dust, Materials.Trinium, 1),
+                    GTOreDictUnificator.get(OrePrefixes.dust, Materials.Carbon, 1),
+                    gregtech.api.util.GTUtility.getIntegratedCircuit(2))
+                .find(),
+            "naquadah alloy mixer");
+        assertNotNull(
+            RecipeMaps.blastFurnaceRecipes.findRecipeQuery()
+                .items(alloyDust, gregtech.api.util.GTUtility.getIntegratedCircuit(11))
+                .find(),
+            "naquadah alloy EBF");
+        assertNotNull(
+            RecipeMaps.vacuumFreezerRecipes.findRecipeQuery()
+                .items(GTOreDictUnificator.get(OrePrefixes.ingotHot, Materials.NaquadahAlloy, 1))
+                .find(),
+            "naquadah alloy VF");
+
+        for (Materials material : new Materials[] { Materials.Osmium, Materials.Iridium, Materials.TungstenSteel,
+            Materials.TPV, Materials.HSSG, Materials.Nichrome }) {
+            ItemStack dust = GTOreDictUnificator.get(OrePrefixes.dust, material, 1);
+            ItemStack hot = GTOreDictUnificator.get(OrePrefixes.ingotHot, material, 1);
+            assertNotNull(
+                RecipeMaps.blastFurnaceRecipes.findRecipeQuery()
+                    .items(dust, gregtech.api.util.GTUtility.getIntegratedCircuit(11))
+                    .find(),
+                material.getName() + " EBF");
+            assertNotNull(
+                RecipeMaps.vacuumFreezerRecipes.findRecipeQuery()
+                    .items(hot)
+                    .find(),
+                material.getName() + " VF");
+        }
+
+        assertFalse(IISProgression.isDisabled(ItemList.UV_Coil.get(1)), "UV coil");
+        assertFalse(IISProgression.isDisabled(ItemList.Large_Fluid_Cell_Osmium.get(1)), "osmium cell");
+        assertFalse(IISProgression.isDisabled(ItemList.Large_Fluid_Cell_Iridium.get(1)), "iridium cell");
+        assertFalse(IISProgression.isDisabled(ItemList.Field_Generator_ZPM.get(1)), "ZPM field gen");
+        assertFalse(IISProgression.isDisabled(ItemList.Field_Generator_UV.get(1)), "UV field gen");
+    }
+
+    @Test
     void exportRetainedContentWithDependencyReasons() throws Exception {
         var lines = new ArrayList<String>();
         lines.add("resource\treason");

@@ -1056,7 +1056,7 @@ public class MetaGeneratedItem01 extends MetaGeneratedItemX32 implements IItemFi
                 new ItemData(
                     Materials.Osmium,
                     OrePrefixes.plateDouble.getMaterialAmount() * 4L,
-                    new MaterialStack(Materials.ElectrumFlux, OrePrefixes.ring.getMaterialAmount() * 4L)),
+                    new MaterialStack(Materials.NaquadahAlloy, OrePrefixes.ring.getMaterialAmount() * 4L)),
                 new TCAspects.TC_AspectStack(TCAspects.VACUOS, 11L),
                 new TCAspects.TC_AspectStack(TCAspects.AQUA, 9L)));
 
