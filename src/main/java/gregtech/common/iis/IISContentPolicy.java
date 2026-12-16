@@ -301,6 +301,25 @@ public final class IISContentPolicy {
             seed(dust, "modern form of an original IIS tungsten intermediate");
             roots.add(dust);
         }
+        for (var compound : List.of(
+            WerkstoffLoader.IrOsLeachResidue,
+            WerkstoffLoader.IrLeachResidue,
+            WerkstoffLoader.IridiumDioxide,
+            WerkstoffLoader.IridiumChloride)) {
+            String dust = key(compound.get(OrePrefixes.dust));
+            seed(dust, "modern form of an original IIS platinum-line intermediate");
+            roots.add(dust);
+        }
+        for (var solution : List.of(
+            WerkstoffLoader.AcidicOsmiumSolution,
+            WerkstoffLoader.OsmiumSolution,
+            WerkstoffLoader.AcidicIridiumSolution)) {
+            String fluid = fluidKey(
+                solution.getFluidOrGas(1)
+                    .getFluid());
+            seed(fluid, "modern form of an original IIS platinum-line solution");
+            roots.add(fluid);
+        }
         for (Fluid fluid : List.of(
             ItemList.sIndiumConcentrate,
             ItemList.sLeadZincSolution,

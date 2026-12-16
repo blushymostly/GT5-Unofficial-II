@@ -176,7 +176,7 @@ public class AssemblerRecipes implements Runnable {
             GTValues.RA.stdBuilder()
                 .itemInputs(
                     GTOreDictUnificator.get(OrePrefixes.plateDouble, Materials.Osmium, 4L),
-                    GTOreDictUnificator.get(OrePrefixes.ring, Materials.ElectrumFlux, 4L))
+                    GTOreDictUnificator.get(OrePrefixes.ring, Materials.NaquadahAlloy, 4L))
                 .circuit(1)
                 .itemOutputs(ItemList.Large_Fluid_Cell_Osmium.get(1L))
                 .duration(10 * SECONDS)
@@ -2268,10 +2268,7 @@ public class AssemblerRecipes implements Runnable {
         GTValues.RA.stdBuilder()
             .itemInputs(
                 GTOreDictUnificator.get(OrePrefixes.stick, Materials.SamariumMagnetic, 1),
-                GTOreDictUnificator.get(
-                    OrePrefixes.wireFine,
-                    NewHorizonsCoreMod.isModLoaded() ? Materials.ElectrumFlux : Materials.Osmium,
-                    16))
+                GTOreDictUnificator.get(OrePrefixes.wireFine, Materials.Osmium, 16))
             .circuit(1)
             .itemOutputs(ItemList.UV_Coil.get(1))
             .duration(10 * SECONDS)
