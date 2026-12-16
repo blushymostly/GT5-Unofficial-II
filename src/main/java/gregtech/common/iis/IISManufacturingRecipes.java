@@ -3,6 +3,7 @@ package gregtech.common.iis;
 import static gregtech.api.recipe.RecipeMaps.assemblerRecipes;
 import static gregtech.api.util.GTOreDictUnificator.get;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.init.Blocks;
@@ -21,9 +22,13 @@ import gregtech.api.enums.OreDictNames;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
 import gregtech.api.objects.OreDictItemStack;
+import gregtech.api.recipe.RecipeMap;
+import gregtech.api.util.AssemblyLineUtils;
 import gregtech.api.util.GTModHandler;
+import gregtech.api.util.GTRecipe;
 import gregtech.api.util.GTRecipeBuilder;
 import gregtech.api.util.GTUtility;
+import tectech.recipe.TecTechRecipeMaps;
 
 /** Manufacturing recipes for the IIS pack without NewHorizonsCoreMod. */
 public final class IISManufacturingRecipes {
@@ -136,40 +141,51 @@ public final class IISManufacturingRecipes {
     }
 
     /**
-     * ULV–MV keep original IIS hull+cable table crafts. HV–IV stay on assembler and LuV–UV on Assembly Line
-     * (stock GTNH paths); do not replace those with leftover table recipes that disagree with scanner/AL data.
-     * UHV/MAX energy and dynamo hatches stay on {@link IISProgression#registerTerminalRecipes()}.
+     * Ordinary (1A) Energy/Dynamo hatches ULV–UV use original IIS hull+cable (UV: wireGt04) table crafts.
+     * Stock GTNH assembler (HV–IV) and Assembly Line (LuV–UV) recipes — including scanner/AL data — are
+     * removed for those ordinary outputs so every path agrees. High-amp (4A/16A/64A…) hatches are untouched.
+     * UHV/MAX ordinary hatches stay on {@link IISProgression#registerTerminalRecipes()}.
      */
     private static void registerPowerHatches() {
-        Materials[] tableConductors = { Materials.Lead, Materials.Tin, Materials.Copper };
-        for (int tier = 0; tier < tableConductors.length; tier++) {
+        Materials[] conductors = { Materials.Lead, Materials.Tin, Materials.Copper, Materials.Gold,
+            Materials.Aluminium, Materials.Tungsten, Materials.VanadiumGallium, Materials.Naquadah,
+            Materials.NaquadahAlloy };
+        for (int tier = 0; tier < conductors.length; tier++) {
             String suffix = GTValues.VN[tier];
             ItemList hull = ItemList.valueOf("Hull_" + suffix);
             ItemList energy = ItemList.valueOf("Hatch_Energy_" + suffix);
             ItemList dynamo = ItemList.valueOf("Hatch_Dynamo_" + suffix);
-            Object conductor = OrePrefixes.cableGt01.get(tableConductors[tier]);
-            removePowerHatchCraftingRecipes(energy.get(1), dynamo.get(1));
+            OrePrefixes prefix = tier == 8 ? OrePrefixes.wireGt04 : OrePrefixes.cableGt01;
+            Object conductor = prefix.get(conductors[tier]);
+            removeOrdinaryPowerHatchRecipes(energy.get(1), dynamo.get(1));
             craft(energy, "CM ", 'M', hull, 'C', conductor);
             craft(dynamo, " MC", 'M', hull, 'C', conductor);
         }
-        // Drop any leftover table crafts for HV–UV so NEI/scanner AL and assembler recipes are the real path.
-        for (int tier = 3; tier <= 8; tier++) {
-            String suffix = GTValues.VN[tier];
-            removePowerHatchCraftingRecipes(
-                ItemList.valueOf("Hatch_Energy_" + suffix)
-                    .get(1),
-                ItemList.valueOf("Hatch_Dynamo_" + suffix)
-                    .get(1));
-        }
+        AssemblyLineUtils.invalidateRecipeCache();
     }
 
-    private static void removePowerHatchCraftingRecipes(ItemStack energy, ItemStack dynamo) {
+    /** Strip table, assembler, AL visual, and scanner AL entries for these ordinary hatch stacks only. */
+    private static void removeOrdinaryPowerHatchRecipes(ItemStack energy, ItemStack dynamo) {
         List<IRecipe> crafting = CraftingManager.getInstance()
             .getRecipeList();
-        crafting.removeIf(recipe -> isHatch(recipe.getRecipeOutput(), energy, dynamo));
+        crafting.removeIf(recipe -> isOrdinaryHatch(recipe.getRecipeOutput(), energy, dynamo));
+        for (RecipeMap<?> map : RecipeMap.ALL_RECIPE_MAPS.values()) {
+            var removed = new ArrayList<GTRecipe>();
+            for (GTRecipe recipe : map.getAllRecipes()) {
+                if (recipe.mOutputs.length == 1 && isOrdinaryHatch(recipe.mOutputs[0], energy, dynamo)) {
+                    removed.add(recipe);
+                }
+            }
+            if (!removed.isEmpty()) map.getBackend()
+                .removeRecipes(removed);
+        }
+        GTRecipe.RecipeAssemblyLine.sAssemblylineRecipes
+            .removeIf(recipe -> isOrdinaryHatch(recipe.mOutput, energy, dynamo));
+        TecTechRecipeMaps.researchableALRecipeList
+            .removeIf(recipe -> isOrdinaryHatch(recipe.mOutput, energy, dynamo));
     }
 
-    private static boolean isHatch(ItemStack stack, ItemStack energy, ItemStack dynamo) {
+    private static boolean isOrdinaryHatch(ItemStack stack, ItemStack energy, ItemStack dynamo) {
         return stack != null
             && (GTUtility.areStacksEqual(stack, energy, true) || GTUtility.areStacksEqual(stack, dynamo, true));
     }
