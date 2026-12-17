@@ -408,6 +408,12 @@ public class GTMod {
             tRunnable.run();
         }
 
+        if (Mods.GalacticraftMars.isModLoaded() && Mods.BetterQuesting.isModLoaded()) {
+            FMLCommonHandler.instance()
+                .bus()
+                .register(new gregtech.common.iis.IISSchematicTracker());
+        }
+
         if (Forestry.isModLoaded()) {
             // TODO: Refactor GTBees with proper state handling
             // noinspection InstantiationOfUtilityClass
@@ -463,6 +469,9 @@ public class GTMod {
         }
 
         proxy.onPostInitialization(event);
+        if (Mods.GalacticraftMars.isModLoaded() && !NewHorizonsCoreMod.isModLoaded()) {
+            gregtech.common.iis.IISRocketRecipes.register();
+        }
 
         if (DEBUG) {
             // Prints all the used MTE id and their associated TE name, turned on with -Dgt.debug=true in jvm args

@@ -9,9 +9,7 @@ import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 
 import bartworks.system.material.WerkstoffLoader;
-import goodgenerator.api.recipe.GoodGeneratorRecipeMaps;
 import goodgenerator.items.GGMaterial;
-import goodgenerator.util.ItemRefer;
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
@@ -20,7 +18,6 @@ import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
 import gregtech.api.recipe.RecipeMaps;
 import gregtech.api.util.GTModHandler;
-import gregtech.api.util.GTRecipeConstants;
 import gtPlusPlus.core.material.MaterialsAlloy;
 
 /** The IIS profile uses the current modular armor system. Its recipes normally come from CoreMod. */
@@ -253,22 +250,6 @@ final class IISMechanicalArmorRecipes {
             .eut(TierEU.RECIPE_IV)
             .addTo(RecipeMaps.assemblerRecipes);
 
-        GTValues.RA.stdBuilder()
-            .itemInputs(
-                get(OrePrefixes.plate, Materials.Naquadria, 2),
-                get(OrePrefixes.wireGt01, Materials.SuperconductorZPM, 8),
-                ItemRefer.HiC_T2.get(8),
-                ItemList.Naquarite_Universal_Insulator_Foil.get(4))
-            .fluidInputs(
-                Materials.NaquadahEnriched.getMolten(576),
-                Materials.Sunnarium.getMolten(576),
-                WerkstoffLoader.Krypton.getFluidOrGas(2000))
-            .itemOutputs(ItemList.Armor_Chip_T3.get(1))
-            .duration(100)
-            .eut(TierEU.RECIPE_ZPM)
-            .metadata(GTRecipeConstants.PRECISE_ASSEMBLER_CASING_TIER, 1)
-            .addTo(GoodGeneratorRecipeMaps.preciseAssemblerRecipes);
-
         GTModHandler.addCraftingRecipe(
             ItemList.Augment_Soulbound.get(1),
             new Object[] { "DCD", "BPO", "DCD", 'D', OrePrefixes.plate.get(Materials.DarkSteel), 'C',
@@ -386,17 +367,62 @@ final class IISMechanicalArmorRecipes {
             .eut(TierEU.RECIPE_IV)
             .addTo(RecipeMaps.assemblerRecipes);
 
+        // Optional IIS upgrades use the same chips and voltage as the other modules in each tier.
         GTValues.RA.stdBuilder()
             .itemInputs(
-                ItemList.Armor_Chip_T3.get(1),
-                ItemRefer.HiC_T2.get(4),
-                GTModHandler.getModItem(Mods.GraviSuite.ID, "itemSimpleItem", 4, 3),
-                ItemList.Field_Generator_LuV.get(2))
-            .fluidInputs(Materials.Neutronium.getMolten(2880), Materials.Tritanium.getMolten(1440))
-            .itemOutputs(ItemList.Augment_CreativeFlight.get(1))
-            .duration(1200)
-            .eut(TierEU.RECIPE_ZPM)
-            .metadata(GTRecipeConstants.PRECISE_ASSEMBLER_CASING_TIER, 2)
-            .addTo(GoodGeneratorRecipeMaps.preciseAssemblerRecipes);
+                ItemList.Armor_Chip_T1.get(1),
+                ItemList.Sensor_HV.get(1),
+                get(OrePrefixes.stick, Materials.SteelMagnetic, 4),
+                get(OrePrefixes.wireGt02, Materials.Copper, 8))
+            .fluidInputs(Materials.SolderingAlloy.getMolten(144))
+            .itemOutputs(ItemList.Augment_Magnet.get(1))
+            .duration(200)
+            .eut(TierEU.RECIPE_HV)
+            .addTo(RecipeMaps.assemblerRecipes);
+
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                ItemList.Armor_Chip_T1.get(1),
+                ItemList.Electric_Pump_HV.get(2),
+                get(OrePrefixes.plate, Materials.Rubber, 4))
+            .fluidInputs(Materials.SolderingAlloy.getMolten(144))
+            .itemOutputs(ItemList.Augment_SwimSpeed.get(1))
+            .duration(200)
+            .eut(TierEU.RECIPE_HV)
+            .addTo(RecipeMaps.assemblerRecipes);
+
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                ItemList.Armor_Chip_T2.get(1),
+                ItemList.Electric_Piston_IV.get(2),
+                get(OrePrefixes.spring, Materials.TungstenSteel, 4))
+            .fluidInputs(Materials.Tungsten.getMolten(288))
+            .itemOutputs(ItemList.Augment_JumpBoost.get(1))
+            .duration(400)
+            .eut(TierEU.RECIPE_IV)
+            .addTo(RecipeMaps.assemblerRecipes);
+
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                ItemList.Armor_Chip_T2.get(1),
+                ItemList.Electric_Pump_IV.get(1),
+                ItemList.FluidRegulator_IV.get(1))
+            .fluidInputs(Materials.Milk.getFluid(1_000))
+            .itemOutputs(ItemList.Augment_MilkInfusion.get(1))
+            .duration(400)
+            .eut(TierEU.RECIPE_IV)
+            .addTo(RecipeMaps.assemblerRecipes);
+
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                ItemList.Armor_Chip_T2.get(1),
+                get(OrePrefixes.plate, Materials.TungstenSteel, 4),
+                GTModHandler.getModItem(Mods.IndustrialCraft2.ID, "itemPartCarbonPlate", 4, 0),
+                ItemList.Electric_Pump_IV.get(2))
+            .fluidInputs(new FluidStack(FluidRegistry.getFluid("ic2coolant"), 2_000))
+            .itemOutputs(ItemList.Augment_FireImmunity.get(1))
+            .duration(400)
+            .eut(TierEU.RECIPE_IV)
+            .addTo(RecipeMaps.assemblerRecipes);
     }
 }

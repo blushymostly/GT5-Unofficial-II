@@ -60,11 +60,13 @@ public class ProcessingShaping implements gregtech.api.interfaces.IOreRecipeRegi
                     && (GTOreDictUnificator.get(OrePrefixes.block, aMaterial.mSmeltInto, 1L) != null)
                     && aMaterial != Materials.Ichorium
                     && aMaterial != Materials.Obsidian) {
+                    // Preserve the IIS uranium block recipe without a second matching input.
+                    boolean uranium = aPrefix == OrePrefixes.ingot && aMaterial == Materials.Uranium;
                     GTValues.RA.stdBuilder()
                         .itemInputs(GTUtility.copyAmount(9, aStack), ItemList.Shape_Extruder_Block.get(0L))
                         .itemOutputs(GTOreDictUnificator.get(OrePrefixes.block, aMaterial.mSmeltInto, tAmount))
-                        .duration(aMaterialMass * 9 * TICKS)
-                        .eut(calculateRecipeEU(aMaterial, 8 * tVoltageMultiplier))
+                        .duration(uranium ? 11 : aMaterialMass * 9 * TICKS)
+                        .eut(uranium ? 128 : calculateRecipeEU(aMaterial, 8 * tVoltageMultiplier))
                         .addTo(extruderRecipes);
 
                     // Allow creation of alloy smelter recipes for material recycling if < IV tier.

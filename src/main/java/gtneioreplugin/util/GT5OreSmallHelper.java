@@ -26,7 +26,9 @@ public class GT5OreSmallHelper {
 
     public static final List<ItemStack> SMALL_ORE_LIST = new ArrayList<>();
     public static final HashMap<String, OreSmallWrapper> SMALL_ORES_BY_NAME = new HashMap<>();
-    public static final HashMap<IOreMaterial, OreSmallWrapper> SMALL_ORES_BY_MAT = new HashMap<>();
+    public static final Multimap<IOreMaterial, OreSmallWrapper> SMALL_ORES_BY_MAT = MultimapBuilder.hashKeys()
+        .arrayListValues()
+        .build();
     public static final HashMap<String, IOreMaterial> ORE_DROP_TO_MAT = new HashMap<>();
     public static final HashMap<IOreMaterial, List<ItemStack>> ORE_MAT_TO_DROPS = new HashMap<>();
     /** {abbr dim name: wrapper} */
@@ -54,15 +56,11 @@ public class GT5OreSmallHelper {
             SMALL_ORES_BY_NAME.put(worldGen.mWorldGenName, wrapper);
             SMALL_ORES_BY_MAT.put(smallOreWorldGen.getMaterial(), wrapper);
 
-            if (ORE_MAT_TO_DROPS.containsKey(smallOreWorldGen.getMaterial())) {
-                throw new IllegalStateException(
-                    "Duplicate small ore world gen for material " + smallOreWorldGen.getMaterial());
-            }
-
             for (String abbrDimName : wrapper.enabledDims) {
                 oreSpawning.put(abbrDimName, wrapper);
             }
 
+            if (ORE_MAT_TO_DROPS.containsKey(material)) continue;
             info.stoneType = null;
             info.material = material;
             info.isSmall = true;
@@ -111,6 +109,7 @@ public class GT5OreSmallHelper {
         public final IOreMaterial material;
         public final String worldGenHeightRange;
         public final short amountPerChunk;
+        public final String amountLabel;
 
         /** {dimension name: enabled} */
         public final Set<String> allowedDimWithOrigNames;
@@ -122,6 +121,8 @@ public class GT5OreSmallHelper {
             this.material = ore.ore;
             this.worldGenHeightRange = ore.minY + "-" + ore.maxY;
             this.amountPerChunk = (short) ore.amount;
+            this.amountLabel = ore.mountain == null ? String.valueOf(ore.amount)
+                : gregtech.common.MountainDeposit.CHANCE_PERCENT + "% × " + ore.mountain.percent() + "%";
 
             this.allowedDimWithOrigNames = ore.dimsEnabled;
 

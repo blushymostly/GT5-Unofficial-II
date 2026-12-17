@@ -9727,11 +9727,11 @@ gt.blockmachines.basicgenerator.steamturbine.tooltip=Преобразует па
 
 # Basic Generators - Naquadah Reactor
 gt.blockmachines.basicgenerator.naquadah.tier.04.name=Наквадаховый реактор Mk-I
-gt.blockmachines.basicgenerator.naquadah.tier.04.tooltip=Требуется болты из обогащённого наквадаха
+gt.blockmachines.basicgenerator.naquadah.tier.04.tooltip=Требуются болты из обогащённого наквадаха
 gt.blockmachines.basicgenerator.naquadah.tier.05.name=Наквадаховый реактор Mk-II
-gt.blockmachines.basicgenerator.naquadah.tier.05.tooltip=Требуется стержни из обогащённого наквадаха
+gt.blockmachines.basicgenerator.naquadah.tier.05.tooltip=Требуются слитки обогащённого наквадаха
 gt.blockmachines.basicgenerator.naquadah.tier.06.name=Наквадаховый реактор Mk-III
-gt.blockmachines.basicgenerator.naquadah.tier.06.tooltip=Требуется длинные стержни из обогащённого наквадаха
+gt.blockmachines.basicgenerator.naquadah.tier.06.tooltip=Требуются ячейки с обогащённым наквадахом (1000 мБ)
 gt.blockmachines.basicgenerator.naquadah.tier.07.name=Наквадаховый реактор Mk-IV
 gt.blockmachines.basicgenerator.naquadah.tier.07.tooltip=Требуется наквадриевые болты
 gt.blockmachines.basicgenerator.naquadah.tier.08.name=Наквадаховый реактор Mk-V

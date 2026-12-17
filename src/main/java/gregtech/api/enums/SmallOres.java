@@ -35,6 +35,7 @@ import static galacticgreg.api.enums.DimensionDef.Triton;
 import static galacticgreg.api.enums.DimensionDef.VegaB;
 import static galacticgreg.api.enums.DimensionDef.Venus;
 
+import gregtech.common.MountainDeposit;
 import gregtech.common.SmallOreBuilder;
 import gregtech.common.WorldgenGTOreSmallPieces;
 
@@ -53,7 +54,13 @@ public enum SmallOres {
         .amount(32)
         .ore(Materials.Tin)
         .enableInDim(MehenBelt, Mars, Deimos, Ganymede, Proteus, Titan, EndAsteroids)
-        .enableInDim(NETHER, OW, THE_END)),
+        .enableInDim(NETHER, THE_END)),
+
+    IISTin(new SmallOreBuilder().name("ore.small.iis.tin")
+        .heightRange(60, 120)
+        .amount(32)
+        .ore(Materials.Tin)
+        .enableInDim(OW)),
 
     Bismuth(new SmallOreBuilder().name("ore.small.bismuth")
         .heightRange(80, 120)
@@ -529,7 +536,146 @@ public enum SmallOres {
         .heightRange(5, 115)
         .amount(4)
         .ore(Materials.CertusQuartzCharged)
-        .enableInDim(Horus));
+        .enableInDim(Horus)),
+
+    // IIS LEGACY profiles are separate to preserve other dimensions and their heights.
+    IISBismuth(new SmallOreBuilder().name("ore.small.iis.bismuth")
+        .heightRange(80, 120)
+        .amount(8)
+        .ore(Materials.Bismuth)
+        .enableInDim(OW)),
+
+    IISLead(new SmallOreBuilder().name("ore.small.iis.lead")
+        .heightRange(40, 80)
+        .amount(16)
+        .ore(Materials.Lead)
+        .enableInDim(OW)),
+
+    IISEmerald(new SmallOreBuilder().name("ore.small.iis.emerald")
+        .heightRange(5, 250)
+        .amount(1)
+        .ore(Materials.Emerald)
+        .enableInDim(OW)),
+
+    IISRuby(new SmallOreBuilder().name("ore.small.iis.ruby")
+        .heightRange(5, 250)
+        .amount(1)
+        .ore(Materials.Ruby)
+        .enableInDim(OW)),
+
+    IISSapphire(new SmallOreBuilder().name("ore.small.iis.sapphire")
+        .heightRange(5, 250)
+        .amount(1)
+        .ore(Materials.Sapphire)
+        .enableInDim(OW)),
+
+    IISGreenSapphire(new SmallOreBuilder().name("ore.small.iis.greensapphire")
+        .heightRange(5, 250)
+        .amount(1)
+        .ore(Materials.GreenSapphire)
+        .enableInDim(OW)),
+
+    IISOlivine(new SmallOreBuilder().name("ore.small.iis.olivine")
+        .heightRange(5, 250)
+        .amount(1)
+        .ore(Materials.Olivine)
+        .enableInDim(OW)),
+
+    IISTopaz(new SmallOreBuilder().name("ore.small.iis.topaz")
+        .heightRange(5, 250)
+        .amount(1)
+        .ore(Materials.Topaz)
+        .enableInDim(OW)),
+
+    IISTanzanite(new SmallOreBuilder().name("ore.small.iis.tanzanite")
+        .heightRange(5, 250)
+        .amount(1)
+        .ore(Materials.Tanzanite)
+        .enableInDim(OW)),
+
+    IISAmethyst(new SmallOreBuilder().name("ore.small.iis.amethyst")
+        .heightRange(5, 250)
+        .amount(1)
+        .ore(Materials.Amethyst)
+        .enableInDim(OW)),
+
+    IISOpal(new SmallOreBuilder().name("ore.small.iis.opal")
+        .heightRange(5, 250)
+        .amount(1)
+        .ore(Materials.Opal)
+        .enableInDim(OW)),
+
+    IISJasper(new SmallOreBuilder().name("ore.small.iis.jasper")
+        .heightRange(5, 250)
+        .amount(1)
+        .ore(Materials.Jasper)
+        .enableInDim(OW)),
+
+    IISBlueTopaz(new SmallOreBuilder().name("ore.small.iis.bluetopaz")
+        .heightRange(5, 250)
+        .amount(1)
+        .ore(Materials.BlueTopaz)
+        .enableInDim(OW)),
+
+    IISAmber(new SmallOreBuilder().name("ore.small.iis.amber")
+        .heightRange(5, 250)
+        .amount(1)
+        .ore(Materials.Amber)
+        .enableInDim(OW)),
+
+    IISFoolsRuby(new SmallOreBuilder().name("ore.small.iis.foolsruby")
+        .heightRange(5, 250)
+        .amount(1)
+        .ore(Materials.Spinel)
+        .enableInDim(OW)),
+
+    IISGarnetRed(new SmallOreBuilder().name("ore.small.iis.garnetred")
+        .heightRange(5, 250)
+        .amount(1)
+        .ore(Materials.GarnetRed)
+        .enableInDim(OW)),
+
+    IISGarnetYellow(new SmallOreBuilder().name("ore.small.iis.garnetyellow")
+        .heightRange(5, 250)
+        .amount(1)
+        .ore(Materials.GarnetYellow)
+        .enableInDim(OW)),
+
+    IISSulfur(new SmallOreBuilder().name("ore.small.iis.sulfur_o")
+        .heightRange(5, 15)
+        .amount(8)
+        .ore(Materials.Sulfur)
+        .enableInDim(OW)),
+
+    MountainTin(new SmallOreBuilder().name("ore.small.iis.mountain.tin")
+        .heightRange(100, 220)
+        .mountain(MountainDeposit.TIN, 0, 80)
+        .ore(Materials.Tin)
+        .enableInDim(OW)),
+
+    MountainCassiterite(new SmallOreBuilder().name("ore.small.iis.mountain.cassiterite")
+        .heightRange(100, 220)
+        .mountain(MountainDeposit.TIN, 80, 100)
+        .ore(Materials.Cassiterite)
+        .enableInDim(OW)),
+
+    MountainCopper(new SmallOreBuilder().name("ore.small.iis.mountain.copper")
+        .heightRange(100, 220)
+        .mountain(MountainDeposit.COPPER, 0, 40)
+        .ore(Materials.Copper)
+        .enableInDim(OW)),
+
+    MountainTetrahedrite(new SmallOreBuilder().name("ore.small.iis.mountain.tetrahedrite")
+        .heightRange(100, 220)
+        .mountain(MountainDeposit.COPPER, 40, 80)
+        .ore(Materials.Tetrahedrite)
+        .enableInDim(OW)),
+
+    MountainStibnite(new SmallOreBuilder().name("ore.small.iis.mountain.stibnite")
+        .heightRange(100, 220)
+        .mountain(MountainDeposit.COPPER, 80, 100)
+        .ore(Materials.Stibnite)
+        .enableInDim(OW));
     // spotless : on
 
     public final SmallOreBuilder smallOreBuilder;

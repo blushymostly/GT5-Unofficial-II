@@ -1,8 +1,10 @@
 package gregtech.common.iis;
 
 import static gregtech.api.recipe.RecipeMaps.blastFurnaceRecipes;
+import static gregtech.api.recipe.RecipeMaps.extruderRecipes;
 import static gregtech.api.recipe.RecipeMaps.mixerRecipes;
 import static gregtech.api.recipe.RecipeMaps.vacuumFreezerRecipes;
+import static gregtech.api.util.GTModHandler.getModItem;
 import static gregtech.api.util.GTOreDictUnificator.get;
 import static gregtech.api.util.GTRecipeBuilder.MINUTES;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
@@ -12,8 +14,13 @@ import static gregtech.api.util.GTRecipeConstants.COIL_HEAT;
 import static gregtech.api.util.GTRecipeConstants.NO_GAS;
 import static gregtech.api.util.GTRecipeConstants.NO_GAS_CIRCUIT_CONFIG;
 
+import net.minecraft.item.ItemStack;
+import net.minecraftforge.fluids.FluidRegistry;
+
 import gregtech.api.enums.GTValues;
+import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
+import gregtech.api.enums.Mods;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
 import gregtech.api.util.GTOreDictUnificator;
@@ -28,6 +35,8 @@ final class IISProductionRecipes {
     private IISProductionRecipes() {}
 
     static void register() {
+        registerExtruderRecipes();
+        registerRocketFuel();
         registerAluminium();
         registerTitanium();
         registerStainlessSteel();
@@ -75,6 +84,70 @@ final class IISProductionRecipes {
         freezer(Materials.Trinium);
         freezer(Materials.Tritanium);
         freezer(Materials.YttriumBariumCuprate);
+    }
+
+    // GTTweaker 2.3.4 builds the extruder recipe but never adds it to its map.
+    private static void registerExtruderRecipes() {
+        if (Mods.AppliedEnergistics2.isModLoaded()) {
+            extrude(
+                get(OrePrefixes.bolt, Materials.Iron, 1),
+                ItemList.Shape_Extruder_Rod,
+                getModItem(Mods.AppliedEnergistics2.ID, "item.ItemMultiPart", 1, 120),
+                60,
+                24);
+        }
+        if (!Mods.GalacticraftCore.isModLoaded()) return;
+        String gc = Mods.GalacticraftCore.ID;
+        extrude(
+            getModItem(Mods.IndustrialCraft2.ID, "blockAlloyGlass", 1, 0),
+            ItemList.Shape_Extruder_Pipe_Small,
+            getModItem(gc, "tile.oxygenPipe", 2, 0),
+            120,
+            128);
+        for (int meta = 0; meta <= 1; meta++) {
+            extrude(
+                getModItem(gc, "item.basicItem", 1, 7 - meta),
+                ItemList.Shape_Extruder_Cell,
+                getModItem(gc, "item.canister", 1, meta),
+                120,
+                32);
+        }
+        extrude(
+            getModItem(gc, "item.basicItem", 2, 9),
+            ItemList.Shape_Extruder_Bolt,
+            getModItem(gc, "item.steelPole", 1, 0),
+            600,
+            32);
+    }
+
+    private static void extrude(ItemStack input, ItemList shape, ItemStack output, int ticks, int eu) {
+        GTValues.RA.stdBuilder()
+            .itemInputs(input, shape.get(0))
+            .itemOutputs(output)
+            .duration(ticks)
+            .eut(eu)
+            .addTo(extruderRecipes);
+    }
+
+    private static void registerRocketFuel() {
+        // Use the canonical Forge fluid shared with Ender IO and the BQ fluid task.
+        GTValues.RA.stdBuilder()
+            .itemInputs(Materials.Dimethylhydrazine.getCells(1))
+            .fluidInputs(Materials.DinitrogenTetroxide.getGas(1_000))
+            .itemOutputs(Materials.Empty.getCells(1))
+            .fluidOutputs(FluidRegistry.getFluidStack("rocket_fuel", 2_000))
+            .duration(3 * SECONDS)
+            .eut(16)
+            .addTo(mixerRecipes);
+
+        GTValues.RA.stdBuilder()
+            .itemInputs(Materials.DinitrogenTetroxide.getCells(1))
+            .fluidInputs(Materials.Dimethylhydrazine.getFluid(1_000))
+            .itemOutputs(Materials.Empty.getCells(1))
+            .fluidOutputs(FluidRegistry.getFluidStack("rocket_fuel", 2_000))
+            .duration(3 * SECONDS)
+            .eut(16)
+            .addTo(mixerRecipes);
     }
 
     private static void registerTitanium() {

@@ -207,8 +207,6 @@ public final class IISContentPolicy {
         return name.startsWith("Mechanical_") || name.startsWith("Armor_")
             || name.startsWith("Augment_")
             || name.equals("ModificationTable")
-            || name.equals("NaquadahFuelRefinery")
-            || name.equals("LargeNaquadahReactor")
             || name.startsWith("Seismic_Prospector_")
             || name.startsWith("Generator_Naquadah_")
             || name.startsWith("RodNaquadah")
@@ -336,6 +334,14 @@ public final class IISContentPolicy {
             if (!valid(stack) || IISProgression.isDisabled(stack)) continue;
             if (stack.getItem() instanceof gregtech.api.items.ItemAugmentCore core && core.core.getChargeTier() > 8
                 || item == ItemList.Armor_Frame_Infinity
+                || item == ItemList.Armor_Chip_T3
+                || item == ItemList.Augment_SpaceSuit
+                || item == ItemList.Augment_HoloInventory
+                || item == ItemList.Augment_CreativeFlight
+                || item == ItemList.Augment_ForceField
+                || item == ItemList.Generator_Naquadah_Mark_IV
+                || item == ItemList.Generator_Naquadah_Mark_V
+                || item == ItemList.NaquadahFuelRefinery
                 || item.name()
                     .matches(
                         "Augment_(?:GogglesOfRevealing|ApprenticeStriders|ArchmageStriders|EldritchStriders|Terrasteel)")) {

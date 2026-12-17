@@ -88,15 +88,9 @@ public class PluginGT5SmallOreStat extends PluginGT5OreBase {
     }
 
     private boolean loadSmallOre(IOreMaterial material) {
-        OreSmallWrapper smallOre = GT5OreSmallHelper.SMALL_ORES_BY_MAT.get(material);
-
-        if (smallOre != null) {
-            addSmallOre(smallOre);
-
-            return true;
-        } else {
-            return false;
-        }
+        var profiles = GT5OreSmallHelper.SMALL_ORES_BY_MAT.get(material);
+        profiles.forEach(this::addSmallOre);
+        return !profiles.isEmpty();
     }
 
     private void addSmallOre(OreSmallWrapper smallOre) {
@@ -240,7 +234,7 @@ public class PluginGT5SmallOreStat extends PluginGT5OreBase {
                 titleBottom + 3);
             drawKeyValueLine(
                 "gtnop.gui.nei.amount",
-                String.valueOf(oreSmall.amountPerChunk),
+                oreSmall.amountLabel,
                 LEFT_PADDING + 20,
                 titleBottom + 16);
             drawKeyValueLine("gtnop.gui.nei.chanceDrops", "", LEFT_PADDING, chanceDropsPos);

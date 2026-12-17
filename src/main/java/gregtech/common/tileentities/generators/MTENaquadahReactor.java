@@ -91,7 +91,7 @@ public class MTENaquadahReactor extends MTEBasicGenerator {
 
     @Override
     public int getEfficiency() {
-        return mTier == 4 ? 80 : 100 + (50 * (mTier - 5));
+        return mTier <= 6 ? 40 + 10 * mTier : 100 + (50 * (mTier - 5));
     }
 
     @Override

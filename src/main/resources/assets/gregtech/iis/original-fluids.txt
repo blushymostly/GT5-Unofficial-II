@@ -187,3 +187,11 @@ squidink
 steam
 sulfuricacid
 water
+# IIS rocket propellants and alternative flight fuels
+1,1dimethylhydrazine
+dinitrogentetroxide
+rocket_fuel
+fluid.rocketfuelmixa
+fluid.rocketfuelmixb
+fluid.rocketfuelmixc
+fluid.rocketfuelmixd

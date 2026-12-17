@@ -74,7 +74,6 @@ public enum OreMixes {
         .density(4)
         .size(32)
         .enableInDim(
-            EndAsteroids,
             Maahes,
             Asteroids,
             BarnardE,
@@ -163,13 +162,25 @@ public enum OreMixes {
         .density(4)
         .size(24)
         .enableInDim(EndAsteroids, MehenBelt, Seth, Moon, Io, Miranda, TcetiE, Venus)
-        .enableInDim(OW, THE_END, TWILIGHT_FOREST)
+        .enableInDim(THE_END, TWILIGHT_FOREST)
         .heightRangeOverride(TwilightForest, 20, 32)
         .primary(Materials.Tin)
         .secondary(Materials.Tin)
         .inBetween(Materials.Cassiterite)
         .sporadic(Materials.Tin)
         .setLocalizedName(Materials.Cassiterite)),
+
+    IISCassiterite(new OreMixBuilder().name("ore.mix.iis.cassiterite")
+        .heightRange(40, 120)
+        .weight(100)
+        .density(5)
+        .size(32)
+        .enableInDim(OW)
+        .primary(Materials.Tin)
+        .secondary(Materials.Tin)
+        .inBetween(Materials.Cassiterite)
+        .sporadic(Materials.Tin)
+        .setLocalizedName(Materials.Tin, Materials.Cassiterite)),
 
     Tetrahedrite(new OreMixBuilder().name("ore.mix.tetrahedrite")
         .heightRange(80, 120)
@@ -1544,7 +1555,236 @@ public enum OreMixes {
         .primary(Materials.Galena)
         .secondary(Materials.Sphalerite)
         .inBetween(WerkstoffLoader.Fluorspar)
-        .sporadic(Materials.Barite));
+        .sporadic(Materials.Barite)),
+
+    // IIS LEGACY profiles are separate to preserve other dimensions and their heights.
+    IISTetrahedrite(new OreMixBuilder().name("ore.mix.iis.tetrahedrite")
+        .heightRange(80, 120)
+        .weight(80)
+        .density(4)
+        .size(32)
+        .enableInDim(OW)
+        .primary(Materials.Tetrahedrite)
+        .secondary(Materials.Tetrahedrite)
+        .inBetween(Materials.Copper)
+        .sporadic(Materials.Stibnite)
+        .setLocalizedName(Materials.Tetrahedrite, Materials.Copper, Materials.Stibnite)),
+
+    IISBauxite(new OreMixBuilder().name("ore.mix.iis.bauxite")
+        .heightRange(50, 90)
+        .weight(80)
+        .density(4)
+        .size(24)
+        .enableInDim(OW)
+        .primary(Materials.Bauxite)
+        .secondary(Materials.Bauxite)
+        .inBetween(Materials.Aluminium)
+        .sporadic(Materials.Ilmenite)
+        .setLocalizedName(Materials.Bauxite, Materials.Aluminium, Materials.Ilmenite)),
+
+    IISNickel(new OreMixBuilder().name("ore.mix.iis.nickel")
+        .heightRange(10, 40)
+        .weight(40)
+        .density(3)
+        .size(16)
+        .enableInDim(OW)
+        .primary(Materials.Garnierite)
+        .secondary(Materials.Nickel)
+        .inBetween(Materials.Cobaltite)
+        .sporadic(Materials.Pentlandite)
+        .setLocalizedName(Materials.Garnierite, Materials.Nickel, Materials.Cobaltite, Materials.Pentlandite)),
+
+    IISPlatinum(new OreMixBuilder().name("ore.mix.iis.platinum")
+        .heightRange(40, 50)
+        .weight(5)
+        .density(3)
+        .size(16)
+        .enableInDim(OW)
+        .primary(Materials.Cooperite)
+        .secondary(Materials.Palladium)
+        .inBetween(Materials.Platinum)
+        .sporadic(Materials.Iridium)
+        .setLocalizedName(Materials.Cooperite, Materials.Palladium, Materials.Platinum, Materials.Iridium)),
+
+    IISPitchblende(new OreMixBuilder().name("ore.mix.iis.pitchblende")
+        .heightRange(10, 40)
+        .weight(40)
+        .density(3)
+        .size(16)
+        .enableInDim(OW)
+        .primary(Materials.Pitchblende)
+        .secondary(Materials.Pitchblende)
+        .inBetween(Materials.Uranium)
+        .sporadic(Materials.Uraninite)
+        .setLocalizedName(Materials.Pitchblende, Materials.Uranium, Materials.Uraninite)),
+
+    IISUranium(new OreMixBuilder().name("ore.mix.iis.uranium")
+        .heightRange(20, 30)
+        .weight(10)
+        .density(3)
+        .size(16)
+        .enableInDim(OW)
+        .primary(Materials.Uraninite)
+        .secondary(Materials.Uraninite)
+        .inBetween(Materials.Uranium)
+        .sporadic(Materials.Uranium)
+        .setLocalizedName(Materials.Uraninite, Materials.Uranium)),
+
+    IISMonazite(new OreMixBuilder().name("ore.mix.iis.monazite")
+        .heightRange(20, 40)
+        .weight(30)
+        .density(3)
+        .size(16)
+        .enableInDim(OW)
+        .primary(Materials.Bastnasite)
+        .secondary(Materials.Bastnasite)
+        .inBetween(Materials.Monazite)
+        .sporadic(Materials.Neodymium)
+        .setLocalizedName(Materials.Bastnasite, Materials.Monazite, Materials.Neodymium)),
+
+    IISMolybdenum(new OreMixBuilder().name("ore.mix.iis.molybdenum")
+        .heightRange(20, 40)
+        .weight(5)
+        .density(3)
+        .size(16)
+        .enableInDim(OW)
+        .primary(Materials.Wulfenite)
+        .secondary(Materials.Molybdenite)
+        .inBetween(Materials.Molybdenum)
+        .sporadic(Materials.Powellite)
+        .setLocalizedName(Materials.Wulfenite, Materials.Molybdenite, Materials.Molybdenum, Materials.Powellite)),
+
+    IISTungstate(new OreMixBuilder().name("ore.mix.iis.tungstate")
+        .heightRange(20, 50)
+        .weight(10)
+        .density(3)
+        .size(16)
+        .enableInDim(OW)
+        .primary(Materials.Scheelite)
+        .secondary(Materials.Scheelite)
+        .inBetween(Materials.Tungstate)
+        .sporadic(Materials.Lithium)
+        .setLocalizedName(Materials.Scheelite, Materials.Tungstate, Materials.Lithium)),
+
+    IISSapphire(new OreMixBuilder().name("ore.mix.iis.sapphire")
+        .heightRange(10, 40)
+        .weight(60)
+        .density(3)
+        .size(16)
+        .enableInDim(OW)
+        .primary(Materials.Almandine)
+        .secondary(Materials.Pyrope)
+        .inBetween(Materials.Sapphire)
+        .sporadic(Materials.GreenSapphire)
+        .setLocalizedName(Materials.Almandine, Materials.Pyrope, Materials.Sapphire, Materials.GreenSapphire)),
+
+    IISQuartz(new OreMixBuilder().name("ore.mix.iis.quartz")
+        .heightRange(40, 80)
+        .weight(60)
+        .density(3)
+        .size(16)
+        .enableInDim(OW)
+        .primary(Materials.Quartzite)
+        .secondary(Materials.Barite)
+        .inBetween(Materials.CertusQuartz)
+        .sporadic(Materials.CertusQuartz)
+        .setLocalizedName(Materials.Quartzite, Materials.Barite, Materials.CertusQuartz)),
+
+    IISOlivine(new OreMixBuilder().name("ore.mix.iis.olivine")
+        .heightRange(10, 40)
+        .weight(60)
+        .density(3)
+        .size(16)
+        .enableInDim(OW)
+        .primary(Materials.Bentonite)
+        .secondary(Materials.Magnesite)
+        .inBetween(Materials.Olivine)
+        .sporadic(Materials.Glauconite)
+        .setLocalizedName(Materials.Bentonite, Materials.Magnesite, Materials.Olivine, Materials.Glauconite)),
+
+    IISGalena(new OreMixBuilder().name("ore.mix.iis.galena")
+        .heightRange(30, 60)
+        .weight(40)
+        .density(5)
+        .size(16)
+        .enableInDim(OW)
+        .primary(Materials.Galena)
+        .secondary(Materials.Galena)
+        .inBetween(Materials.Silver)
+        .sporadic(Materials.Lead)
+        .setLocalizedName(Materials.Galena, Materials.Silver, Materials.Lead)),
+
+    IISBeryllium(new OreMixBuilder().name("ore.mix.iis.beryllium")
+        .heightRange(5, 30)
+        .weight(30)
+        .density(3)
+        .size(16)
+        .enableInDim(OW)
+        .primary(Materials.Beryllium)
+        .secondary(Materials.Beryllium)
+        .inBetween(Materials.Emerald)
+        .sporadic(Materials.Thorium)
+        .setLocalizedName(Materials.Beryllium, Materials.Emerald, Materials.Thorium)),
+
+    IISMoonSapphire(new OreMixBuilder().name("ore.mix.iis.custom.00")
+        .heightRange(20, 50)
+        .weight(10)
+        .density(2)
+        .size(16)
+        .enableInDim(Moon)
+        .primary(Materials.Sapphire)
+        .secondary(Materials.MeteoricIron)
+        .inBetween(Materials.Platinum)
+        .sporadic(Materials.Iridium)
+        .setLocalizedName(Materials.Sapphire, Materials.MeteoricIron, Materials.Platinum, Materials.Iridium)),
+
+    IISMarsTitanium(new OreMixBuilder().name("ore.mix.iis.custom.01")
+        .heightRange(50, 120)
+        .weight(50)
+        .density(3)
+        .size(16)
+        .enableInDim(Mars)
+        .primary(Materials.Titanium)
+        .secondary(Materials.Tungsten)
+        .inBetween(Materials.Neodymium)
+        .sporadic(Materials.Vanadium)
+        .setLocalizedName(Materials.Titanium, Materials.Tungsten, Materials.Neodymium, Materials.Vanadium)),
+
+    IISMarsGraphite(new OreMixBuilder().name("ore.mix.iis.custom.02")
+        .heightRange(5, 40)
+        .weight(20)
+        .density(2)
+        .size(16)
+        .enableInDim(Mars)
+        .primary(Materials.Graphite)
+        .secondary(Materials.Ruby)
+        .inBetween(Materials.Desh)
+        .sporadic(Materials.Diamond)
+        .setLocalizedName(Materials.Graphite, Materials.Ruby, Materials.Desh, Materials.Diamond)),
+
+    IISMarsNaquadah(new OreMixBuilder().name("ore.mix.iis.custom.03")
+        .heightRange(10, 20)
+        .weight(10)
+        .density(2)
+        .size(16)
+        .enableInDim(Mars)
+        .primary(Materials.Naquadah)
+        .secondary(Materials.Europium)
+        .inBetween(Materials.Naquadah)
+        .sporadic(Materials.Naquadah)
+        .setLocalizedName(Materials.Naquadah, Materials.Europium)),
+
+    IISAsteroidsLutetium(new OreMixBuilder().name("ore.mix.iis.custom.04")
+        .heightRange(20, 200)
+        .weight(30)
+        .density(8)
+        .size(24)
+        .enableInDim(Asteroids)
+        .primary(Materials.Lutetium)
+        .secondary(Materials.Naquadah)
+        .inBetween(Materials.Gallium)
+        .sporadic(Materials.NaquadahEnriched)
+        .setLocalizedName(Materials.Lutetium, Materials.Naquadah, Materials.Gallium, Materials.NaquadahEnriched));
     // spotless : on
 
     public static final OreMixes[] VALUES = values();

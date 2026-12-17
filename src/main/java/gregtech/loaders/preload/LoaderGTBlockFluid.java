@@ -2007,6 +2007,14 @@ public class LoaderGTBlockFluid implements Runnable {
             }
         }
 
+        // The IIS Mark III consumes a full 1000 mB cell and returns the same volume of spent metal.
+        for (Materials metal : new Materials[] { Materials.NaquadahEnriched, Materials.Naquadah }) {
+            FluidContainerRegistry.registerFluidContainer(
+                metal.getMolten(1_000),
+                GTOreDictUnificator.get(OrePrefixes.cell, metal, 1),
+                ItemList.Cell_Empty.get(1));
+        }
+
         FluidContainerRegistry.registerFluidContainer(
             new FluidContainerRegistry.FluidContainerData(
                 Materials.SaltWater.getFluid(250),

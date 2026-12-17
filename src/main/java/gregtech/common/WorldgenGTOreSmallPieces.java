@@ -28,6 +28,7 @@ public class WorldgenGTOreSmallPieces extends GTWorldgen implements IWorldgenLay
     public final short mMaxY;
     public final short mAmount;
     private final IOreMaterial mMaterial;
+    private final MountainDeposit.Component mountain;
 
     public final String mBiome;
     private final Set<String> mAllowedDimensions;
@@ -40,6 +41,7 @@ public class WorldgenGTOreSmallPieces extends GTWorldgen implements IWorldgenLay
         this.mMaxY = (short) Math.max(this.mMinY + 1, ore.maxY);
         this.mAmount = (short) Math.max(1, ore.amount);
         this.mMaterial = ore.ore;
+        this.mountain = ore.mountain;
         this.mBiome = "None";
         this.mAllowedDimensions = new HashSet<>(ore.dimsEnabled);
         this.mAllowedStone = ore.stoneCategories == null ? null : new HashSet<>(ore.stoneCategories);
@@ -119,6 +121,17 @@ public class WorldgenGTOreSmallPieces extends GTWorldgen implements IWorldgenLay
 
         if (!mAllowedDimensions.contains(DimensionDef.getDimensionName(world))) {
             return false;
+        }
+
+        if (mountain != null) {
+            mountain.generate(
+                world.getSeed(),
+                chunkX + 8,
+                chunkZ + 8,
+                mMinY,
+                mMaxY,
+                (x, y, z) -> OreManager.setOreForWorldGen(world, x, y, z, null, mMaterial, true));
+            return true;
         }
 
         int count = 0;

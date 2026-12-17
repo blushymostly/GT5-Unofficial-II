@@ -1,5 +1,6 @@
 package gregtech.test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -12,18 +13,60 @@ import java.util.Comparator;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.FurnaceRecipes;
+import net.minecraftforge.fluids.FluidContainerRegistry;
 
 import org.junit.jupiter.api.Test;
 
+import gregtech.api.GregTechAPI;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.OrePrefixes;
+import gregtech.api.metatileentity.implementations.MTEBasicGenerator;
 import gregtech.api.recipe.RecipeMaps;
 import gregtech.api.util.GTOreDictUnificator;
 import gregtech.common.iis.IISContentPolicy;
 import gregtech.common.iis.IISProgression;
 
 class IISContentPolicyTest {
+
+    @Test
+    void classicNaquadahFuelsReturnSpentMetal() {
+        OrePrefixes[] forms = { OrePrefixes.bolt, OrePrefixes.ingot, OrePrefixes.cell };
+        long[] energy = { 20_000_000L, 180_000_000L, 1_400_000_000L };
+        for (int i = 0; i < forms.length; i++) {
+            var reactor = (MTEBasicGenerator) GregTechAPI.METATILEENTITIES[1190 + i];
+            ItemStack input = GTOreDictUnificator.get(forms[i], Materials.NaquadahEnriched, 1);
+            ItemStack output = reactor.getEmptyContainer(input);
+            assertEquals(energy[i], reactor.getFuelValue(input, true));
+            assertTrue(ItemStack.areItemStacksEqual(GTOreDictUnificator.get(forms[i], Materials.Naquadah, 1), output));
+            if (forms[i] == OrePrefixes.cell) {
+                assertTrue(Materials.NaquadahEnriched.getMolten(1000)
+                    .isFluidStackIdentical(FluidContainerRegistry.getFluidForFilledItem(input)));
+                assertTrue(Materials.Naquadah.getMolten(1000)
+                    .isFluidStackIdentical(FluidContainerRegistry.getFluidForFilledItem(output)));
+            }
+        }
+        assertTrue(GregTechAPI.METATILEENTITIES[15537] == null);
+    }
+
+    @Test
+    void retainedArmorUpgradesHaveAssemblerRoutes() {
+        for (ItemList upgrade : new ItemList[] { ItemList.Augment_Magnet, ItemList.Augment_SwimSpeed,
+            ItemList.Augment_JumpBoost, ItemList.Augment_MilkInfusion, ItemList.Augment_FireImmunity }) {
+            assertFalse(IISProgression.isDisabled(upgrade.get(1)));
+            assertTrue(
+                RecipeMaps.assemblerRecipes.getAllRecipes()
+                    .stream()
+                    .anyMatch(recipe -> ItemStack.areItemStacksEqual(recipe.getOutput(0), upgrade.get(1))),
+                upgrade.name());
+        }
+        for (ItemList item : new ItemList[] { ItemList.Augment_CreativeFlight, ItemList.Augment_ForceField,
+            ItemList.Augment_HoloInventory, ItemList.Augment_SpaceSuit, ItemList.Armor_Chip_T3,
+            ItemList.Generator_Naquadah_Mark_IV, ItemList.Generator_Naquadah_Mark_V, ItemList.NaquadahFuelRefinery }) {
+            assertTrue(IISProgression.isDisabled(item.get(1)), item.name());
+        }
+    }
+
 
     @Test
     void absentModMaterialsAndUnrequestedSystemsAreExcluded() {

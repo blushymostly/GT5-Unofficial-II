@@ -16,6 +16,14 @@ public class SmallOreBuilder {
     public Set<String> dimsEnabled = new HashSet<>();
     public int minY, maxY, amount;
     public IOreMaterial ore;
+    public MountainDeposit.Component mountain;
+
+    public SmallOreBuilder mountain(MountainDeposit deposit, int from, int to) {
+        mountain = new MountainDeposit.Component(deposit, from, to);
+        // Nominal average per chunk for consumers which only support integer weights.
+        amount = Math.max(1, Math.round(5f * mountain.percent() / 100));
+        return this;
+    }
     public Set<IStoneCategory> stoneCategories;
     public boolean defaultStoneCategories = true;
 

@@ -87,56 +87,6 @@ public class RecipeLoader {
             .eut(TierEU.RECIPE_EV)
             .addTo(assemblerRecipes);
 
-        // LNR Controller - Large Naquadah Reactor
-        GTValues.RA.stdBuilder()
-            .metadata(
-                RESEARCH_ITEM,
-                ItemList.Generator_Naquadah_Mark_III.get(1)
-                    .copy())
-            .metadata(SCANNING, new Scanning(2 * MINUTES + 30 * SECONDS, TierEU.RECIPE_LuV))
-            .itemInputs(
-                GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Adamantium, 8),
-                ItemRefer.Radiation_Protection_Plate.get(16),
-                ItemList.Field_Generator_ZPM.get(2),
-                ItemList.Electric_Pump_ZPM.get(8),
-                new Object[] { OrePrefixes.circuit.get(Materials.UV), 4 },
-                GTOreDictUnificator.get(OrePrefixes.wireGt08, Materials.SuperconductorLuV, 8),
-                GTOreDictUnificator.get(OrePrefixes.pipeHuge, Materials.Naquadah, 4),
-                GTOreDictUnificator.get(OrePrefixes.plate, Materials.PrismaticNaquadah, 8),
-                GTOreDictUnificator.get(OrePrefixes.screw, Materials.Osmium, 16))
-            .fluidInputs(
-                Materials.Trinium.getMolten(4 * INGOTS),
-                MaterialsAlloy.INDALLOY_140.getFluidStack(32 * INGOTS),
-                Materials.Lubricant.getFluid(8_000))
-            .itemOutputs(ItemList.LargeNaquadahReactor.get(1))
-            .eut(TierEU.RECIPE_UV)
-            .duration(60 * SECONDS)
-            .addTo(AssemblyLine);
-
-        // LNR Casing
-        GTValues.RA.stdBuilder()
-            .itemInputs(
-                ItemRefer.Radiation_Protection_Plate.get(6),
-                ItemList.Radiation_Proof_Prismatic_Naquadah_Composite_Sheet.get(2),
-                GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Europium, 1),
-                ItemList.Field_Generator_MV.get(1))
-            .circuit(1)
-            .itemOutputs(ItemRefer.Field_Restriction_Casing.get(1))
-            .duration(20 * SECONDS)
-            .eut(TierEU.RECIPE_EV)
-            .addTo(assemblerRecipes);
-
-        // LNR Frame
-        GTValues.RA.stdBuilder()
-            .itemInputs(
-                GTOreDictUnificator.get(OrePrefixes.stickLong, Materials.PrismaticNaquadah, 8),
-                GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.HSSE, 4))
-            .circuit(24)
-            .itemOutputs(ItemRefer.Radiation_Proof_Steel_Frame_Box.get(1))
-            .duration(16 * SECONDS)
-            .eut(TierEU.RECIPE_EV)
-            .addTo(assemblerRecipes);
-
         // Uranium Liquid Fuel Process Line
         GTValues.RA.stdBuilder()
             .itemInputs(
@@ -654,34 +604,6 @@ public class RecipeLoader {
             .eut(TierEU.RECIPE_IV / 2)
             .metadata(COIL_HEAT, 3400)
             .addTo(blastFurnaceRecipes);
-
-        // Naquadah Fuel Refinery
-        GTValues.RA.stdBuilder()
-            .metadata(
-                RESEARCH_ITEM,
-                ItemList.Generator_Naquadah_Mark_V.get(1)
-                    .copy())
-            .metadata(SCANNING, new Scanning(2 * MINUTES + 30 * SECONDS, TierEU.RECIPE_UV))
-            .itemInputs(
-                GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Osmiridium, 8),
-                ItemRefer.Advanced_Radiation_Protection_Plate.get(64),
-                ItemList.Field_Generator_UV.get(8),
-                ItemList.Electric_Pump_UHV.get(2),
-                new Object[] { OrePrefixes.circuit.get(Materials.UEV), 4 },
-                GTOreDictUnificator.get(OrePrefixes.pipeHuge, Materials.MysteriousCrystal, 8),
-                ItemList.Circuit_Wafer_NPIC.get(16),
-                ItemList.UHV_Coil.get(64),
-                new Object[] { "craftingLensYellow", 16 },
-                GTOreDictUnificator.get(OrePrefixes.screw, Materials.Thulium, 64))
-            .fluidInputs(
-                Materials.Quantium.getMolten(1 * STACKS),
-                Materials.DraconiumAwakened.getMolten(32 * INGOTS),
-                GGMaterial.extremelyUnstableNaquadah.getMolten(10 * INGOTS),
-                MaterialsAlloy.INDALLOY_140.getFluidStack(1 * STACKS + 36 * INGOTS))
-            .itemOutputs(ItemList.NaquadahFuelRefinery.get(1))
-            .eut(TierEU.RECIPE_UHV)
-            .duration(60 * SECONDS)
-            .addTo(AssemblyLine);
 
         // Advanced Radiation Proof Plate
         GTValues.RA.stdBuilder()

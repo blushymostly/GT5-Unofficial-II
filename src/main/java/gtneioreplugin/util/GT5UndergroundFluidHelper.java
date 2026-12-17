@@ -90,6 +90,7 @@ public class GT5UndergroundFluidHelper {
     @SuppressWarnings("SwitchStatementWithTooFewBranches")
     private static String getDimensionFromID(int id) {
         return switch (id) {
+            case -1 -> "Ne";
             case 0 -> "Ow";
             default -> null;
         };

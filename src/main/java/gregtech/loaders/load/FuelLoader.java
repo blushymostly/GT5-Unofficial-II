@@ -49,23 +49,23 @@ public class FuelLoader implements Runnable {
             .itemOutputs(GTOreDictUnificator.get(OrePrefixes.bolt, Materials.Naquadah, 1L))
             .duration(0)
             .eut(0)
-            .metadata(FUEL_VALUE, 50_000)
+            .metadata(FUEL_VALUE, 25_000)
             .addTo(smallNaquadahReactorFuels);
 
         GTValues.RA.stdBuilder()
-            .itemInputs(GTOreDictUnificator.get(OrePrefixes.stick, Materials.NaquadahEnriched, 1L))
-            .itemOutputs(GTOreDictUnificator.get(OrePrefixes.stick, Materials.Naquadah, 1L))
+            .itemInputs(GTOreDictUnificator.get(OrePrefixes.ingot, Materials.NaquadahEnriched, 1L))
+            .itemOutputs(GTOreDictUnificator.get(OrePrefixes.ingot, Materials.Naquadah, 1L))
             .duration(0)
             .eut(0)
-            .metadata(FUEL_VALUE, 250_000)
+            .metadata(FUEL_VALUE, 200_000)
             .addTo(largeNaquadahReactorFuels);
 
         GTValues.RA.stdBuilder()
-            .itemInputs(GTOreDictUnificator.get(OrePrefixes.stickLong, Materials.NaquadahEnriched, 1L))
-            .itemOutputs(GTOreDictUnificator.get(OrePrefixes.stickLong, Materials.Naquadah, 1L))
+            .itemInputs(GTOreDictUnificator.get(OrePrefixes.cell, Materials.NaquadahEnriched, 1L))
+            .itemOutputs(GTOreDictUnificator.get(OrePrefixes.cell, Materials.Naquadah, 1L))
             .duration(0)
             .eut(0)
-            .metadata(FUEL_VALUE, 500_000)
+            .metadata(FUEL_VALUE, 1_400_000)
             .addTo(hugeNaquadahReactorFuels);
 
         GTValues.RA.stdBuilder()
