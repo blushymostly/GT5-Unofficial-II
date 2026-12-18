@@ -203,6 +203,7 @@ public class GTNEIDefaultHandler extends TemplateRecipeHandler {
                 cache = recipes.stream()
                     .filter(r -> !r.mHidden)
                     .sorted(neiProperties.comparator)
+                    .filter(IISRecipeFilter.distinctMachines())
                     .map(this::createCachedRecipe)
                     .peek(frontend::prepareRecipe)
                     .collect(Collectors.toList());

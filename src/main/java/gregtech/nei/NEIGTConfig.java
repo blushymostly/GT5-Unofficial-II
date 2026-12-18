@@ -195,6 +195,7 @@ public class NEIGTConfig implements IConfigureNEI {
     }
 
     private void registerFilters() {
+        API.addRecipeFilter(IISRecipeFilter::new);
         API.addSearchProvider(
             new SearchParserProvider('=', "chemicalFormula", EnumChatFormatting.GREEN, ChemicalFormulaFilter::new));
 
