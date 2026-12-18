@@ -88,9 +88,10 @@ public class PluginGT5SmallOreStat extends PluginGT5OreBase {
     }
 
     private boolean loadSmallOre(IOreMaterial material) {
-        var profiles = GT5OreSmallHelper.SMALL_ORES_BY_MAT.get(material);
-        profiles.forEach(this::addSmallOre);
-        return !profiles.isEmpty();
+        int previousSize = arecipes.size();
+        GT5OreSmallHelper.SMALL_ORES_BY_MAT.get(material)
+            .forEach(this::addSmallOre);
+        return arecipes.size() > previousSize;
     }
 
     private void addSmallOre(OreSmallWrapper smallOre) {
@@ -106,6 +107,8 @@ public class PluginGT5SmallOreStat extends PluginGT5OreBase {
             getOresAndDusts(smallOre, StoneType.STONE_TYPES, ores, dusts);
         }
 
+        // The ore index is built before IIS finishes filtering materials. Never render an empty placeholder.
+        if (ores.isEmpty()) return;
         this.arecipes.add(
             new CachedOreSmallRecipe(smallOre, ores, dusts, GT5OreSmallHelper.ORE_MAT_TO_DROPS.get(smallOre.material)));
     }
@@ -116,15 +119,15 @@ public class PluginGT5SmallOreStat extends PluginGT5OreBase {
             info.material = smallOre.material;
             info.isSmall = true;
 
-            IOreAdapter<?> adapter = OreManager.getAdapter(info);
-            assert adapter != null;
             for (StoneType stoneType : stoneTypes) {
                 info.stoneType = stoneType;
+                IOreAdapter<?> adapter = OreManager.getAdapter(info);
+                if (adapter == null) continue;
 
-                if (adapter.supports(info)) {
-                    ores.add(adapter.getStack(info, 1));
-                    dusts.add(stoneType.getDust(true, 1));
-                }
+                ItemStack ore = adapter.getStack(info, 1);
+                if (ore == null) continue;
+                ores.add(ore);
+                dusts.add(stoneType.getDust(true, 1));
             }
         }
     }
