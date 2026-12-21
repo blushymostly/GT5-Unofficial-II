@@ -21,6 +21,7 @@ import gregtech.api.GregTechAPI;
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
+import gregtech.api.enums.MetaTileEntityIDs;
 import gregtech.api.enums.OreDictNames;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.VoltageIndex;
@@ -75,6 +76,13 @@ public final class IISProgression {
 
     /** Called only by registered prototypes, before their textures and voltage-dependent state are constructed. */
     public static int machineTier(int id, Class<?> type, int tier) {
+        // IIS ends at UV -> MAX. These ME endpoints have no lower-tier equivalent for their function.
+        if (id == MetaTileEntityIDs.INPUT_HATCH_ME_ADVANCED.ID || id == MetaTileEntityIDs.CRAFTING_INPUT_ME.ID
+            || id == MetaTileEntityIDs.CRAFTING_INPUT_SLAVE.ID
+            || id == MetaTileEntityIDs.INPUT_BUS_PATTERN_PROVIDER_UHV.ID) {
+            TERMINAL_IDS.add(id);
+            return VoltageIndex.MAX;
+        }
         boolean fluidHatch = type.getSimpleName()
             .equals("MTEHatchInput")
             || type.getSimpleName()

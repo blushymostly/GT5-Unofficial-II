@@ -112,7 +112,7 @@ public class MTEHatchPatternProvider extends MTEHatchInputBus {
             case 6 -> 45; // LuV (49->45)
             case 7 -> 63; // ZPM (64->63)
             case 8 -> 81; // UV (81)
-            case 9 -> 99; // UHV (100->99)
+            case 9, gregtech.api.enums.VoltageIndex.MAX -> 99; // GTNH UHV, IIS MAX
             default -> 9; // should be unreachable
         };
     }

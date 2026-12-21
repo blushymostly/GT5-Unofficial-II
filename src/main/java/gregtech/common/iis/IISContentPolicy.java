@@ -369,6 +369,19 @@ public final class IISContentPolicy {
             if (item.name()
                 .startsWith("Mechanical_"))
                 seed(key(stack), "approved modular armor assembled in the modification table");
+            if (switch (item) {
+                case Hatch_Output_Bus_ME, Hatch_Output_ME, Hatch_Input_Bus_ME, Hatch_Input_Bus_ME_Advanced,
+                    Hatch_Input_ME, Hatch_Input_ME_Advanced, Hatch_CraftingInput_Bus_ME,
+                    Hatch_CraftingInput_Bus_ME_ItemOnly, Hatch_CraftingInput_Bus_Slave,
+                    Hatch_PatternProvider_Crafting_IV, Hatch_PatternProvider_Crafting_LuV,
+                    Hatch_PatternProvider_Crafting_ZPM, Hatch_PatternProvider_Crafting_UV,
+                    Hatch_PatternProvider_Crafting_UHV, LargeMolecularAssembler -> true;
+                default -> false;
+            }) {
+                String me = key(stack);
+                seed(me, "ME network integration");
+                roots.add(me);
+            }
             if (item == ItemList.HV_Coil || item == ItemList.EV_Coil
                 || item == ItemList.IV_Coil
                 || item == ItemList.LuV_Coil

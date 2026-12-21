@@ -1,6 +1,7 @@
 package gregtech.common.iis;
 
 import static gregtech.api.recipe.RecipeMaps.blastFurnaceRecipes;
+import static gregtech.api.recipe.RecipeMaps.electrolyzerRecipes;
 import static gregtech.api.recipe.RecipeMaps.extruderRecipes;
 import static gregtech.api.recipe.RecipeMaps.fluidExtractionRecipes;
 import static gregtech.api.recipe.RecipeMaps.fusionRecipes;
@@ -41,6 +42,14 @@ final class IISProductionRecipes {
     private IISProductionRecipes() {}
 
     static void register() {
+        if (Mods.AppliedEnergistics2.isModLoaded()) {
+            GTValues.RA.stdBuilder()
+                .itemInputs(get(OrePrefixes.gem, Materials.CertusQuartz, 1))
+                .itemOutputs(getModItem(Mods.AppliedEnergistics2.ID, "item.ItemMultiMaterial", 1, 1))
+                .duration(100 * SECONDS)
+                .eut(TierEU.RECIPE_LV)
+                .addTo(electrolyzerRecipes);
+        }
         registerExtruderRecipes();
         registerIndustrialBiomass();
         registerOxygenPlasma();
