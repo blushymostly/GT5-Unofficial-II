@@ -40,6 +40,7 @@ public final class IISContent {
 
     public static void registerItems() {
         IISCokeOvenItems.register();
+        IISMassProduction.registerItems();
     }
 
     public static void registerFluids() {

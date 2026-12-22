@@ -53,6 +53,7 @@ import gregtech.api.casing.Casings;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.Mods;
 import gregtech.api.enums.Textures;
+import gregtech.common.iis.IISMassProduction;
 import gregtech.api.interfaces.IIconContainer;
 import gregtech.api.interfaces.ITexture;
 import gregtech.api.interfaces.IToolStats;
@@ -387,8 +388,8 @@ public abstract class MTEAirFilterBase extends MTEEnhancedMultiBlockBase<MTEAirF
                 cleanFilter = GTModHandler.getModItem(Mods.NewHorizonsCoreMod.ID, "AdsorptionFilter", 1, 0);
             }
             if (cleanFilter == null) {
-                // fallback for dev environment
-                cleanFilter = new ItemStack(Blocks.stone);
+                cleanFilter = Mods.NewHorizonsCoreMod.isModLoaded() ? new ItemStack(Blocks.stone)
+                    : IISMassProduction.cleanFilter();
             }
         }
         return cleanFilter.copy();
@@ -400,8 +401,8 @@ public abstract class MTEAirFilterBase extends MTEEnhancedMultiBlockBase<MTEAirF
                 dirtyFilter = GTModHandler.getModItem(Mods.NewHorizonsCoreMod.ID, "AdsorptionFilterDirty", 1, 0);
             }
             if (dirtyFilter == null) {
-                // fallback for dev environment
-                dirtyFilter = new ItemStack(Blocks.cobblestone);
+                dirtyFilter = Mods.NewHorizonsCoreMod.isModLoaded() ? new ItemStack(Blocks.cobblestone)
+                    : IISMassProduction.dirtyFilter();
             }
         }
         return dirtyFilter.copy();

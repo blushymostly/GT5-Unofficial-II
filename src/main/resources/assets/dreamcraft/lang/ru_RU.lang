@@ -1,3 +1,6 @@
 ﻿item.CokeOvenBrick.name=Кирпич коксовой печи
 item.UnfiredCokeOvenBrick.name=Необожжённый кирпич коксовой печи
 item.WoodenBrickForm.name=Деревянная форма (кирпич)
+item.AdsorptionFilterCasing.name=Корпус адсорбционного фильтра
+item.AdsorptionFilter.name=Адсорбционный фильтр
+item.AdsorptionFilterDirty.name=Отработанный адсорбционный фильтр

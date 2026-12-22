@@ -1,3 +1,6 @@
 ﻿item.CokeOvenBrick.name=Coke Oven Brick
 item.UnfiredCokeOvenBrick.name=Unfired Coke Oven Brick
 item.WoodenBrickForm.name=Wooden Form (Brick)
+item.AdsorptionFilterCasing.name=Adsorption Filter Casing
+item.AdsorptionFilter.name=Adsorption Filter
+item.AdsorptionFilterDirty.name=Spent Adsorption Filter

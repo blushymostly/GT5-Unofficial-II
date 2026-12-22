@@ -86,7 +86,7 @@ public class MTECoolantTower extends TTMultiblockBase implements ISurvivalConstr
                             { "   CCCCC   ", "  C     C  ", " C       C ", "C         C", "C         C", "C         C",
                                 "C         C", "C         C", " C       C ", "  C     C  ", "   CCCCC   " }, }))
                 .addElement('B', ofBlockAnyMeta(GregTechAPI.sBlockConcretes, 8))
-                .addElement('C', ofFrame(Materials.TungstenCarbide))
+                .addElement('C', ofFrame(Materials.Steel))
                 .addElement(
                     'H',
                     buildHatchAdder(MTECoolantTower.class)
@@ -117,7 +117,7 @@ public class MTECoolantTower extends TTMultiblockBase implements ISurvivalConstr
             .beginStructureBlock(11, 13, 11, true)
             .addController(StatCollector.translateToLocal("gt.mbtt.structure.front_center_2nd_layer"))
             .addCasing("252-277", StatCollector.translateToLocal("gt.blockconcretes.any"), false)
-            .addCasing("28", OrePrefixes.frameGt.getLocalizedNameForItem(Materials.TungstenCarbide), false)
+            .addCasing("28", OrePrefixes.frameGt.getLocalizedNameForItem(Materials.Steel), false)
             .addInputHatch("1+", StatCollector.translateToLocal("gt.mbtt.structure.any_bottom_edge_concrete"), 1)
             .addOutputHatch("1+", StatCollector.translateToLocal("gt.mbtt.structure.any_bottom_edge_concrete"), 1)
             .toolTipFinisher();

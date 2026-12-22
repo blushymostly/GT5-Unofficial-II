@@ -278,6 +278,15 @@ public final class IISContentPolicy {
         }
         Set<String> roots = new HashSet<>();
         Set<String> replacements = new HashSet<>();
+        if (!gregtech.api.enums.Mods.NewHorizonsCoreMod.isModLoaded()) {
+            seed(materialKey(Materials.Pollution), "spent adsorption filter recycling");
+            seed(materialKey(Materials.AshDark), "spent adsorption filter recycling");
+            for (ItemStack part : IISMassProduction.components()) {
+                String identity = key(part);
+                seed(identity, "Mass Production multiblock or structural component");
+                roots.add(identity);
+            }
+        }
         for (int meta : new int[] { 0, 8 }) {
             String concrete = key(new ItemStack(GregTechAPI.sBlockConcretes, 1, meta));
             seed(concrete, "original IIS concrete");

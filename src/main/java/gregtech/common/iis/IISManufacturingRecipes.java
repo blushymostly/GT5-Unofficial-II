@@ -139,6 +139,7 @@ public final class IISManufacturingRecipes {
         IISHistoricalRecipes.register();
         IISRailcraftRecipes.register();
         IISCokeOvenRecipes.register();
+        IISMassProduction.register();
     }
 
     /**
