@@ -35,7 +35,7 @@ import gregtech.api.util.GTUtility;
  * (OP sand/plank + iron → 6 paths removed). Railcraft coke-oven bricks are cleared here;
  * GregTech coke oven progression lives in {@link IISCokeOvenRecipes}.
  */
-final class IISRailcraftRecipes {
+public final class IISRailcraftRecipes {
 
     private static final long CRAFT = GTModHandler.RecipeBits.NOT_REMOVABLE | GTModHandler.RecipeBits.BUFFERED
         | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS;
@@ -63,14 +63,22 @@ final class IISRailcraftRecipes {
     }
 
     /**
-     * Railcraft Coke Oven Brick (alpha 7) — wipe every table craft and hide from NEI. Progression
-     * uses the GregTech Coke Oven ({@link IISCokeOvenRecipes}); leftover RC bricks convert
-     * shapeless to GT bricks.
+     * Railcraft Coke Oven Brick (alpha 7). GTNH leaves the brick in NEI, removes table crafts in
+     * RecipeRemover at load complete, and recycles leftovers to GT bricks. IIS also hides the brick
+     * from NEI when the client plugin loads.
      */
     private static void clearRailcraftCokeOvenBricks() {
         ItemStack rcBrick = getModItem(Railcraft.ID, "machine.alpha", 1L, 7);
         forceClearTableCrafts(rcBrick);
-        if (rcBrick != null && NotEnoughItems.isModLoaded()) {
+        GTModHandler.removeRecipeByOutputDelayed(rcBrick);
+        hideRailcraftCokeOvenBrick();
+    }
+
+    /** Hide after NEI has loaded; FMLLoadComplete is too early for a persistent item-panel hide. */
+    public static void hideRailcraftCokeOvenBrick() {
+        if (!Railcraft.isModLoaded() || !NotEnoughItems.isModLoaded()) return;
+        ItemStack rcBrick = getModItem(Railcraft.ID, "machine.alpha", 1L, 7);
+        if (rcBrick != null) {
             codechicken.nei.api.API.hideItem(rcBrick);
         }
     }

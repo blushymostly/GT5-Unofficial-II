@@ -709,10 +709,11 @@ public class CraftingRecipeLoader implements Runnable {
             ItemList.Food_Raw_Fries.get(1L),
             bits_no_remove_buffered | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
             new Object[] { "k", "X", 'X', "cropPotato" });
+        // Knife beside the plank: knife-over-plank is the IIS Wooden Form (Brick). Vanilla bowls stay removed.
         GTModHandler.addCraftingRecipe(
             new ItemStack(Items.bowl, 1),
             bits_no_remove_buffered | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
-            new Object[] { "k", "X", 'X', OrePrefixes.plank.get(Materials.Wood) });
+            new Object[] { "kX", 'X', OrePrefixes.plank.get(Materials.Wood) });
         GTModHandler.addCraftingRecipe(
             GTOreDictUnificator.get(OrePrefixes.ring, Materials.Rubber, 1L),
             bits_no_remove_buffered | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,

@@ -7,6 +7,9 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -14,6 +17,9 @@ import net.minecraft.inventory.Container;
 import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.CraftingManager;
+import net.minecraft.item.crafting.FurnaceRecipes;
+import net.minecraft.item.crafting.IRecipe;
+import net.minecraftforge.oredict.OreDictionary;
 
 import org.junit.jupiter.api.Test;
 
@@ -28,6 +34,58 @@ import gregtech.common.items.IDMetaTool01;
 import gregtech.common.items.MetaGeneratedTool01;
 
 class IISFurnaceCraftingTest {
+
+    @Test
+    void woodenFormCraftsFromKnifeAndPlank() {
+        InventoryCrafting grid = emptyGrid();
+        grid.setInventorySlotContents(
+            0,
+            MetaGeneratedTool01.INSTANCE
+                .getToolWithStats(IDMetaTool01.KNIFE.ID, 1, Materials.Flint, Materials.Flint, null));
+        grid.setInventorySlotContents(3, new ItemStack(Blocks.planks));
+        ItemStack result = CraftingManager.getInstance()
+            .findMatchingRecipe(grid, null);
+        assertNotNull(result, "Wooden Form (Brick) recipe missing");
+        assertSame(IISCokeOvenItems.woodenBrickForm, result.getItem());
+        assertEquals(1, result.stackSize);
+        assertFalse(
+            OreDictionary.getOres("craftingToolKnife")
+                .isEmpty(),
+            "craftingToolKnife ore dict is empty");
+        assertFalse(
+            OreDictionary.getOres("plankWood")
+                .isEmpty(),
+            "plankWood ore dict is empty");
+
+        InventoryCrafting bowls = emptyGrid();
+        bowls.setInventorySlotContents(
+            0,
+            MetaGeneratedTool01.INSTANCE
+                .getToolWithStats(IDMetaTool01.KNIFE.ID, 1, Materials.Flint, Materials.Flint, null));
+        bowls.setInventorySlotContents(1, new ItemStack(Blocks.planks));
+        ItemStack bowl = CraftingManager.getInstance()
+            .findMatchingRecipe(bowls, null);
+        assertNotNull(bowl, "Knife-beside-plank bowl recipe missing");
+        assertSame(Items.bowl, bowl.getItem());
+    }
+
+    @Test
+    void cokeOvenCraftsAreUnique() {
+        assertEquals(1, countCraftingOutputs(IISCokeOvenItems.woodenForm(1)), "duplicate wooden form recipes");
+        assertEquals(2, countCraftingOutputs(IISCokeOvenItems.unfired(3)), "clay dust and clay ball molds");
+        assertEquals(1, countCraftingOutputs(ItemList.CokeOvenCasing.get(1)), "duplicate coke oven casing recipes");
+        assertEquals(1, countCraftingOutputs(ItemList.CokeOvenController.get(1)), "duplicate coke oven controller recipes");
+        int furnace = 0;
+        for (var entry : FurnaceRecipes.smelting()
+            .getSmeltingList()
+            .entrySet()) {
+            if (entry.getValue() != null && IISCokeOvenItems.cokeOvenBrick == entry.getValue()
+                .getItem()) {
+                furnace++;
+            }
+        }
+        assertEquals(1, furnace, "duplicate coke oven brick furnace recipes");
+    }
 
     @Test
     void clayDustAcceptsUsedForm() {
@@ -96,5 +154,21 @@ class IISFurnaceCraftingTest {
         ItemStack result = CraftingManager.getInstance()
             .findMatchingRecipe(grid, null);
         return result != null && ItemList.Machine_Bronze_BlastFurnace.isStackEqual(result);
+    }
+
+    private static int countCraftingOutputs(ItemStack output) {
+        int count = 0;
+        List<IRecipe> recipes = new ArrayList<>(
+            CraftingManager.getInstance()
+                .getRecipeList());
+        for (IRecipe recipe : recipes) {
+            ItemStack recipeOutput = recipe.getRecipeOutput();
+            if (recipeOutput != null && recipeOutput.getItem() == output.getItem()
+                && recipeOutput.getItemDamage() == output.getItemDamage()
+                && recipeOutput.stackSize == output.stackSize) {
+                count++;
+            }
+        }
+        return count;
     }
 }

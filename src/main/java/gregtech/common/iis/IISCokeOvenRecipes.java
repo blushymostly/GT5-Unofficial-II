@@ -4,21 +4,18 @@ import static gregtech.api.enums.Mods.Railcraft;
 import static gregtech.api.recipe.RecipeMaps.extractorRecipes;
 import static gregtech.api.util.GTModHandler.getModItem;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
-import static gregtech.api.util.GTRecipeBuilder.WILDCARD;
 
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 
-import cpw.mods.fml.common.registry.GameRegistry;
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.Mods;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.util.GTModHandler;
-import gregtech.api.util.GTOreDictUnificator;
 
 /**
  * IIS GregTech Coke Oven brick crafts. Items are {@code gregtech:CokeOvenBrick} etc. (MT-safe);
@@ -44,14 +41,10 @@ final class IISCokeOvenRecipes {
         railcraftConversion();
     }
 
-    /** Knife + plankWood / vanilla planks — no Tinkers Construct. */
+    /** Knife + plankWood — no Tinkers Construct. plankWood already covers vanilla planks. */
     private static void woodenBrickForm() {
         GTModHandler
             .addCraftingRecipe(IISCokeOvenItems.woodenForm(1), CRAFT, new Object[] { "k", "P", 'P', "plankWood" });
-        GTModHandler.addCraftingRecipe(
-            IISCokeOvenItems.woodenForm(1),
-            CRAFT,
-            new Object[] { "k", "P", 'P', new ItemStack(Blocks.planks, 1, WILDCARD) });
     }
 
     /**
@@ -72,18 +65,9 @@ final class IISCokeOvenRecipes {
             CRAFT,
             new Object[] { "CCC", "SFS", "SSS", 'C', new ItemStack(Items.clay_ball), 'S', sand, 'F', form });
 
-        ItemStack clayDust = GTOreDictUnificator.get(OrePrefixes.dust, Materials.Clay, 1L);
-        if (clayDust != null) {
-            GTModHandler.addCraftingRecipe(
-                IISCokeOvenItems.unfired(3),
-                CRAFT,
-                new Object[] { "CCC", "SFS", "SSS", 'C', clayDust, 'S', new ItemStack(Blocks.sand), 'F', form });
-        }
-
         ItemStack unfired = IISCokeOvenItems.unfired(1);
         ItemStack fired = IISCokeOvenItems.brick(1);
         GTModHandler.addSmeltingRecipe(unfired, fired);
-        GameRegistry.addSmelting(unfired, fired.copy(), 0.1F);
     }
 
     private static void casingAndExtract() {
