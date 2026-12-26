@@ -135,8 +135,8 @@ public final class IISMassProduction {
             block(Casings.CentrifugeCasing, 1), block(Casings.LargeSieveGrate, 1),
             ItemList.Superconducting_Magnet_Solenoid_MV.get(1), ItemList.Superconducting_Magnet_Solenoid_HV.get(1),
             ItemList.Superconducting_Magnet_Solenoid_EV.get(1), ItemList.Superconducting_Magnet_Solenoid_IV.get(1)));
-        if (cpw.mods.fml.common.Loader.isModLoaded("idealindustrialcore")) {
-            var dust = GTModHandler.getModItem("dreamcraft", "MarsStoneDust", 1L, 0);
+        if (Mods.IdealIndustrialCore.isModLoaded()) {
+            var dust = GTModHandler.getModItem(Mods.NewHorizonsCoreMod.ID, "MarsStoneDust", 1L, 0);
             if (dust != null) parts.add(dust);
         }
         return parts;
@@ -169,11 +169,11 @@ public final class IISMassProduction {
         craft(ItemList.TreeGrowSimulator, "FRF", "PHP", "FXF", 'F', ItemList.Field_Generator_IV,
             'R', OrePrefixes.rotor.get(Materials.TungstenSteel), 'P', OrePrefixes.plate.get(Materials.Titanium),
             'H', ItemList.Hull_IV, 'X', OrePrefixes.pipeMedium.get(Materials.StainlessSteel));
-        if (!cpw.mods.fml.common.Loader.isModLoaded("idealindustrialcore")) return;
-        var dust = GTModHandler.getModItem("dreamcraft", "MarsStoneDust", 1L, 0);
+        if (!Mods.IdealIndustrialCore.isModLoaded()) return;
+        var dust = GTModHandler.getModItem(Mods.NewHorizonsCoreMod.ID, "MarsStoneDust", 1L, 0);
         if (dust == null) return;
         for (int meta : new int[] {4, 5, 6, 9}) {
-            ItemStack rock = GTModHandler.getModItem("GalacticraftMars", "tile.mars", 1L, meta);
+            ItemStack rock = GTModHandler.getModItem(Mods.GalacticraftMars.ID, "tile.mars", 1L, meta);
             if (rock != null) GTValues.RA.stdBuilder().itemInputs(rock)
                 .itemOutputs(dust.copy(), get(OrePrefixes.dust, Materials.BandedIron, 1)).outputChances(10000, 1000)
                 .duration(400).eut(60).addTo(RecipeMaps.maceratorRecipes);

@@ -252,6 +252,7 @@ public enum Mods implements IMod {
     ThaumicInsurgence(ModIDs.THAUMIC_INSURGENCE),
     TwilightForest(ModIDs.TWILIGHT_FOREST),
     Waila(ModIDs.WAILA),
+    IdealIndustrialCore(ModIDs.IDEAL_INDUSTRIAL_CORE),
 
     AdvancedSolarPanel(ModIDs.ADVANCED_SOLAR_PANEL),
     ArchaicFix(ModIDs.ARCHAIC_FIX),
@@ -601,6 +602,7 @@ public enum Mods implements IMod {
         public static final String THAUMIC_INSURGENCE = "thaumicinsurgence";
         public static final String TWILIGHT_FOREST = "TwilightForest";
         public static final String WAILA = "Waila";
+        public static final String IDEAL_INDUSTRIAL_CORE = "idealindustrialcore";
 
         // "External mods" section in DAXXL Actions
         public static final String ADVANCED_SOLAR_PANEL = "AdvancedSolarPanel";

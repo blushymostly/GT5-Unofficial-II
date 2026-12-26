@@ -23,6 +23,7 @@ import codechicken.nei.recipe.IRecipeHandler;
 import codechicken.nei.recipe.ShapedRecipeHandler;
 import codechicken.nei.recipe.ShapelessRecipeHandler;
 import cpw.mods.fml.common.registry.GameRegistry;
+import gregtech.api.enums.Mods;
 import gregtech.api.util.GTRecipe;
 import gregtech.api.util.GTRecipe.GTRecipe_WithAlt;
 import gregtech.api.util.GTUtility;
@@ -114,7 +115,7 @@ final class IISRecipeFilter implements IRecipeFilter {
 
     // Merge only actual matching furnace rows in this query. A usage lookup for a specific rock stays specific.
     private void groupStone(IRecipeHandler handler) {
-        Item smooth = GameRegistry.findItem("etfuturum", "smooth_stone");
+        Item smooth = GameRegistry.findItem(Mods.EtFuturumRequiem.ID, "smooth_stone");
         if (smooth == null) return;
         List<ItemStack> tag = OreDictionary.getOres("iisSmoothStoneInput", false);
         if (tag.isEmpty()) return;
