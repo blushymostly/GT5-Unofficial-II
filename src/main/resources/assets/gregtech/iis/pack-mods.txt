@@ -143,3 +143,5 @@ waila
 wailaharvestability
 wailaplugins
 yamcore
+
+idealindustrialcore

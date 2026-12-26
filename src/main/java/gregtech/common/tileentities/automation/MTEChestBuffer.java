@@ -11,6 +11,7 @@ import com.cleanroommc.modularui.screen.UISettings;
 import com.cleanroommc.modularui.value.sync.PanelSyncManager;
 
 import gregtech.api.enums.GTValues;
+import gregtech.api.enums.VoltageIndex;
 import gregtech.api.interfaces.ITexture;
 import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
 import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
@@ -41,13 +42,14 @@ public class MTEChestBuffer extends MTEBuffer {
 
     @Override
     public String[] getDescription() {
+        int stacks = getTransferLimit(mTier);
         return GTSplit.splitLocalizedFormatted(
             "gt.blockmachines.automation.buffer.desc",
             getMaxItemStacks(),
             StatCollector.translateToLocalFormatted(
-                maxStacks[mTier] > 1 ? "gt.blockmachines.automation.buffer.rate.desc"
+                stacks > 1 ? "gt.blockmachines.automation.buffer.rate.desc"
                     : "gt.blockmachines.automation.buffer.rate.single.desc",
-                maxStacks[mTier],
+                stacks,
                 formatSeconds(getTickRate(mTier))));
     }
 
@@ -82,13 +84,13 @@ public class MTEChestBuffer extends MTEBuffer {
 
     @Override
     protected void moveItems(IGregTechTileEntity aBaseMetaTileEntity, long aTimer) {
-        if (aTimer % tickRate[mTier] > 0) return;
+        if (aTimer % getTickRate(mTier) > 0) return;
 
         // mSuccess will be negative if the call is caused by the %200 aTimer, always try to push. Otherwise it will be
         // positive.
         // For the first 6 ticks after a successful move (49->44), push every tick. Then go to every 5 ticks.
         if ((mSuccess <= 0) || (mSuccess > 43) || ((mSuccess % 5) == 0)) {
-            super.moveItems(aBaseMetaTileEntity, aTimer, Math.min(MAX, maxStacks[mTier]));
+            super.moveItems(aBaseMetaTileEntity, aTimer, getTransferLimit(mTier));
         }
 
         if (mSuccess < 0) {
@@ -111,9 +113,17 @@ public class MTEChestBuffer extends MTEBuffer {
         return seconds >= 1.0D ? String.valueOf((int) seconds) : String.valueOf(seconds);
     }
 
+    // IIS registers the UHV chest and super buffers at MAX. Keep their original transfer parameters.
+    private static int transferTier(int tier) {
+        return tier == VoltageIndex.MAX ? VoltageIndex.UHV : tier;
+    }
+
+    static int getTransferLimit(int tier) {
+        return Math.min(MAX, maxStacks[transferTier(tier)]);
+    }
+
     protected static int getTickRate(int tier) {
-        if (tier > 9) return 1;
-        return tickRate[tier];
+        return tickRate[transferTier(tier)];
     }
 
     @Override

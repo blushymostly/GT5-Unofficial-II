@@ -2,7 +2,7 @@ package gregtech.common.bees;
 
 import java.awt.Color;
 
-import net.minecraft.init.Items;
+
 import net.minecraft.item.ItemStack;
 
 import forestry.api.apiculture.EnumBeeChromosome;
@@ -32,7 +32,7 @@ public class GTAlleleBeeSpecies extends AlleleBeeSpecies {
     @Override
     public IAlleleBeeSpeciesCustom addProduct(ItemStack product, Float chance) {
         if (product == null || product.getItem() == null) {
-            product = new ItemStack(Items.boat);
+            return this;
         }
         if (chance <= 0.0f || chance > 1.0f) {
             chance = 0.1f;
@@ -43,7 +43,7 @@ public class GTAlleleBeeSpecies extends AlleleBeeSpecies {
     @Override
     public IAlleleBeeSpeciesCustom addSpecialty(ItemStack specialty, Float chance) {
         if (specialty == null || specialty.getItem() == null) {
-            specialty = new ItemStack(Items.boat);
+            return this;
         }
         if (chance <= 0.0f || chance > 1.0f) {
             chance = 0.1f;

@@ -221,7 +221,7 @@ public enum GTBeeDefinition implements IBeeDefinition {
         AlleleHelper.instance.set(template, HUMIDITY_TOLERANCE, Tolerance.NONE);
     }, dis -> dis.registerMutation(COAL, STICKYRESIN, 4)),
     SANDWICH(GTBranchDefinition.ORGANIC, "Sandwich", true, new Color(0x32CD32), new Color(0xDAA520), beeSpecies -> {
-        beeSpecies.addProduct(GTModHandler.getModItem(ExtraBees.ID, "honeyComb", 1, 9), 0.15f);
+        beeSpecies.addProduct(ExtraBees.isModLoaded() ? GTModHandler.getModItem(ExtraBees.ID, "honeyComb", 1, 9) : GTModHandler.getModItem(Forestry.ID, "beeCombs", 1, 0), 0.15f);
         beeSpecies.addSpecialty(ItemList.Food_Sliced_Cucumber.get(1), 0.05f);
         beeSpecies.addSpecialty(ItemList.Food_Sliced_Onion.get(1), 0.05f);
         beeSpecies.addSpecialty(ItemList.Food_Sliced_Tomato.get(1), 0.05f);
@@ -240,7 +240,7 @@ public enum GTBeeDefinition implements IBeeDefinition {
         AlleleHelper.instance.set(template, FLOWERING, Flowering.FASTER);
     }, dis -> dis.registerMutation(getSpecies(FORESTRY, "Agrarian"), getSpecies(MAGICBEES, "TCBatty"), 10)),
     ASH(GTBranchDefinition.ORGANIC, "Ash", true, new Color(0x1e1a18), new Color(0xc6c6c6), beeSpecies -> {
-        beeSpecies.addProduct(GTModHandler.getModItem(ExtraBees.ID, "honeyComb", 1, 9), 0.15f);
+        beeSpecies.addProduct(ExtraBees.isModLoaded() ? GTModHandler.getModItem(ExtraBees.ID, "honeyComb", 1, 9) : GTModHandler.getModItem(Forestry.ID, "beeCombs", 1, 0), 0.15f);
         beeSpecies.addSpecialty(GTBees.combs.getStackForType(CombType.ASH), 0.15f);
         beeSpecies.setHumidity(ARID);
         beeSpecies.setTemperature(HOT);
@@ -255,7 +255,7 @@ public enum GTBeeDefinition implements IBeeDefinition {
         tMutation.restrictTemperature(HELLISH);
     }),
     APATITE(GTBranchDefinition.ORGANIC, "Apatite", true, new Color(0xc1c1f6), new Color(0x676784), beeSpecies -> {
-        beeSpecies.addProduct(GTModHandler.getModItem(ExtraBees.ID, "honeyComb", 1, 9), 0.15f);
+        beeSpecies.addProduct(ExtraBees.isModLoaded() ? GTModHandler.getModItem(ExtraBees.ID, "honeyComb", 1, 9) : GTModHandler.getModItem(Forestry.ID, "beeCombs", 1, 0), 0.15f);
         beeSpecies.addSpecialty(GTBees.combs.getStackForType(CombType.APATITE), 0.15f);
         beeSpecies.setHumidity(EnumHumidity.NORMAL);
         beeSpecies.setTemperature(WARM);
@@ -270,7 +270,7 @@ public enum GTBeeDefinition implements IBeeDefinition {
         tMutation.requireResource("blockApatite");
     }),
     FERTILIZER(GTBranchDefinition.ORGANIC, "Fertilizer", true, new Color(0x7fcef5), new Color(0x654525), beeSpecies -> {
-        beeSpecies.addProduct(GTModHandler.getModItem(ExtraBees.ID, "honeyComb", 1, 9), 0.15f);
+        beeSpecies.addProduct(ExtraBees.isModLoaded() ? GTModHandler.getModItem(ExtraBees.ID, "honeyComb", 1, 9) : GTModHandler.getModItem(Forestry.ID, "beeCombs", 1, 0), 0.15f);
         beeSpecies.addSpecialty(GTOreDictUnificator.get(OrePrefixes.dustTiny, Materials.Ash, 1), 0.2f);
         beeSpecies.addSpecialty(GTOreDictUnificator.get(OrePrefixes.dustTiny, Materials.AshDark, 1), 0.2f);
         beeSpecies.addSpecialty(ItemList.FR_Fertilizer.get(1), 0.3f);
@@ -302,7 +302,7 @@ public enum GTBeeDefinition implements IBeeDefinition {
         beeSpecies.setTemperature(NORMAL);
         beeSpecies.setHasEffect();
     }, template -> AlleleHelper.instance.set(template, LIFESPAN, Lifespan.SHORTEST),
-        dis -> dis.registerMutation(FERTILIZER, ASH, 10)),
+        dis -> { if (PamsHarvestCraft.isModLoaded()) dis.registerMutation(FERTILIZER, ASH, 10); }),
     // Mica bee, Humidity: normal, Parents: Silicon & PEAT, Mutationrate: 15%, Combrate: 25%
     MICA(GTBranchDefinition.ORGANIC, "Mica", false, new Color(0xFFC826), new Color(0xC1C1F6), beeSpecies -> {
         beeSpecies.addProduct(GTBees.combs.getStackForType(CombType.MICA), 0.25f);
@@ -789,7 +789,7 @@ public enum GTBeeDefinition implements IBeeDefinition {
         tMutation.restrictTemperature(ICY);
     }),
     ENERGY(GTBranchDefinition.IC2, "Energy", false, new Color(0xC11F1F), new Color(0xEBB9B9), beeSpecies -> {
-        beeSpecies.addProduct(GTModHandler.getModItem(ExtraBees.ID, "honeyComb", 1, 12), 0.30f);
+        beeSpecies.addProduct(ExtraBees.isModLoaded() ? GTModHandler.getModItem(ExtraBees.ID, "honeyComb", 1, 12) : GTModHandler.getModItem(Forestry.ID, "beeCombs", 1, 0), 0.30f);
         beeSpecies.addSpecialty(GTBees.combs.getStackForType(CombType.ENERGY), 0.15f);
         beeSpecies.setHumidity(EnumHumidity.NORMAL);
         beeSpecies.setTemperature(WARM);
@@ -2459,7 +2459,7 @@ public enum GTBeeDefinition implements IBeeDefinition {
         beeSpecies.setNocturnal();
         beeSpecies.setHasEffect();
     }, template -> AlleleHelper.instance.set(template, LIFESPAN, Lifespan.SHORTEST), dis -> {
-        IBeeMutationCustom tMutation = dis.registerMutation(HELIUM, LICH, 8);
+        IBeeMutationCustom tMutation = dis.registerMutation(HELIUM, OSMIUM, 8);
         tMutation.restrictTemperature(ICY);
     }),
     // Neon bee, Humidity: normal, Temperature: Icy, Parents: Xenon & Ceres, Mutationrate: 6%, Combrate: 50%
@@ -2506,7 +2506,7 @@ public enum GTBeeDefinition implements IBeeDefinition {
         beeSpecies.setNocturnal();
         beeSpecies.setHasEffect();
     }, template -> AlleleHelper.instance.set(template, LIFESPAN, Lifespan.SHORTEST), dis -> {
-        IBeeMutationCustom tMutation = dis.registerMutation(HELIUM, DRAGONESSENCE, 15);
+        IBeeMutationCustom tMutation = dis.registerMutation(HELIUM, PLATINUM, 15);
         tMutation.restrictTemperature(ICY);
     }),
     // Hydrogen bee, Humidity: normal, Temperature: Icy, Parents: Oxygen & Watery, Mutationrate: 15%, Combrate: 50%

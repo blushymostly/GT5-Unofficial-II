@@ -270,7 +270,8 @@ public final class IISContentPolicy {
         // Their recipes must not disappear merely because the comb identity was added after the original pack.
         if (registeredComb instanceof gregtech.common.items.ItemComb combItem) {
             for (var type : gregtech.common.items.CombType.VALUES) {
-                if (type.isIISMagical() || !BASE.contains(materialKey(type.material))) continue;
+                if (type.isIISMagical() || (!BASE.contains(materialKey(type.material))
+                    && !Set.of("ENERGY", "MARS", "ENDDUST").contains(type.name()))) continue;
                 String comb = key(combItem.getStackForType(type));
                 seed(comb, "bee comb for an IIS material: " + type.name());
                 COMBS.add(comb);
@@ -279,8 +280,14 @@ public final class IISContentPolicy {
         Set<String> roots = new HashSet<>();
         Set<String> replacements = new HashSet<>();
         if (!gregtech.api.enums.Mods.NewHorizonsCoreMod.isModLoaded()) {
+            seed(materialKey(Materials.Aluminiumoxide), "Mars stone centrifugation");
             seed(materialKey(Materials.Pollution), "spent adsorption filter recycling");
             seed(materialKey(Materials.AshDark), "spent adsorption filter recycling");
+            for (ItemStack part : IISMassProduction.forestryComponents()) {
+                String identity = key(part);
+                seed(identity, "Forestry production");
+                roots.add(identity);
+            }
             for (ItemStack part : IISMassProduction.components()) {
                 String identity = key(part);
                 seed(identity, "Mass Production multiblock or structural component");

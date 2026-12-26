@@ -685,7 +685,7 @@ public class ItemComb extends Item implements IGT_ItemWithMaterialRenderer, IIte
         // HEE
         addCentrifugeToItemStack(
             CombType.ENDDUST,
-            new ItemStack[] { GTModHandler.getModItem(MagicBees.ID, "wax", 1L, 0),
+            new ItemStack[] { MagicBees.isModLoaded() ? GTModHandler.getModItem(MagicBees.ID, "wax", 1L, 0) : ItemList.FR_Wax.get(1L),
                 GTBees.propolis.getStackForType(PropolisType.End), GTBees.drop.getStackForType(DropType.ENDERGOO),
                 GTOreDictUnificator.get(OrePrefixes.dust, Materials.Endstone, 1L) },
             new int[] { 20 * 100, 15 * 100, 10 * 100, 100 * 100 },

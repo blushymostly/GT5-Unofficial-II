@@ -129,7 +129,66 @@ public final class IISMassProduction {
         recipe.addTo(RecipeMaps.assemblerRecipes);
     }
 
+    static List<ItemStack> forestryComponents() {
+        var parts = new ArrayList<>(List.of(ItemList.TreeGrowSimulator.get(1), ItemList.LargeFluidExtractor.get(1),
+            ItemList.IndustrialCentrifuge.get(1), block(Casings.SterileFarmCasing, 1),
+            block(Casings.CentrifugeCasing, 1), block(Casings.LargeSieveGrate, 1),
+            ItemList.Superconducting_Magnet_Solenoid_MV.get(1), ItemList.Superconducting_Magnet_Solenoid_HV.get(1),
+            ItemList.Superconducting_Magnet_Solenoid_EV.get(1), ItemList.Superconducting_Magnet_Solenoid_IV.get(1)));
+        if (cpw.mods.fml.common.Loader.isModLoaded("idealindustrialcore")) {
+            var dust = GTModHandler.getModItem("dreamcraft", "MarsStoneDust", 1L, 0);
+            if (dust != null) parts.add(dust);
+        }
+        return parts;
+    }
+
+    private static void forestry() {
+        // IIS starts tiered superconductors at LuV. Use available winding materials below LuV.
+        var solenoids = new ItemList[] {ItemList.Superconducting_Magnet_Solenoid_MV,
+            ItemList.Superconducting_Magnet_Solenoid_HV, ItemList.Superconducting_Magnet_Solenoid_EV,
+            ItemList.Superconducting_Magnet_Solenoid_IV};
+        var pumps = new ItemList[] {ItemList.Electric_Pump_MV, ItemList.Electric_Pump_HV,
+            ItemList.Electric_Pump_EV, ItemList.Electric_Pump_IV};
+        var windings = new Materials[] {Materials.Cupronickel, Materials.Kanthal, Materials.Nichrome,
+            Materials.NiobiumTitanium};
+        var cables = new Materials[] {Materials.Copper, Materials.Gold, Materials.Aluminium, Materials.Tungsten};
+        var plates = new Materials[] {Materials.Steel, Materials.BlackSteel, Materials.Titanium, Materials.TungstenSteel};
+        for (int tier = 0; tier < solenoids.length; tier++) {
+            assemble(120L << (2 * tier), 10, 6, solenoids[tier].get(1), Materials.SolderingAlloy.getMolten(288),
+                get(OrePrefixes.wireGt02, windings[tier], 6 + tier * 2),
+                get(OrePrefixes.cableGt04, cables[tier], 2), get(OrePrefixes.pipeMedium, Materials.StainlessSteel, 1),
+                get(OrePrefixes.stickLong, Materials.Iron, 8), get(OrePrefixes.plateDouble, plates[tier], 2),
+                pumps[tier].get(1));
+        }
+        craft(ItemList.LargeFluidExtractor, "TCT", "VMP", "TCT", 'M', ItemList.Machine_EV_FluidExtractor,
+            'V', ItemList.Conveyor_Module_EV, 'P', ItemList.Electric_Pump_EV,
+            'T', OrePrefixes.plate.get(Materials.TungstenSteel), 'C', "circuitElite");
+        // Keep the four IV field generators. Use IIS alloys available before LuV.
+        List<IRecipe> grid = CraftingManager.getInstance().getRecipeList();
+        grid.removeIf(r -> ItemList.TreeGrowSimulator.isStackEqual(r.getRecipeOutput(), false, true));
+        craft(ItemList.TreeGrowSimulator, "FRF", "PHP", "FXF", 'F', ItemList.Field_Generator_IV,
+            'R', OrePrefixes.rotor.get(Materials.TungstenSteel), 'P', OrePrefixes.plate.get(Materials.Titanium),
+            'H', ItemList.Hull_IV, 'X', OrePrefixes.pipeMedium.get(Materials.StainlessSteel));
+        if (!cpw.mods.fml.common.Loader.isModLoaded("idealindustrialcore")) return;
+        var dust = GTModHandler.getModItem("dreamcraft", "MarsStoneDust", 1L, 0);
+        if (dust == null) return;
+        for (int meta : new int[] {4, 5, 6, 9}) {
+            ItemStack rock = GTModHandler.getModItem("GalacticraftMars", "tile.mars", 1L, meta);
+            if (rock != null) GTValues.RA.stdBuilder().itemInputs(rock)
+                .itemOutputs(dust.copy(), get(OrePrefixes.dust, Materials.BandedIron, 1)).outputChances(10000, 1000)
+                .duration(400).eut(60).addTo(RecipeMaps.maceratorRecipes);
+        }
+        GTValues.RA.stdBuilder().itemInputs(GTUtility.copyAmount(36, dust))
+            .itemOutputs(get(OrePrefixes.dust, Materials.BandedIron, 9), get(OrePrefixes.dust, Materials.Magnesium, 9),
+                get(OrePrefixes.dust, Materials.Aluminiumoxide, 9), get(OrePrefixes.dust, Materials.Ruby, 4),
+                get(OrePrefixes.dust, Materials.Diamond, 4),
+                bartworks.system.material.WerkstoffLoader.IrLeachResidue.get(OrePrefixes.dust, 8))
+            .outputChances(5000, 3000, 1000, 750, 500, 250).duration(2430).eut(TierEU.RECIPE_HV)
+            .addTo(RecipeMaps.centrifugeRecipes);
+    }
+
     static void register() {
+        forestry();
         // Replace only these outputs. Preserve other machines, recycling and the original pipe casings.
         var replaced = new ArrayList<>(components());
         replaced.removeIf(s -> ItemList.Casing_Item_Pipe_Tin.isStackEqual(s, true, true)
