@@ -235,7 +235,6 @@ public class NEIGTConfig implements IConfigureNEI {
             () -> stack -> !gregtech.common.iis.IISProgression.isDisabled(stack)
                 && !gregtech.common.iis.IISProgression.isNamelessMachine(stack));
         gregtech.common.iis.IISProgression.hideDisabledItems();
-        gregtech.common.iis.IISRailcraftRecipes.hideRailcraftCokeOvenBrick();
         GTOreAdapter.INSTANCE.hideOres();
     }
 

@@ -1,7 +1,6 @@
 package gregtech.common.iis;
 
 import static gregtech.api.enums.Mods.Forestry;
-import static gregtech.api.enums.Mods.NotEnoughItems;
 import static gregtech.api.enums.Mods.Railcraft;
 import static gregtech.api.recipe.RecipeMaps.assemblerRecipes;
 import static gregtech.api.util.GTModHandler.getModItem;
@@ -35,7 +34,7 @@ import gregtech.api.util.GTUtility;
  * (OP sand/plank + iron → 6 paths removed). Railcraft coke-oven bricks are cleared here;
  * GregTech coke oven progression lives in {@link IISCokeOvenRecipes}.
  */
-public final class IISRailcraftRecipes {
+final class IISRailcraftRecipes {
 
     private static final long CRAFT = GTModHandler.RecipeBits.NOT_REMOVABLE | GTModHandler.RecipeBits.BUFFERED
         | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS;
@@ -63,24 +62,15 @@ public final class IISRailcraftRecipes {
     }
 
     /**
-     * Railcraft Coke Oven Brick (alpha 7). GTNH leaves the brick in NEI, removes table crafts in
-     * RecipeRemover at load complete, and recycles leftovers to GT bricks. IIS also hides the brick
-     * from NEI when the client plugin loads.
+     * GTNH leaves the Railcraft coke-oven brick visible in NEI and removes leftover table crafts at
+     * FMLLoadComplete: {@code machine.alpha:7} and {@code brick.sandy:2}. Leftover bricks recycle to
+     * GT coke-oven bricks in {@link IISCokeOvenRecipes}.
      */
     private static void clearRailcraftCokeOvenBricks() {
         ItemStack rcBrick = getModItem(Railcraft.ID, "machine.alpha", 1L, 7);
         forceClearTableCrafts(rcBrick);
         GTModHandler.removeRecipeByOutputDelayed(rcBrick);
-        hideRailcraftCokeOvenBrick();
-    }
-
-    /** Hide after NEI has loaded; FMLLoadComplete is too early for a persistent item-panel hide. */
-    public static void hideRailcraftCokeOvenBrick() {
-        if (!Railcraft.isModLoaded() || !NotEnoughItems.isModLoaded()) return;
-        ItemStack rcBrick = getModItem(Railcraft.ID, "machine.alpha", 1L, 7);
-        if (rcBrick != null) {
-            codechicken.nei.api.API.hideItem(rcBrick);
-        }
+        GTModHandler.removeRecipeByOutputDelayed(getModItem(Railcraft.ID, "brick.sandy", 1L, 2));
     }
 
     /** Low/high-pressure boiler tanks — CoreMod shaped path (assembler already in AssemblerRecipes). */
