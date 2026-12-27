@@ -343,7 +343,10 @@ public class GTBlockOre extends GTGenericBlock implements IBlockWithTextures, IB
 
             harvestLevel += smallOreBonus;
             // IISLEGACY granite ores used max(granite harvest 3, material harvest).
-            if (info.stoneType == StoneType.BlackGranite || info.stoneType == StoneType.RedGranite) {
+            // Small granite tartarite stays harvest 2, matching published GregTech iis.40.
+            boolean granite = info.stoneType == StoneType.BlackGranite || info.stoneType == StoneType.RedGranite;
+            boolean smallTartarite = info.isSmall && info.material == Materials.Tartarite;
+            if (granite && !smallTartarite) {
                 harvestLevel = Math.max(harvestLevel, GTMod.proxy.mGraniteHavestLevel);
             }
 
