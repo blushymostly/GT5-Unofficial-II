@@ -4358,7 +4358,7 @@ public class MaterialsInit {
             .setChemicalFormula("Tt")
             .setIconSet(TextureSet.SET_METALLIC)
             .setARGB(0x00ff763c)
-            .setTool(20_480, 5, 32.0f)
+            .setTool(20_480, 3, 32.0f)
             .setTurbine(1_120.0f, 1_120.0f, 1.0f)
             .addDustItems()
             .addMetalItems()
