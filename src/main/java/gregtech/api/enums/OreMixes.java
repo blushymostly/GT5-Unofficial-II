@@ -1587,7 +1587,7 @@ public enum OreMixes {
         .weight(40)
         .density(3)
         .size(16)
-        .enableInDim(OW)
+        .enableInDim(OW, NETHER)
         .primary(Materials.Garnierite)
         .secondary(Materials.Nickel)
         .inBetween(Materials.Cobaltite)
