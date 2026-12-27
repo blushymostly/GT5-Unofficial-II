@@ -341,7 +341,13 @@ public class GTBlockOre extends GTGenericBlock implements IBlockWithTextures, IB
                 ? GTMod.proxy.mHarvestLevel[info.material.mMetaItemSubID]
                 : info.material.mToolQuality;
 
-            return GTUtility.clamp(harvestLevel + smallOreBonus, 0, GTMod.proxy.mMaxHarvestLevel);
+            harvestLevel += smallOreBonus;
+            // IISLEGACY granite ores used max(granite harvest 3, material harvest).
+            if (info.stoneType == StoneType.BlackGranite || info.stoneType == StoneType.RedGranite) {
+                harvestLevel = Math.max(harvestLevel, GTMod.proxy.mGraniteHavestLevel);
+            }
+
+            return GTUtility.clamp(harvestLevel, 0, GTMod.proxy.mMaxHarvestLevel);
         }
     }
 
