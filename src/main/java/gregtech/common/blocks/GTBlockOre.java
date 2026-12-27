@@ -347,6 +347,13 @@ public class GTBlockOre extends GTGenericBlock implements IBlockWithTextures, IB
                 harvestLevel = Math.max(harvestLevel, GTMod.proxy.mGraniteHavestLevel);
             }
 
+            // IISLEGACY placed tartarite stored quality 5, and getHarvestLevel reported 2.
+            // Small tartarite stored 4 and reported 4. Tartarite tool quality stays 5.
+            // No other IISLEGACY ore stored harvest 5 or 6, so this is tartarite-only.
+            if (info.material == Materials.Tartarite) {
+                harvestLevel = info.isSmall ? 4 : 2;
+            }
+
             return GTUtility.clamp(harvestLevel, 0, GTMod.proxy.mMaxHarvestLevel);
         }
     }
