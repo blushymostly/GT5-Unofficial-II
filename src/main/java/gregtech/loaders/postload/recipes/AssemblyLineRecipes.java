@@ -1153,7 +1153,8 @@ public class AssemblyLineRecipes implements Runnable {
                     GTOreDictUnificator.get(OrePrefixes.wireGt02, Materials.SuperconductorLuV, 16))
                 .fluidInputs(
                     Materials.Lubricant.getFluid(16_000),
-                    MaterialsAlloy.INDALLOY_140.getFluidStack(10 * INGOTS),
+                    NewHorizonsCoreMod.isModLoaded() ? MaterialsAlloy.INDALLOY_140.getFluidStack(10 * INGOTS)
+                        : Materials.SolderingAlloy.getMolten(10 * INGOTS),
                     Materials.Naquadah.getMolten(4 * INGOTS))
                 .itemOutputs(ItemList.MegaDistillationTower.get(1))
                 .eut(TierEU.RECIPE_LuV / 2)

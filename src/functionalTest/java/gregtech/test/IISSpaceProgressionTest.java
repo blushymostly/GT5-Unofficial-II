@@ -85,7 +85,10 @@ class IISSpaceProgressionTest {
             var recipe = recipes.get(0);
             assertEquals(300, recipe.mDuration);
             assertEquals(72, recipe.mFluidInputs[0].amount);
-            assertEquals(item == ItemList.Ingot_Heavy1 ? 5 : 6, recipe.mInputs.length);
+            assertEquals(item == ItemList.Ingot_Heavy1 ? 3 : 2, recipe.mInputs.length);
+            if (item != ItemList.Ingot_Heavy1) {
+                assertEquals(item == ItemList.Ingot_Heavy2 ? 2 : 4, recipe.mInputs[1].stackSize);
+            }
             assertTrue(Arrays.stream(recipe.mInputs).allMatch(input -> input != null && input.stackSize > 0));
         }
     }

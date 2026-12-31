@@ -38,9 +38,15 @@ public final class IISContent {
 
     private IISContent() {}
 
+    // Bind after GalaxySpace pre-init, before NEI caches its NASA layouts.
+    public static void bindRocketParts() {
+        if (IISExpedition.tank != null) galaxyspace.core.register.GSItems.mediumFuelCanister = IISExpedition.tank;
+    }
+
     public static void registerItems() {
         IISCokeOvenItems.register();
         IISMassProduction.registerItems();
+        IISExpedition.registerItems();
     }
 
     public static void registerFluids() {

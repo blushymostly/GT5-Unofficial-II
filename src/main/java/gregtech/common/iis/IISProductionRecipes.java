@@ -19,6 +19,8 @@ import static gregtech.api.util.GTRecipeConstants.FUSION_THRESHOLD;
 import static gregtech.api.util.GTRecipeConstants.NO_GAS;
 import static gregtech.api.util.GTRecipeConstants.NO_GAS_CIRCUIT_CONFIG;
 
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidRegistry;
 
@@ -27,8 +29,11 @@ import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.Mods;
+import gregtech.api.enums.OreDictNames;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
+import gregtech.api.recipe.RecipeMaps;
+import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTOreDictUnificator;
 import gregtech.api.util.GTRecipeBuilder;
 import gregtech.api.util.GTUtility;
@@ -52,6 +57,9 @@ final class IISProductionRecipes {
         }
         registerExtruderRecipes();
         registerIndustrialBiomass();
+        registerArrows();
+        registerLegacySmelting();
+        registerAlloys();
         registerOxygenPlasma();
         registerRocketFuel();
         registerAluminium();
@@ -69,7 +77,6 @@ final class IISProductionRecipes {
         gasEbf(Materials.HSSG, 1 * MINUTES + 30 * SECONDS, TierEU.RECIPE_EV, 4_200, true);
         gasEbf(Materials.HSSE, 2 * MINUTES + 5 * SECONDS, TierEU.RECIPE_EV, 5_000, true);
         gasEbf(Materials.HSSS, 2 * MINUTES + 30 * SECONDS, TierEU.RECIPE_EV, 5_000, true);
-        gasEbf(Materials.Osmium, 50 * SECONDS, TierEU.RECIPE_LuV, 4_500, true);
         gasEbf(Materials.Iridium, 50 * SECONDS, TierEU.RECIPE_IV, 4_500, true);
         gasEbf(Materials.Osmiridium, 1 * MINUTES + 15 * SECONDS, TierEU.RECIPE_LuV, 4_500, false);
         gasEbf(Materials.VanadiumGallium, 3 * MINUTES + 20 * SECONDS, TierEU.RECIPE_HV, 4_500, true);
@@ -146,10 +153,163 @@ final class IISProductionRecipes {
             .addTo(extruderRecipes);
     }
 
+    private static void separateRareEarths(int circuit, Materials a, Materials b, Materials c, Materials d) {
+        GTValues.RA.stdBuilder()
+            .itemInputs(Materials.RareEarth.getDust(1))
+            .circuit(circuit)
+            .itemOutputs(a.getDustSmall(1), b.getDustSmall(1), c.getDustSmall(1), d.getDustSmall(1))
+            .duration(30 * SECONDS)
+            .eut(TierEU.RECIPE_MV)
+            .addTo(RecipeMaps.centrifugeRecipes);
+    }
+
+    private static void registerAlloys() {
+        // Four small piles per dust. Keep samarium, europium and promethium on their own routes.
+        separateRareEarths(1, Materials.Lanthanum, Materials.Cerium, Materials.Praseodymium, Materials.Neodymium);
+        separateRareEarths(2, Materials.Gadolinium, Materials.Terbium, Materials.Dysprosium, Materials.Holmium);
+        separateRareEarths(3, Materials.Erbium, Materials.Thulium, Materials.Ytterbium, Materials.Lutetium);
+
+        // Legacy IIS mixer setting 3. Redstone alloy is supplied by IISBatchComponents.zs.
+        mix(Materials.ConductiveIron, Materials.RedstoneAlloy, Materials.Iron, Materials.Silver);
+        mix(Materials.EnergeticAlloy, Materials.ConductiveIron, Materials.Gold, Materials.BlackSteel);
+        mix(Materials.VibrantAlloy, Materials.EnergeticAlloy, Materials.EnderEye, Materials.Chrome);
+        mix(Materials.ElectricalSteel, Materials.Steel, Materials.Coal, Materials.Silicon);
+        mix(Materials.PulsatingIron, Materials.Iron, Materials.EnderPearl, Materials.RedstoneAlloy);
+        mix(Materials.DarkSteel, Materials.ElectricalSteel, Materials.Coal, Materials.Obsidian);
+        GTValues.RA.stdBuilder()
+            .itemInputs(new ItemStack(Blocks.soul_sand), Materials.Gold.getDust(1), Materials.Ash.getDust(1))
+            .circuit(3)
+            .itemOutputs(Materials.Soularium.getDust(3))
+            .duration(15 * SECONDS)
+            .eut(8)
+            .addTo(mixerRecipes);
+        GTValues.RA.stdBuilder()
+            .itemInputs(Materials.DarkSteel.getDust(1), Materials.Endstone.getDust(1), Materials.Tungsten.getDust(1))
+            .circuit(3)
+            .itemOutputs(Materials.EndSteel.getDust(3))
+            .duration(5 * SECONDS)
+            .eut(8)
+            .addTo(mixerRecipes);
+        // Match the six-dust electrolyzer batch in this GT version.
+        GTValues.RA.stdBuilder()
+            .itemInputs(Materials.Tin.getDust(2), Materials.Silver.getDust(2), Materials.Platinum.getDust(2))
+            .circuit(3)
+            .itemOutputs(Materials.EnderiumBase.getDust(6))
+            .duration(20 * SECONDS)
+            .eut(8)
+            .addTo(mixerRecipes);
+        GTValues.RA.stdBuilder()
+            .itemInputs(Materials.Steel.getDust(7), Materials.Vanadium.getDust(1), Materials.Chrome.getDust(1))
+            .circuit(2)
+            .itemOutputs(Materials.VanadiumSteel.getDust(9))
+            .duration(20 * SECONDS)
+            .eut(TierEU.RECIPE_MV)
+            .addTo(mixerRecipes);
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                Materials.Steel.getDust(9), Materials.Manganese.getDust(4), Materials.Chrome.getDust(4),
+                Materials.Coal.getDust(1), Materials.Silicon.getDust(1), Materials.Vanadium.getDust(1))
+            .circuit(9)
+            .itemOutputs(Materials.DamascusSteel.getDust(20))
+            .duration(225)
+            .eut(900)
+            .addTo(mixerRecipes);
+
+        alloyBlast(Materials.ConductiveIron, Materials.Oxygen, 60, 1_200, 1_500);
+        alloyBlast(Materials.ElectricalSteel, Materials.Oxygen, 60, 1_000, 1_200);
+        alloyBlast(Materials.PulsatingIron, Materials.Oxygen, 80, 1_800, 2_200);
+        alloyBlast(Materials.DarkSteel, Materials.Oxygen, 50, 1_800, 2_200);
+        alloyBlast(Materials.EnergeticAlloy, Materials.Hydrogen, 80, 2_200, 2_500);
+        alloyBlast(Materials.VibrantAlloy, Materials.Hydrogen, 150, 3_000, 3_600);
+        smeltDust(Materials.VanadiumSteel, 1_453);
+        smeltDust(Materials.DamascusSteel, 1_500);
+        gasEbf(Materials.Soularium, OrePrefixes.ingot, 50 * SECONDS, TierEU.RECIPE_MV, 1_000, true);
+        gasEbf(Materials.EndSteel, OrePrefixes.ingot, 60 * SECONDS, TierEU.RECIPE_EV, 4_500, true);
+        gasEbf(Materials.EnderiumBase, 150 * SECONDS, TierEU.RECIPE_MV, 3_300, true);
+        gasEbf(Materials.Enderium, 175 * SECONDS, TierEU.RECIPE_MV, 4_500, true);
+        freezer(Materials.EnderiumBase);
+        freezer(Materials.Enderium);
+        freezer(Materials.VibrantAlloy);
+    }
+
+    private static void mix(Materials result, Materials a, Materials b, Materials c) {
+        GTValues.RA.stdBuilder()
+            .itemInputs(a.getDust(1), b.getDust(1), c.getDust(1))
+            .circuit(3)
+            .itemOutputs(result.getDust(3))
+            .duration(15 * SECONDS)
+            .eut(8)
+            .addTo(mixerRecipes);
+    }
+
+    private static void alloyBlast(Materials alloy, Materials gas, int seconds, int heat, int airHeat) {
+        var prefix = alloy == Materials.VibrantAlloy ? OrePrefixes.ingotHot : OrePrefixes.ingot;
+        blast(seconds * SECONDS, 120, heat)
+            .itemInputs(alloy.getDust(1))
+            .circuit(11)
+            .fluidInputs(gas.getGas(1_000))
+            .itemOutputs(get(prefix, alloy, 1))
+            .addTo(blastFurnaceRecipes);
+        blast(2 * seconds * SECONDS, 120, airHeat)
+            .itemInputs(alloy.getDust(1))
+            .circuit(1)
+            .itemOutputs(get(prefix, alloy, 1))
+            .addTo(blastFurnaceRecipes);
+    }
+
+    private static void registerLegacySmelting() {
+        for (var prefix : new OrePrefixes[] { OrePrefixes.dust, OrePrefixes.ingot }) {
+            blast(25 * SECONDS, 120, 1_200)
+                .itemInputs(get(prefix, Materials.Copper, 1))
+                .fluidInputs(Materials.Oxygen.getGas(1_000))
+                .itemOutputs(Materials.AnnealedCopper.getIngots(1))
+                .addTo(blastFurnaceRecipes);
+        }
+        // Legacy ProcessingDust used the original material temperatures and mass-scaled time.
+        smeltDust(Materials.BlackSteel, 1_200);
+        smeltDust(Materials.RedSteel, 1_300);
+        smeltDust(Materials.BlueSteel, 1_400);
+        smeltDust(Materials.Osmium, 3_306);
+    }
+
+    private static void smeltDust(Materials material, int heat) {
+        var output = get(heat > 1_750 ? OrePrefixes.ingotHot : OrePrefixes.ingot, material, 1);
+        for (var prefix : new OrePrefixes[] { OrePrefixes.dust, OrePrefixes.dustSmall, OrePrefixes.dustTiny }) {
+            var input = get(prefix, material, GTValues.M / prefix.getMaterialAmount());
+            if (input == null) continue;
+            blast(Math.max(material.getMass() / 40L, 1L) * heat, 120, heat)
+                .itemInputs(input)
+                .itemOutputs(output)
+                .addTo(blastFurnaceRecipes);
+        }
+    }
+
+    private static void registerArrows() {
+        // Modern GT retains the heads but no longer has the material-specific arrow entities.
+        for (var material : Materials.values()) {
+            if (get(OrePrefixes.toolHeadArrow, material, 1) == null) continue;
+            for (var shaft : new Materials[] { Materials.Wood, Materials.Polyethylene }) {
+                GTModHandler.addCraftingRecipe(
+                    new ItemStack(Items.arrow),
+                    GTModHandler.RecipeBits.NOT_REMOVABLE | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
+                    new Object[] { "  H", " S ", "F  ", 'H', OrePrefixes.toolHeadArrow.get(material),
+                        'S', OrePrefixes.stick.get(shaft), 'F', OreDictNames.craftingFeather });
+            }
+        }
+    }
+
     private static void registerIndustrialBiomass() {
+        var chaff = getModItem(Mods.IndustrialCraft2.ID, "itemBiochaff", 1, 0);
+        GTValues.RA.stdBuilder()
+            .itemInputs(ItemList.IC2_Plantball.get(1))
+            .itemOutputs(chaff)
+            .duration(20 * SECONDS)
+            .eut(2)
+            .addTo(RecipeMaps.maceratorRecipes);
+        GTModHandler.addShapelessCraftingRecipe(ItemList.IC2_BioChaff.get(1), new Object[] { chaff });
         if (!FluidRegistry.isFluidRegistered("ic2biomass")) return;
         GTValues.RA.stdBuilder()
-            .itemInputs(getModItem(Mods.IndustrialCraft2.ID, "itemBiochaff", 1, 0))
+            .itemInputs(chaff)
             .fluidInputs(Materials.Water.getFluid(1_000))
             .fluidOutputs(FluidRegistry.getFluidStack("ic2biomass", 1_000))
             .duration(20 * SECONDS)
@@ -342,7 +502,11 @@ final class IISProductionRecipes {
     }
 
     private static void gasEbf(Materials material, int duration, long eut, int heat, boolean noGas) {
-        var hot = get(OrePrefixes.ingotHot, material, 1);
+        gasEbf(material, OrePrefixes.ingotHot, duration, eut, heat, noGas);
+    }
+
+    private static void gasEbf(Materials material, OrePrefixes output, int duration, long eut, int heat, boolean noGas) {
+        var hot = get(output, material, 1);
         if (hot == null) return;
         for (var prefix : new OrePrefixes[] { OrePrefixes.dust, OrePrefixes.dustSmall, OrePrefixes.dustTiny }) {
             int amount = (int) (GTValues.M / prefix.getMaterialAmount());

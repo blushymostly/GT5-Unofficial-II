@@ -33,6 +33,7 @@ import net.minecraftforge.oredict.ShapelessOreRecipe;
 
 import bartworks.system.material.WerkstoffLoader;
 import gregtech.GTLoggers;
+import goodgenerator.items.GGMaterial;
 import gregtech.api.GregTechAPI;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
@@ -288,13 +289,105 @@ public final class IISContentPolicy {
                 seed(identity, "Forestry production");
                 roots.add(identity);
             }
+            if (IISExpedition.tank != null) {
+                String tank = key(new ItemStack(IISExpedition.tank));
+                seed(tank, "Galacticraft rocket components");
+                roots.add(tank);
+                for (int tier = 2; tier <= 3; tier++) {
+                    var item = cpw.mods.fml.common.registry.GameRegistry.findItem("dreamcraft", "SchematicsTier" + tier);
+                    if (item == null) continue;
+                    String chip = key(new ItemStack(item));
+                    seed(chip, "Galacticraft schematic chip");
+                    roots.add(chip);
+                }
+            }
+            // Preserve the feedstocks for HDCS, the platinum-group metals and the MAR-Ce-M200 bath.
+            for (var compound : List.of(WerkstoffLoader.MagnetoResonaticDust, WerkstoffLoader.Prasiolite,
+                WerkstoffLoader.BismuthTellurite, WerkstoffLoader.CubicZirconia, WerkstoffLoader.YttriumOxide,
+                WerkstoffLoader.SodiumRuthenate, WerkstoffLoader.RutheniumTetroxide, WerkstoffLoader.LeachResidue,
+                WerkstoffLoader.ZincSulfate, WerkstoffLoader.CrudeRhMetall, WerkstoffLoader.RHSalt,
+                WerkstoffLoader.SodiumNitrate, WerkstoffLoader.RHNitrate, WerkstoffLoader.RhFilterCake,
+                WerkstoffLoader.ReRh, GGMaterial.lithiumChloride)) {
+                String dust = key(compound.get(OrePrefixes.dust, 1));
+                seed(dust, "IIS industrial alloy feedstock");
+                roots.add(dust);
+            }
+            for (var gem : List.of(WerkstoffLoader.Prasiolite, WerkstoffLoader.CubicZirconia)) {
+                String flawed = key(gem.get(OrePrefixes.gemFlawed, 1));
+                seed(flawed, "IIS industrial alloy feedstock");
+                roots.add(flawed);
+            }
+            for (var solution : List.of(WerkstoffLoader.RutheniumTetroxideSollution,
+                WerkstoffLoader.HotRutheniumTetroxideSollution, WerkstoffLoader.RutheniumTetroxide,
+                WerkstoffLoader.RHSulfate, WerkstoffLoader.RHSulfateSolution, WerkstoffLoader.RHSaltSolution,
+                WerkstoffLoader.RHFilterCakeSolution)) {
+                String fluid = fluidKey(solution.getFluidOrGas(1).getFluid());
+                seed(fluid, "IIS industrial alloy solution");
+                roots.add(fluid);
+            }
+            String salt = fluidKey(GGMaterial.lithiumChloride.getMolten(144).getFluid());
+            seed(salt, "MAR-Ce-M200 salt bath");
+            roots.add(salt);
+            for (var material : List.of(Materials.Lepidolite, Materials.Cryolite, Materials.Quartzite,
+                Materials.Amethyst, Materials.Tellurium, Materials.SteelMagnetic)) {
+                seed(materialKey(material), "IIS industrial alloy feedstock");
+            }
+            // A casing may only use a gear or a frame. Keep the primary metal and its intermediate forms
+            // independently, otherwise the cheapest route can terminate at recycling the finished casing.
+            for (var metal : IISIndustrialAlloys.METALS) {
+                for (var prefix : List.of(OrePrefixes.dust, OrePrefixes.ingotHot, OrePrefixes.ingot,
+                    OrePrefixes.plate, OrePrefixes.plateDouble, OrePrefixes.stick, OrePrefixes.stickLong,
+                    OrePrefixes.gearGt, OrePrefixes.frameGt, OrePrefixes.rotor, OrePrefixes.bolt, OrePrefixes.screw)) {
+                    if (!metal.hasItemType(prefix)) continue;
+                    var part = metal.get(prefix, 1);
+                    if (!valid(part)) continue;
+                    seed(key(part), "IIS industrial metal");
+                    roots.add(key(part));
+                }
+                var melt = WerkstoffLoader.molten.get(metal);
+                if (melt != null) {
+                    seed(fluidKey(melt), "IIS industrial metal melt");
+                    roots.add(fluidKey(melt));
+                }
+            }
+            for (var alloy : IISIndustrialAlloys.ALLOYS) {
+                var forms = gtPlusPlus.core.material.Material.mComponentMap.get(alloy.getUnlocalizedName());
+                if (forms == null) continue;
+                for (var part : forms.values()) {
+                    if (!valid(part)) continue;
+                    seed(key(part), "IIS industrial alloy");
+                    roots.add(key(part));
+                }
+                var melt = alloy.getFluidStack(144);
+                if (melt != null && melt.getFluid() != null) {
+                    var id = fluidKey(melt.getFluid());
+                    seed(id, "IIS industrial alloy melt");
+                    roots.add(id);
+                }
+            }
+            for (ItemStack part : IISMassProcessing.parts()) {
+                seed(key(part), "Mass Processing");
+                roots.add(key(part));
+            }
+            for (ItemStack part : IISMassProduction.expansionParts()) {
+                seed(key(part), "Industrial processing and quantum uplink");
+                roots.add(key(part));
+            }
             for (ItemStack part : IISMassProduction.components()) {
                 String identity = key(part);
                 seed(identity, "Mass Production multiblock or structural component");
                 roots.add(identity);
             }
         }
-        for (int meta : new int[] { 0, 8 }) {
+        for (var material : List.of(Materials.SiliconTetrafluoride, Materials.AluminiumFluoride)) {
+            String id = materialKey(material);
+            seed(id, "industrial fluoride chemistry");
+            roots.add(id);
+        }
+        String chaff = key(ItemList.IC2_BioChaff.get(1));
+        seed(chaff, "industrial biomass");
+        roots.add(chaff);
+        for (int meta : new int[] { 0, 1, 8, 9 }) {
             String concrete = key(new ItemStack(GregTechAPI.sBlockConcretes, 1, meta));
             seed(concrete, "original IIS concrete");
             roots.add(concrete);
@@ -456,6 +549,10 @@ public final class IISContentPolicy {
             var machine = GregTechAPI.METATILEENTITIES[id];
             if (machine == null || IISProgression.isDisabled(machine.getStackForm(1))) continue;
             String key = key(machine.getStackForm(1));
+            if (machine.getClass().getName().startsWith("com.gtnewhorizon.cropsnh.")) {
+                seed(key, "CropsNH machines within the IIS voltage limit");
+                roots.add(key);
+            }
             if (machineNames.contains(machine.getMetaName()) || machine.getClass()
                 .getPackage()
                 .getName()

@@ -840,3 +840,7 @@ transformer.tier.05
 transformer.tier.06
 transformer.tier.07
 transformer.tier.08
+multimachine.vendingmachine
+hatch.vendinguplink.me
+multimachine.mmuplink
+hatch.mmuplink.me

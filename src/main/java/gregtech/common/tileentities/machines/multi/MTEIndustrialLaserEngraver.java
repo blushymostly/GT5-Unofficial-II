@@ -92,7 +92,10 @@ public class MTEIndustrialLaserEngraver extends MTEExtendedPowerMultiBlockBase<M
                 .buildAndChain(
                     onElementPass(MTEIndustrialLaserEngraver::onCasingAdded, ofBlock(GregTechAPI.sBlockCasings10, 1))))
         .addElement('f', ofFrame(Materials.TungstenSteel))
-        .addElement('g', chainAllGlasses(-1, (te, t) -> te.glassTier = t, te -> te.glassTier))
+        // The first laser source is IV. The glass channel starts at HV (index 1).
+        .addElement('g', triggerItemTransform(
+            stack -> GTUtility.copyAmount(Math.max(stack.stackSize, 1 + VoltageIndex.IV - VoltageIndex.HV), stack),
+            chainAllGlasses(-1, (te, t) -> te.glassTier = t, te -> te.glassTier)))
         .addElement('r', ofBlock(GregTechAPI.sLaserRender, 0))
         .addElement(
             's',

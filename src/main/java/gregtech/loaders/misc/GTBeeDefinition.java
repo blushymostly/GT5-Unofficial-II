@@ -2809,6 +2809,13 @@ public enum GTBeeDefinition implements IBeeDefinition {
             bee.init();
         }
         for (GTBeeDefinition bee : values()) {
+            // IIS only registers the two Martian moons. Other systems may not even register their terrain blocks.
+            if (GalaxySpace.isModLoaded() && !NewHorizonsCoreMod.isModLoaded() && switch (bee) {
+                case CERES, JUPITER, IO, EUROPA, GANYMEDE, CALLISTO, SATURN, ENCELADUS, TITAN, URANUS, MIRANDA,
+                    OBERON, NEPTUNE, PROTEUS, TRITON, PLUTO, HAUMEA, MAKEMAKE, CENTAURI, ACENTAURI, TCETI, TCETIE,
+                    SEAWEED, BARNARDA, BARNARDAC, BARNARDAE, BARNARDAF, VEGA, VEGAB, MERCURY, VENUS -> true;
+                default -> false;
+            }) continue;
             if (!bee.isIISMagical()) bee.registerMutations();
         }
     }

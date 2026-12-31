@@ -6821,11 +6821,9 @@ public class AssemblerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
             .itemInputs(
-                GTOreDictUnificator.get(OrePrefixes.bolt, Materials.StainlessSteel, 4),
-                GTOreDictUnificator.get(OrePrefixes.plateDouble, Materials.Titanium, 1),
-                GTOreDictUnificator.get(OrePrefixes.plateDouble, Materials.Polytetrafluoroethylene, 1),
-                getModItem(GalacticraftCore.ID, "item.basicItem", 1, 10),
-                getModItem(GalacticraftCore.ID, "item.basicItem", 1, 9))
+                GTOreDictUnificator.get(OrePrefixes.compressed, Materials.Bronze, 1),
+                GTOreDictUnificator.get(OrePrefixes.compressed, Materials.Aluminium, 1),
+                GTOreDictUnificator.get(OrePrefixes.compressed, Materials.Steel, 1))
             .itemOutputs(ItemList.Ingot_Heavy1.get(1))
             .fluidInputs(Materials.StainlessSteel.getMolten(1 * HALF_INGOTS))
             .duration(15 * SECONDS)
@@ -6834,12 +6832,8 @@ public class AssemblerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
             .itemInputs(
-                GTOreDictUnificator.get(OrePrefixes.bolt, Materials.Tungsten, 3),
-                GTOreDictUnificator.get(OrePrefixes.plate, Materials.Duranium, 1),
-                GTOreDictUnificator.get(OrePrefixes.plate, Materials.Europium, 1),
-                GTOreDictUnificator.get(OrePrefixes.plate, Materials.HSSS, 1),
                 getModItem(GalacticraftCore.ID, "item.heavyPlating", 1),
-                GTOreDictUnificator.get(OrePrefixes.compressed, Materials.MeteoricIron, 1))
+                Materials.MeteoricIron.getPlates(2))
             .itemOutputs(ItemList.Ingot_Heavy2.get(1))
             .fluidInputs(Materials.TungstenSteel.getMolten(1 * HALF_INGOTS))
             .duration(15 * SECONDS)
@@ -6848,12 +6842,8 @@ public class AssemblerRecipes implements Runnable {
 
         GTValues.RA.stdBuilder()
             .itemInputs(
-                GTOreDictUnificator.get(OrePrefixes.bolt, Materials.TungstenSteel, 3),
-                GTOreDictUnificator.get(OrePrefixes.plate, Materials.Tritanium, 1),
-                GTOreDictUnificator.get(OrePrefixes.plate, Materials.Americium, 1),
-                GTOreDictUnificator.get(OrePrefixes.plate, Materials.NaquadahAlloy, 1),
                 getModItem(GalacticraftMars.ID, "item.null", 1L, 3),
-                GTOreDictUnificator.get(OrePrefixes.compressed, Materials.Desh, 1))
+                Materials.Desh.getPlates(4))
             .itemOutputs(ItemList.Ingot_Heavy3.get(1))
             .fluidInputs(Materials.Platinum.getMolten(1 * HALF_INGOTS))
             .duration(15 * SECONDS)

@@ -10909,3 +10909,5 @@ gt.blockcasingsiis.4.name=EV Pump Intake
 gt.blockcasingsiis.5.name=IV Pump Intake
 gt.plunger.clearpump=Cleared
 gt.oreprefix.sheet_of_paper=Sheet of Paper
+
+item.iis.mediumFuelCanister.name=Medium Rocket Fuel Canister

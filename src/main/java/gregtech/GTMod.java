@@ -394,6 +394,7 @@ public class GTMod {
 
     @Mod.EventHandler
     public void onInitialization(FMLInitializationEvent event) {
+        gregtech.common.iis.IISContent.bindRocketParts();
         DataRegistry.registerDataManager(new ClientMetaManager(), 1000);
 
         if (Mods.LiquidLogged.isModLoaded()) {

@@ -145,3 +145,11 @@ wailaplugins
 yamcore
 
 idealindustrialcore
+galaxyspace
+matter-manipulator
+adventurebackpack
+backpack
+vendingmachine
+cropsnh
+tasknh
+harvestcraft
